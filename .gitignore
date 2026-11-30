@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Environments & secrets
+.env
+.env.local
+
+# Generated data & model artifacts
+data/
+artifacts/
+*.jsonl
+*.safetensors
+*.bin
+*.pt
+.synthesis_checkpoint.json
+**/.synthesis_checkpoint.json
+
+# Caches & IDE
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.vscode/
+.idea/
