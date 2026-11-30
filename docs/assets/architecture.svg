@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="engram-lm 3-stage detective loop architecture">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .card-em { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.75; rx: 10; }
+      .card-mem { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.75; rx: 10; }
+      .stage-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.25; rx: 8; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .tag-blue { fill: #dbeafe; stroke: #93c5fd; stroke-width: 1; rx: 4; }
+      .tag-green { fill: #dcfce7; stroke: #86efac; stroke-width: 1; rx: 4; }
+      .tag-amber { fill: #fef3c7; stroke: #fcd34d; stroke-width: 1; rx: 4; }
+      .arrow { stroke: #334155; stroke-width: 1.75; fill: none; marker-end: url(#arrowhead); }
+      .arrow-blue { stroke: #2563eb; stroke-width: 1.75; fill: none; marker-end: url(#arrowhead-blue); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#334155" />
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="980" height="420" rx="12" />
+
+  <!-- Header -->
+  <text x="28" y="34" class="title">engram-lm: 3-Stage Detective Loop (MeMo: Memory as a Model)</text>
+  <text x="28" y="54" class="body">Frozen Executive Model (EM) interrogates an all-linear MLX LoRA Memory Model (MEM) with zero raw document access.</text>
+
+  <!-- Left Column: Offline Synthesis & Training -->
+  <rect x="28" y="76" width="260" height="316" class="card" />
+  <text x="44" y="102" class="subtitle">Offline Parametric Indexing</text>
+
+  <rect x="44" y="118" width="228" height="62" class="stage-box" />
+  <text x="56" y="138" class="subtitle">1. Raw Corpus</text>
+  <text x="56" y="155" class="mono">.md .txt .pdf .py</text>
+  <text x="56" y="170" class="body">SHA-256 tracked (engram sync)</text>
+
+  <line x1="158" y1="180" x2="158" y2="202" class="arrow" />
+
+  <rect x="44" y="204" width="228" height="78" class="stage-box" />
+  <text x="56" y="224" class="subtitle">2. Reflection QA Synthesis</text>
+  <text x="56" y="241" class="body">Q_dir, Q_indir, Q_mrg, Surface</text>
+  <text x="56" y="256" class="body">Cross-doc, Q_comp, Q_abs, Q_inv</text>
+  <text x="56" y="271" class="mono">train.jsonl / valid.jsonl</text>
+
+  <line x1="158" y1="282" x2="158" y2="304" class="arrow" />
+
+  <rect x="44" y="306" width="228" height="70" class="card-mem" />
+  <text x="56" y="326" class="subtitle">3. MEM Cartridge (LoRA)</text>
+  <text x="56" y="343" class="body">Attn + MLP projections (MLX)</text>
+  <text x="56" y="358" class="body">Answer-only loss + best val_loss</text>
+  <text x="56" y="371" class="mono">adapters.safetensors</text>
+
+  <!-- Arrow from MEM Cartridge to Runtime MEM -->
+  <line x1="272" y1="341" x2="310" y2="341" class="arrow" />
+
+  <!-- Center/Right: Frozen EM 3-Stage Loop -->
+  <rect x="312" y="76" width="640" height="202" class="card-em" />
+  <text x="330" y="102" class="subtitle">Frozen Executive Model (EM) - Local MLX or OpenAI-Compatible API</text>
+
+  <!-- Stage 1 -->
+  <rect x="330" y="118" width="186" height="142" class="stage-box" />
+  <rect x="342" y="128" width="64" height="20" class="tag-blue" />
+  <text x="349" y="142" class="mono">Stage 1</text>
+  <text x="342" y="166" class="subtitle">Grounding (Cast Wide)</text>
+  <text x="342" y="185" class="body">Decompose query into K</text>
+  <text x="342" y="200" class="body">atomic sub-questions.</text>
+  <text x="342" y="220" class="body">Parallel stateless probes</text>
+  <text x="342" y="235" class="mono">T = 0.0 (no bias)</text>
+
+  <line x1="516" y1="189" x2="538" y2="189" class="arrow-blue" />
+
+  <!-- Stage 2 -->
+  <rect x="540" y="118" width="194" height="142" class="stage-box" />
+  <rect x="552" y="128" width="64" height="20" class="tag-amber" />
+  <text x="559" y="142" class="mono">Stage 2</text>
+  <text x="552" y="166" class="subtitle">Entity Convergence</text>
+  <text x="552" y="185" class="body">Bounded narrowing loop</text>
+  <text x="552" y="200" class="body">+ generic-noun guardrail.</text>
+  <text x="552" y="220" class="body">--adversarial traps +</text>
+  <text x="552" y="235" class="body">forced-choice tie-breaker</text>
+
+  <line x1="734" y1="189" x2="756" y2="189" class="arrow-blue" />
+
+  <!-- Stage 3 -->
+  <rect x="758" y="118" width="176" height="142" class="stage-box" />
+  <rect x="770" y="128" width="64" height="20" class="tag-green" />
+  <text x="777" y="142" class="mono">Stage 3</text>
+  <text x="770" y="166" class="subtitle">Verify &amp; Synthesize</text>
+  <text x="770" y="185" class="body">Proper-noun grounding</text>
+  <text x="770" y="200" class="body">on corroborated facts.</text>
+  <text x="770" y="220" class="body">Outputs final answer</text>
+  <text x="770" y="235" class="mono">+ full JSON trace</text>
+
+  <!-- Bottom Right: Runtime MEM + Polygraph + Router -->
+  <rect x="312" y="302" width="640" height="90" class="card-mem" />
+  <text x="330" y="328" class="subtitle">Parametric Memory Model (MEM) + Multi-Cartridge Router</text>
+  <text x="330" y="348" class="body">- Polygraph Telemetry: geometric-mean token probability per probe (flags &lt; 55% as LOW)</text>
+  <text x="330" y="366" class="body">- Explicit Knowledge Boundary: abstains with NOT_IN_CORPUS on out-of-domain queries</text>
+  <text x="330" y="384" class="body">- Hot-Swappable Cartridges: routes sub-questions across multiple .safetensors adapters</text>
+
+  <!-- Bidirectional probe arrows between EM and MEM -->
+  <line x1="600" y1="278" x2="600" y2="300" class="arrow-blue" />
+  <line x1="660" y1="302" x2="660" y2="280" class="arrow" />
+</svg>
