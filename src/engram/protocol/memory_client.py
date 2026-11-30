@@ -30,12 +30,8 @@ class MemoryModelClient(Protocol):
 
 
 def format_mem_probe_prompt(question: str) -> str:
-    """Format a stateless single-turn probe for MEM."""
-    return (
-        f"{question.strip()}\n\n"
-        "Answer concisely using only memorized facts. "
-        "If the information is absent or you are not confident, reply exactly: NOT_IN_CORPUS."
-    )
+    """Format a stateless single-turn probe for MEM matching SFT training format."""
+    return question.strip()
 
 
 class OpenAIMemoryClient:
@@ -134,6 +130,7 @@ class LocalMemoryClient:
         )
 
         if self._manifest.backend == "mlx":
+            import mlx.core as mx
             from mlx_lm import stream_generate
             from mlx_lm.sample_utils import make_sampler
 
@@ -153,6 +150,7 @@ class LocalMemoryClient:
                     if isinstance(raw_lp, (int, float)) and math.isfinite(float(raw_lp)):
                         token_logprobs.append(float(raw_lp))
 
+            mx.clear_cache()
             answer = "".join(chunks).strip()
             confidence = (
                 min(1.0, max(0.0, math.exp(sum(token_logprobs) / len(token_logprobs))))

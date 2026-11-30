@@ -90,6 +90,7 @@ def _generate_sync(
         prompt_text = "\n".join(f"{m['role']}: {m['content']}" for m in messages) + "\nassistant:"
 
     if active_backend == "mlx":
+        import mlx.core as mx
         from mlx_lm import generate
         from mlx_lm.sample_utils import make_sampler
 
@@ -102,6 +103,7 @@ def _generate_sync(
             sampler=sampler,
             verbose=False,
         )
+        mx.clear_cache()
         return str(output).strip()
 
     import torch

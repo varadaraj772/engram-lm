@@ -104,8 +104,9 @@ Return strict JSON only:
 
 
 def _prompt_consolidate(doc_id: str, pairs: list[QAPair]) -> str:
+    sample = pairs[:20]
     serialized = json.dumps(
-        [{"question": p.question, "answer": p.answer, "entities": p.entities} for p in pairs],
+        [{"question": p.question, "answer": p.answer, "entities": p.entities} for p in sample],
         ensure_ascii=False,
         indent=2,
     )
@@ -140,8 +141,9 @@ Return strict JSON only:
 
 
 def _prompt_surface_entities(doc_id: str, pairs: list[QAPair]) -> str:
+    sample = pairs[:20]
     serialized = json.dumps(
-        [{"question": p.question, "answer": p.answer, "entities": p.entities} for p in pairs],
+        [{"question": p.question, "answer": p.answer, "entities": p.entities} for p in sample],
         ensure_ascii=False,
         indent=2,
     )
@@ -151,10 +153,14 @@ Verified QA pairs:
 {serialized}
 
 Instructions:
-- For every named entity (person, organization, project, place, product, event, grant/ID code) appearing above:
+- For every named entity (person, organization, project, place, product, event, grant/ID code, config constant, function, tool, or module) appearing above:
   1. Generate a direct entity-centric lookup QA pair (e.g., "Who is [Entity]?" or "What is [Grant/Code]?").
   2. Generate a reverse-lookup QA pair for every role, title, or identifier (e.g., "Who was the lead architect of [Project]?" -> "[Full Name]", "What grant number funded [Event]?" -> "[Exact Grant ID]").
-- Preserve exact alphanumeric codes, dates, and full names verbatim.
+- For code and technical documentation, explicitly extract bidirectional QA pairs for:
+  - Configuration constants, env vars, & default values (e.g., "What default value is configured for MEM_CONFIDENCE_THRESHOLD?" -> "0.55").
+  - Exported MCP / API tool names, CLI subcommands, and function signatures (e.g., "What MCP tool name is exposed by engram.server.mcp_server?" -> "query_memory_model").
+  - Module paths and file-level responsibilities.
+- Preserve exact alphanumeric codes, dates, constant names, numeric defaults, and full names verbatim.
 - Exclude meta-questions about "the document title" or "the document date".
 - Each QA pair must be 100% self-contained and concise (1-2 sentences).
 
@@ -163,10 +169,19 @@ Return strict JSON only:
 
 
 def _prompt_crossdoc_synthesis(entity: str, pairs: list[QAPair]) -> str:
+    # Cap to at most 12 pairs diversified across doc_ids so prompt/KV-cache stays bounded.
+    per_doc_counts: dict[str, int] = {}
+    sample: list[QAPair] = []
+    for p in pairs:
+        if per_doc_counts.get(p.doc_id, 0) < 2:
+            sample.append(p)
+            per_doc_counts[p.doc_id] = per_doc_counts.get(p.doc_id, 0) + 1
+        if len(sample) >= 12:
+            break
     serialized = json.dumps(
         [
             {"doc_id": p.doc_id, "question": p.question, "answer": p.answer}
-            for p in pairs
+            for p in sample
         ],
         ensure_ascii=False,
         indent=2,
@@ -495,11 +510,15 @@ class ReflectionSynthesizer:
                     if norm:
                         entity_map.setdefault(norm, []).append(pair)
 
-            cross_entities = [
-                (ent, pairs)
-                for ent, pairs in entity_map.items()
-                if len({p.doc_id for p in pairs}) >= 2
-            ]
+            cross_entities = sorted(
+                (
+                    (ent, pairs)
+                    for ent, pairs in entity_map.items()
+                    if len({p.doc_id for p in pairs}) >= 2
+                ),
+                key=lambda item: len(item[1]),
+                reverse=True,
+            )[:25]
             if cross_entities:
                 async def _safe_crossdoc(ent: str, ps: list[QAPair]) -> dict[str, Any] | None:
                     try:

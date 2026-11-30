@@ -65,6 +65,15 @@ def train_mlx_lora(
         "rank": lora_rank,
         "dropout": lora_dropout,
         "scale": lora_alpha / lora_rank,
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj",
+        ],
     }
     model.freeze()
     linear_to_lora_layers(model, num_layers=num_layers, config=lora_params)
