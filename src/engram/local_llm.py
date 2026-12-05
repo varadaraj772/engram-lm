@@ -3,11 +3,34 @@
 from __future__ import annotations
 
 import asyncio
+import gc
 from dataclasses import dataclass
 from typing import Any
 
 # Process-wide cache so a local model is loaded only once per command.
 _MODEL_CACHE: dict[str, tuple[Any, Any, str]] = {}
+
+
+def clear_local_model_cache() -> None:
+    """Release cached local models and reclaim MLX/Torch memory."""
+    backends = {entry[2] for entry in _MODEL_CACHE.values()}
+    _MODEL_CACHE.clear()
+    gc.collect()
+    if "mlx" in backends:
+        try:
+            import mlx.core as mx
+
+            mx.clear_cache()
+        except ImportError:
+            pass
+    if "torch" in backends:
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except ImportError:
+            pass
 
 
 @dataclass

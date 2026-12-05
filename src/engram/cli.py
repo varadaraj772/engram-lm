@@ -17,18 +17,21 @@ from rich.panel import Panel
 from rich.tree import Tree
 
 from engram.config import EngramSettings, get_settings
+from engram.evals.framework import EvalSuite, make_openai_rag_runner, run_comparative_benchmark
 from engram.evals.noise_benchmark import REAL_CORPUS_BENCHMARK_CASES, run_noise_benchmark
-from engram.local_llm import LocalChatClient
+from engram.local_llm import LocalChatClient, clear_local_model_cache
 from engram.protocol.engine import InterrogationEngine, InterrogationResult, QAProbe
 from engram.protocol.memory_client import LocalMemoryClient, MemoryModelClient
 from engram.protocol.router import CartridgeRouter
+from engram.resources import ResourceGuardError, preflight_check
 from engram.server.app import create_app
 from engram.synth.pipeline import ReflectionSynthesizer
 from engram.synth.tracker import save_corpus_state, scan_corpus_changes
 from engram.train.dataset import AdapterManifest
-from engram.train.merger import MergeMethod, merge_adapters
+from engram.train.merger import MergeMethod, compute_proportional_alpha, merge_adapters
 from engram.train.mlx_trainer import train_mlx_lora
 from engram.train.packager import (
+    inspect_cartridge,
     pack_cartridge,
     pull_cartridge,
     push_cartridge,
@@ -66,6 +69,16 @@ def _run_with_connection_hint(coro: Coroutine[Any, Any, _T], base_url: str) -> _
             _print_connection_error(base_url, exc)
             raise typer.Exit(code=1) from exc
         raise
+
+
+def _guard_memory(operation: str, estimated_gb: float, force_memory: bool) -> None:
+    if force_memory:
+        return
+    try:
+        preflight_check(operation=operation, estimated_gb=estimated_gb)
+    except ResourceGuardError as exc:
+        console.print(Panel(str(exc), title="Resource Guardrail", border_style="red"))
+        raise typer.Exit(code=1) from exc
 
 
 def _print_connection_error(base_url: str, exc: Exception) -> None:
@@ -194,10 +207,15 @@ def ingest(
     local: bool = typer.Option(
         False, "--local", help="Use local Apple Silicon MLX/Torch model for synthesis"
     ),
+    force_memory: bool = typer.Option(
+        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
+    ),
 ) -> None:
     """Run the 5-step Reflection QA synthesis pipeline and split into train/valid JSONL."""
     settings = get_settings()
     base_url = "local" if local else settings.effective_synth_base_url
+    if base_url.strip().lower() == "local":
+        _guard_memory("ingest --local", estimated_gb=4.0, force_memory=force_memory)
     raw_model = settings.effective_synth_model
     model = _resolve_local_model(raw_model) if base_url.strip().lower() == "local" else raw_model
 
@@ -237,8 +255,12 @@ def train(
     lora_alpha: int = typer.Option(32, "--alpha", help="LoRA alpha"),
     iters: int = typer.Option(150, "--iters", help="MLX training iterations"),
     epochs: int = typer.Option(2, "--epochs", help="Torch training epochs"),
+    force_memory: bool = typer.Option(
+        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
+    ),
 ) -> None:
     """Fine-tune a parametric Memory Model (MEM) LoRA adapter with answer-only loss."""
+    _guard_memory("train", estimated_gb=4.5, force_memory=force_memory)
     settings = get_settings()
     console.print(f"[cyan]Training MEM adapter '{name}' with backend={backend}...[/cyan]")
     if backend == "mlx":
@@ -287,16 +309,24 @@ def ask(
     adversarial: bool = typer.Option(
         False, "--adversarial", help="Run adversarial corroboration trap probes"
     ),
+    depth: Literal["fast", "standard", "deep"] = typer.Option(
+        "standard", "--depth", help="Interrogation depth: fast, standard, or deep"
+    ),
     local: bool = typer.Option(
         False, "--local", help="Use local Apple Silicon MLX/Torch model for EM"
+    ),
+    force_memory: bool = typer.Option(
+        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
     ),
 ) -> None:
     """Interrogate MEM through the frozen Executive Model over the 3-stage protocol."""
     settings = get_settings()
     base_url, _, _ = _effective_em_config(settings, local=local)
+    if base_url.strip().lower() == "local":
+        _guard_memory("ask --local", estimated_gb=5.0, force_memory=force_memory)
     engine = _build_engine(adapter, local=local, adapters_dir=adapters_dir)
     result = _run_with_connection_hint(
-        engine.interrogate(question, adversarial=adversarial),
+        engine.interrogate(question, adversarial=adversarial, depth=depth),
         base_url=base_url,
     )
     if trace:
@@ -445,6 +475,28 @@ def pull(
 
 
 @app.command()
+def inspect(
+    engram_file: Path = typer.Argument(..., help="Path to `.engram` archive to inspect"),
+) -> None:
+    """Inspect a `.engram` cartridge's manifest and checksums without loading model weights."""
+    info = inspect_cartridge(engram_file)
+    status = "[green]VALID[/green]" if info.checksums_valid else "[red]CORRUPT[/red]"
+    files_str = "\n".join(f"  - {name}: {size} bytes" for name, size in sorted(info.files.items()))
+    console.print(
+        Panel(
+            f"Name: [bold]{info.manifest.name}[/bold] (schema v{info.manifest.schema_version})\n"
+            f"Base model: {info.manifest.base_model} ({info.manifest.backend})\n"
+            f"LoRA: r={info.manifest.lora_rank}, alpha={info.manifest.lora_alpha}, "
+            f"samples={info.manifest.train_samples}\n"
+            f"Indexed files: {info.indexed_files_count} | Checksums: {status}\n"
+            f"Files:\n{files_str}",
+            title="Cartridge Inspection",
+            border_style="cyan",
+        )
+    )
+
+
+@app.command()
 def sync(
     corpus_dir: Path = typer.Argument(..., help="Corpus directory to incrementally sync"),
     adapter: Path = typer.Option(
@@ -454,7 +506,12 @@ def sync(
         False, "--local", help="Use local Apple Silicon MLX/Torch model for synthesis"
     ),
     delta_iters: int = typer.Option(80, "--iters", help="MLX delta training iterations"),
-    alpha: float = typer.Option(0.35, "--alpha", help="SLERP merge weight for delta adapter"),
+    alpha: float | None = typer.Option(
+        None, "--alpha", help="Optional SLERP merge weight (defaults to sample-proportional alpha)"
+    ),
+    force_memory: bool = typer.Option(
+        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
+    ),
 ) -> None:
     """Incrementally update an existing MEM adapter from newly added or modified files."""
     manifest_path = adapter / "manifest.json"
@@ -464,7 +521,14 @@ def sync(
 
     state_path = adapter / "corpus_state.json"
     diff = scan_corpus_changes(corpus_dir, state_path)
+    if diff.removed:
+        console.print(
+            f"[yellow]Warning:[/yellow] {len(diff.removed)} file(s) were removed from {corpus_dir}. "
+            "Parametric LoRA weights retain prior facts until a clean re-ingest."
+        )
     if not diff.has_changes:
+        if diff.removed:
+            save_corpus_state(state_path, diff.current_hashes)
         console.print(
             Panel(
                 f"Corpus is already up to date ({len(diff.unchanged)} unchanged files).",
@@ -477,11 +541,14 @@ def sync(
     manifest = AdapterManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
     settings = get_settings()
     base_url = "local" if local else settings.effective_synth_base_url
+    if base_url.strip().lower() == "local":
+        _guard_memory("sync --local", estimated_gb=4.5, force_memory=force_memory)
     raw_model = settings.effective_synth_model
     model = _resolve_local_model(raw_model) if base_url.strip().lower() == "local" else raw_model
 
     delta_data_dir = adapter / ".sync_delta_data"
     delta_adapter_root = adapter / ".sync_delta_adapters"
+    staged_dir = adapter / ".sync_staged"
     try:
         console.print(
             f"[cyan]Detected {len(diff.added_or_modified)} new/modified file(s). "
@@ -492,7 +559,7 @@ def sync(
             api_key=settings.effective_synth_api_key,
             model=model,
         )
-        _run_with_connection_hint(
+        delta_res = _run_with_connection_hint(
             synthesizer.run(
                 corpus_dir=corpus_dir,
                 out_path=delta_data_dir,
@@ -500,6 +567,8 @@ def sync(
             ),
             base_url=base_url,
         )
+        # Release synthesis model before loading MEM training weights
+        clear_local_model_cache()
 
         console.print(f"[cyan]Training delta adapter ({manifest.backend})...[/cyan]")
         if manifest.backend == "mlx":
@@ -523,18 +592,34 @@ def sync(
                 epochs=1,
             )
 
-        updated_manifest = merge_adapters(
+        effective_alpha = (
+            alpha
+            if alpha is not None
+            else compute_proportional_alpha(manifest.train_samples, delta_res.train_count)
+        )
+        # Stage merge into temp dir first so interruptions never corrupt the live adapter
+        staged_manifest = merge_adapters(
             adapter_a=adapter,
             adapter_b=delta_adapter_root / "delta",
-            out_dir=adapter,
+            out_dir=staged_dir,
             method="slerp",
-            alpha=alpha,
+            alpha=effective_alpha,
+        )
+        for item in staged_dir.iterdir():
+            if item.is_file():
+                shutil.copy2(item, adapter / item.name)
+        updated_manifest = staged_manifest.model_copy(
+            update={"name": manifest.name, "adapter_dir": str(adapter)}
+        )
+        (adapter / "manifest.json").write_text(
+            updated_manifest.model_dump_json(indent=2), encoding="utf-8"
         )
         save_corpus_state(state_path, diff.current_hashes)
         console.print(
             Panel(
                 f"Synced {len(diff.added_or_modified)} file(s) into [bold]{adapter}[/bold]\n"
-                f"Merged via SLERP (alpha={alpha}) | Total train samples: {updated_manifest.train_samples}",
+                f"Merged via SLERP (alpha={effective_alpha}) | "
+                f"Total train samples: {updated_manifest.train_samples}",
                 title="Incremental Sync Complete",
                 border_style="green",
             )
@@ -542,6 +627,7 @@ def sync(
     finally:
         shutil.rmtree(delta_data_dir, ignore_errors=True)
         shutil.rmtree(delta_adapter_root, ignore_errors=True)
+        shutil.rmtree(staged_dir, ignore_errors=True)
 
 
 @app.command("eval")
@@ -552,6 +638,15 @@ def eval_cmd(
     adapter: Path | None = typer.Option(
         None, "--adapter", help="Optional MEM adapter directory for live evaluation"
     ),
+    suite: Path | None = typer.Option(
+        None, "--suite", help="Optional held-out EvalSuite JSON file for comparative benchmark"
+    ),
+    train_data: Path | None = typer.Option(
+        None, "--train-data", help="Optional train.jsonl path to check for benchmark leakage"
+    ),
+    report_out: Path | None = typer.Option(
+        None, "--report-out", help="Optional JSON path to save BenchmarkReport"
+    ),
     local: bool = typer.Option(
         False, "--local", help="Use local Apple Silicon MLX/Torch model for EM"
     ),
@@ -561,13 +656,59 @@ def eval_cmd(
     verbose: bool = typer.Option(
         False, "--verbose", help="Print per-question diagnostics table"
     ),
+    force_memory: bool = typer.Option(
+        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
+    ),
 ) -> None:
-    """Run distractor-noise benchmark comparing Engram vs. BM25 retrieval."""
+    """Run distractor-noise or comparative 4-method benchmark."""
     settings = get_settings()
     base_url, _, _ = _effective_em_config(settings, local=local)
-    target_corpus = Path("src/engram") if real_corpus and corpus_dir == Path("examples/sample_corpus") else corpus_dir
-    cases = REAL_CORPUS_BENCHMARK_CASES if real_corpus else None
+    if adapter is not None and adapter.exists():
+        est_gb = 9.0 if base_url.strip().lower() == "local" else 2.5
+        _guard_memory("eval", estimated_gb=est_gb, force_memory=force_memory)
+    target_corpus = (
+        Path("src/engram")
+        if real_corpus and corpus_dir == Path("examples/sample_corpus")
+        else corpus_dir
+    )
     engine = _build_engine(adapter, local=local) if adapter is not None and adapter.exists() else None
+
+    if suite is not None:
+        eval_suite = EvalSuite.from_json(suite)
+
+        async def _engram_fn(q: str) -> str:
+            assert engine is not None
+            return (await engine.interrogate(q)).answer
+
+        rag_runner = (
+            make_openai_rag_runner(engine._em_client, engine._em_model)  # noqa: SLF001
+            if engine is not None
+            else None
+        )
+        valid_data = (
+            train_data.with_name("valid.jsonl")
+            if train_data is not None and train_data.with_name("valid.jsonl").exists()
+            else None
+        )
+
+        report = _run_with_connection_hint(
+            run_comparative_benchmark(
+                suite=eval_suite,
+                corpus_dir=target_corpus,
+                engram_runner=_engram_fn if engine is not None else None,
+                rag_runner=rag_runner,
+                train_jsonl=train_data,
+                valid_jsonl=valid_data,
+            ),
+            base_url=base_url,
+        )
+        if report_out is not None:
+            report_out.parent.mkdir(parents=True, exist_ok=True)
+            report_out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+        console.print_json(report.model_dump_json(indent=2))
+        return
+
+    cases = REAL_CORPUS_BENCHMARK_CASES if real_corpus else None
     _run_with_connection_hint(
         run_noise_benchmark(
             corpus_dir=target_corpus,

@@ -154,8 +154,39 @@ Expose `query_memory_model` over MCP stdio to any agent client:
 - **Portable `.engram` Archives (SHA-256 verified):**
   ```bash
   .venv/bin/engram pack artifacts/adapters/demo --out artifacts/demo.engram
+  .venv/bin/engram inspect artifacts/demo.engram
   .venv/bin/engram unpack artifacts/demo.engram --out artifacts/adapters/demo_copy
   ```
+  `engram inspect` validates `manifest.json` (`schema_version=2`) and SHA-256 checksums without extracting or loading model weights.
+
+## Reliability, Calibration & Hardware Guardrails
+
+- **Apple Silicon Unified-Memory Preflight (`src/engram/resources.py`):** Local MLX/Torch commands (`ingest`, `train`, `ask`, `serve`, `sync`, `eval`) inspect physical memory, macOS `memory_pressure` / swap state, and active `mlx`/`engram` processes before loading models. Pass `--force-memory` to bypass the preflight check explicitly.
+- **Interrogation Depth & Probe Caching (`engram ask --depth`):** Choose `fast` (early-stop when Stage 2 converges, skipping Stage 3 verification), `standard` (default 3-stage detective loop), or `deep` (full loop). Exact sub-questions within a session are deduplicated via an in-session `probe_cache`.
+- **Proportional Incremental Sync (`engram sync`):** Stages updates atomically in `.sync_staged`, warns on deleted corpus files (parametric LoRA weights cannot unlearn deleted facts without full re-ingestion), and uses `compute_proportional_alpha(prior_samples, delta_samples)` as a sample-count heuristic (it does not establish semantic compatibility or guarantee knowledge retention).
+- **Confidence Calibration (`src/engram/protocol/calibration.py`):** Provides temperature scaling (`calibrate_confidence()`) and `CalibrationTracker` with separated Answer Calibration (`positive_class="correct_answer"`) and Abstention Calibration (`positive_class="correct_abstention"`), each reporting ECE, Brier score, and AUROC.
+
+## Comparative Evaluation Framework (`engram eval --suite`)
+
+`engram.evals.framework` separates evaluation into two independent tracks:
+
+- **Track A (Retrieval Quality):** Evaluates `BM25Retriever`, `VectorRAGRetriever`, and `HybridRetriever` on Recall@1/@3/@5, Precision@K, MRR, nDCG@K, and latency (using explicit `relevant_doc_ids` or `expected_answer` fallback). Engram is excluded from Track A because parametric LoRA weights do not expose chunk rankings.
+- **Track B (End-to-End QA):** Feeds retrieved chunks from `BM25`, `VectorRAG`, and `HybridRAG` into the same answering model, system prompt, and token budget (`make_openai_rag_runner`), evaluates `Engram` through its 3-stage interrogation loop, and grades all methods identically with `default_answer_grader` or a pluggable semantic/model grader, plus `wilson_ci` 95% intervals and leakage checks across `train.jsonl`, `valid.jsonl`, and sync splits.
+
+```bash
+.venv/bin/engram eval \
+  --suite path/to/eval_suite.json \
+  --train-data data/demo/train.jsonl \
+  --adapter artifacts/adapters/demo \
+  --report-out artifacts/eval_report.json \
+  --local --verbose
+```
+
+## Hardware Requirements & Known Limitations
+
+- **Hardware:** Tested on Apple Silicon MacBook Pro (M5 Pro, 24 GB unified memory, macOS). Dual-model local inference (`EM` 3B + `MEM` 1.5B) peaks around `9.21 GB` MLX memory; avoid running concurrent training/inference jobs on 16-24 GB machines.
+- **Parametric Deletion:** `engram sync` detects removed files and warns, but removing a fact from LoRA weights requires full re-ingestion and retraining.
+- **Unvalidated Claims / Scope:** The 4-method comparative framework (`BM25Retriever` vs. `VectorRAGRetriever` vs. `HybridRetriever` vs. `Engram`), `CalibrationTracker` ECE/AUROC fits, and multi-round `engram sync` retention across 5-10 updates are implemented and unit-tested with mock/synthetic fixtures, but have **not** yet been run as full live-model benchmarks on unseen codebases. Existing `examples/sample_corpus` and `src/engram/` tables above do not by themselves establish superiority over dense/hybrid RAG.
 - **Hugging Face Hub (auto-generates model card `README.md`):**
   ```bash
   .venv/bin/engram push artifacts/adapters/demo --repo-id varadaraj772/engram-demo

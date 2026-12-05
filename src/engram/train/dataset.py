@@ -42,6 +42,8 @@ class TrainingExample(BaseModel):
 class AdapterManifest(BaseModel):
     """Metadata written alongside a trained MEM LoRA adapter."""
 
+    schema_version: int = 2
+    engram_version: str = "0.1.0"
     name: str
     backend: Literal["mlx", "torch"]
     base_model: str
@@ -52,6 +54,10 @@ class AdapterManifest(BaseModel):
     lora_alpha: int
     learning_rate: float
     iters: int
+    num_layers: int | None = None
+    lora_keys: list[str] = Field(default_factory=list)
+    best_iter: int | None = None
+    best_val_loss: float | None = None
     created_at: str = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat()
     )

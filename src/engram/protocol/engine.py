@@ -9,6 +9,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 
 from engram.local_llm import LocalChatClient
+from engram.protocol.calibration import calibrate_confidence
 from engram.protocol.memory_client import MemoryModelClient, ProbeResult
 from engram.protocol.prompts import (
     adversarial_judge_prompt,
@@ -30,8 +31,10 @@ class QAProbe(BaseModel):
     question: str
     answer: str
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    calibrated_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     low_confidence: bool = False
     adapter_name: str | None = None
+    cached: bool = False
 
 
 class Stage1Trace(BaseModel):
@@ -217,7 +220,13 @@ class InterrogationEngine:
         self,
         stage: Literal["stage1_grounding", "stage2_entity", "stage3_verify", "stage2_adversarial"],
         question: str,
+        probe_cache: dict[str, QAProbe] | None = None,
     ) -> QAProbe:
+        cache_key = question.strip().lower()
+        if probe_cache is not None and cache_key in probe_cache:
+            cached = probe_cache[cache_key]
+            return cached.model_copy(update={"stage": stage, "cached": True})
+
         if hasattr(self._mem_client, "query_with_confidence"):
             res: ProbeResult = await self._mem_client.query_with_confidence(
                 question, temperature=0.0
@@ -230,14 +239,20 @@ class InterrogationEngine:
             confidence = 1.0
             adapter_name = None
 
-        return QAProbe(
+        cal_conf = calibrate_confidence(confidence)
+        probe = QAProbe(
             stage=stage,
             question=question,
             answer=answer,
             confidence=confidence,
+            calibrated_confidence=cal_conf,
             low_confidence=(confidence < self._confidence_threshold),
             adapter_name=adapter_name,
+            cached=False,
         )
+        if probe_cache is not None:
+            probe_cache[cache_key] = probe
+        return probe
 
     async def _call_em_json(self, prompt: str, temperature: float = 0.0) -> dict[str, Any]:
         last_error: Exception | None = None
@@ -424,8 +439,15 @@ class InterrogationEngine:
             )
         return checks
 
-    async def interrogate(self, query: str, adversarial: bool = False) -> InterrogationResult:
+    async def interrogate(
+        self,
+        query: str,
+        adversarial: bool = False,
+        depth: Literal["fast", "standard", "deep"] = "standard",
+    ) -> InterrogationResult:
         """Execute Stage 1 (Grounding), Stage 2 (Converge), and Stage 3 (Synthesize)."""
+        probe_cache: dict[str, QAProbe] = {}
+
         # ------------------------------------------------------------------
         # Stage 1: Grounding (Cast Wide) — stateless parallel probes at T=0.0
         # ------------------------------------------------------------------
@@ -440,9 +462,9 @@ class InterrogationEngine:
         if not sub_questions:
             sub_questions = [query]
 
-        all_probes: list[QAProbe] = list(
-            await asyncio.gather(*(self._probe_mem("stage1_grounding", q) for q in sub_questions))
-        )
+        all_probes: list[QAProbe] = []
+        for q in sub_questions:
+            all_probes.append(await self._probe_mem("stage1_grounding", q, probe_cache=probe_cache))
         stage1_trace = Stage1Trace(sub_questions=sub_questions, probes=list(all_probes))
 
         idk_counts: dict[str, int] = {}
@@ -458,42 +480,51 @@ class InterrogationEngine:
         known_facts: list[str] = []
         final_s2_status: Literal["converged", "exhaust", "max_turns"] = "max_turns"
 
-        for turn_idx in range(1, self._max_entity_turns + 1):
-            turns_remaining = self._max_entity_turns - turn_idx
-            dead_ends = [q for q, cnt in idk_counts.items() if cnt >= self._dead_end_threshold]
+        has_confident_s1 = any(
+            not _is_idk(p.answer) and not p.low_confidence for p in all_probes
+        )
+        if depth == "fast" and has_confident_s1 and not adversarial:
+            final_s2_status = "converged"
+            known_facts = [
+                p.answer for p in all_probes if not _is_idk(p.answer) and not p.low_confidence
+            ]
+        else:
+            for turn_idx in range(1, self._max_entity_turns + 1):
+                turns_remaining = self._max_entity_turns - turn_idx
+                dead_ends = [q for q, cnt in idk_counts.items() if cnt >= self._dead_end_threshold]
 
-            decision_raw = await self._call_em_json(
-                entity_identification_prompt(
-                    query=query,
-                    probes_summary=_format_probes(all_probes),
-                    turns_remaining=turns_remaining,
-                    dead_ends=dead_ends,
-                    prior_entities=identified_entities,
-                ),
-                temperature=0.0,
-            )
-            decision = EntityTurnDecision.model_validate(decision_raw)
-            if decision.identified_entities:
-                identified_entities = decision.identified_entities
-            if decision.known_facts:
-                known_facts = decision.known_facts
+                decision_raw = await self._call_em_json(
+                    entity_identification_prompt(
+                        query=query,
+                        probes_summary=_format_probes(all_probes),
+                        turns_remaining=turns_remaining,
+                        dead_ends=dead_ends,
+                        prior_entities=identified_entities,
+                    ),
+                    temperature=0.0,
+                )
+                decision = EntityTurnDecision.model_validate(decision_raw)
+                if decision.identified_entities:
+                    identified_entities = decision.identified_entities
+                if decision.known_facts:
+                    known_facts = decision.known_facts
 
-            if decision.status in ("converged", "exhaust"):
-                final_s2_status = decision.status
-                s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=None))
-                break
+                if decision.status in ("converged", "exhaust"):
+                    final_s2_status = decision.status
+                    s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=None))
+                    break
 
-            next_q = (decision.next_question or "").strip()
-            if not next_q or next_q in dead_ends:
-                final_s2_status = "exhaust"
-                s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=None))
-                break
+                next_q = (decision.next_question or "").strip()
+                if not next_q or next_q in dead_ends:
+                    final_s2_status = "exhaust"
+                    s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=None))
+                    break
 
-            probe = await self._probe_mem("stage2_entity", next_q)
-            all_probes.append(probe)
-            if _is_idk(probe.answer) or probe.low_confidence:
-                idk_counts[next_q] = idk_counts.get(next_q, 0) + 1
-            s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=probe))
+                probe = await self._probe_mem("stage2_entity", next_q, probe_cache=probe_cache)
+                all_probes.append(probe)
+                if _is_idk(probe.answer) or probe.low_confidence:
+                    idk_counts[next_q] = idk_counts.get(next_q, 0) + 1
+                s2_turns.append(EntityTurn(turn=turn_idx, decision=decision, probe=probe))
 
         adversarial_checks: list[AdversarialCheck] = []
         if adversarial:
@@ -517,21 +548,25 @@ class InterrogationEngine:
         # ------------------------------------------------------------------
         # Stage 3: Answer Seeking (Verify & Synthesize)
         # ------------------------------------------------------------------
-        verify_raw = await self._call_em_json(
-            answer_verification_prompt(
-                query=query,
-                identified_entities=identified_entities,
-                known_facts=known_facts,
-                probes_summary=_format_probes(all_probes),
-            ),
-            temperature=0.0,
-        )
-        verify = _VerificationResponse.model_validate(verify_raw)
         verification_probe: QAProbe | None = None
-        if verify.needs_verification and verify.verification_question:
-            vq = verify.verification_question.strip()
-            verification_probe = await self._probe_mem("stage3_verify", vq)
-            all_probes.append(verification_probe)
+        skip_verify = depth == "fast"
+        if not skip_verify:
+            verify_raw = await self._call_em_json(
+                answer_verification_prompt(
+                    query=query,
+                    identified_entities=identified_entities,
+                    known_facts=known_facts,
+                    probes_summary=_format_probes(all_probes),
+                ),
+                temperature=0.0,
+            )
+            verify = _VerificationResponse.model_validate(verify_raw)
+            if verify.needs_verification and verify.verification_question:
+                vq = verify.verification_question.strip()
+                verification_probe = await self._probe_mem(
+                    "stage3_verify", vq, probe_cache=probe_cache
+                )
+                all_probes.append(verification_probe)
 
         conflicting_probes = bool(adversarial and adversarial_checks and not known_facts)
         synth_raw = await self._call_em_json(

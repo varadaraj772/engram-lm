@@ -8,10 +8,64 @@ import zipfile
 from pathlib import Path
 
 from huggingface_hub import HfApi, snapshot_download
+from pydantic import BaseModel, Field
 
 from engram.train.dataset import AdapterManifest
 
 CHECKSUM_FILENAME = "checksums.sha256"
+
+
+class CartridgeInspection(BaseModel):
+    """Metadata and integrity report for a `.engram` archive without loading weights."""
+
+    archive_path: str
+    manifest: AdapterManifest
+    files: dict[str, int] = Field(default_factory=dict)
+    checksums_valid: bool
+    indexed_files_count: int = 0
+    adapter_config: dict[str, object] = Field(default_factory=dict)
+
+
+def inspect_cartridge(engram_file: Path) -> CartridgeInspection:
+    """Inspect a `.engram` cartridge's manifest, config, and checksums without extracting."""
+    if not engram_file.exists():
+        raise FileNotFoundError(f"Cartridge archive not found: {engram_file}")
+
+    with zipfile.ZipFile(engram_file, mode="r") as zf:
+        names = set(zf.namelist())
+        if CHECKSUM_FILENAME not in names or "manifest.json" not in names:
+            raise ValueError(f"Invalid .engram archive: missing manifest or {CHECKSUM_FILENAME}")
+
+        checksums: dict[str, str] = json.loads(zf.read(CHECKSUM_FILENAME).decode("utf-8"))
+        checksums_valid = True
+        file_sizes: dict[str, int] = {}
+        for filename, expected_hash in checksums.items():
+            if filename not in names:
+                checksums_valid = False
+                continue
+            raw = zf.read(filename)
+            file_sizes[filename] = len(raw)
+            if _sha256_bytes(raw) != expected_hash:
+                checksums_valid = False
+
+        manifest = AdapterManifest.model_validate_json(zf.read("manifest.json").decode("utf-8"))
+        adapter_cfg: dict[str, object] = {}
+        if "adapter_config.json" in names:
+            adapter_cfg = json.loads(zf.read("adapter_config.json").decode("utf-8"))
+
+        indexed_count = 0
+        if "corpus_state.json" in names:
+            state_data = json.loads(zf.read("corpus_state.json").decode("utf-8"))
+            indexed_count = len(state_data.get("files", {}))
+
+    return CartridgeInspection(
+        archive_path=str(engram_file),
+        manifest=manifest,
+        files=file_sizes,
+        checksums_valid=checksums_valid,
+        indexed_files_count=indexed_count,
+        adapter_config=adapter_cfg,
+    )
 
 
 def _sha256_bytes(data: bytes) -> str:

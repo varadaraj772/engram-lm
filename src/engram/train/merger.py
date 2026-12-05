@@ -14,6 +14,17 @@ from engram.train.dataset import AdapterManifest
 MergeMethod = Literal["linear", "slerp"]
 
 
+def compute_proportional_alpha(prior_samples: int, delta_samples: int) -> float:
+    """Sample-count heuristic for merge weight; does not establish semantic compatibility or retention."""
+    if delta_samples <= 0:
+        return 0.0
+    safe_prior = max(0, prior_samples)
+    if safe_prior == 0:
+        return 0.5
+    raw = delta_samples / (safe_prior + delta_samples)
+    return round(min(0.5, max(0.05, raw)), 4)
+
+
 def _slerp_tensor(a: np.ndarray, b: np.ndarray, t: float, dot_threshold: float = 0.9995) -> np.ndarray:
     """Spherical linear interpolation between two tensors, falling back to linear when collinear."""
     a_flat = a.astype(np.float32).ravel()

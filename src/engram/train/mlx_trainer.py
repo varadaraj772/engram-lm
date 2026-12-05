@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import gc
 import json
 import shutil
 from pathlib import Path
 from typing import Any, cast
 
+from engram import __version__
 from engram.train.dataset import AdapterManifest, resolve_data_splits
 
 
@@ -30,6 +32,7 @@ def train_mlx_lora(
     selects the checkpoint with the lowest validation loss.
     """
     try:
+        import mlx.core as mx
         import mlx.optimizers as optim
         from mlx_lm import load
         from mlx_lm.tuner import linear_to_lora_layers, train
@@ -113,26 +116,35 @@ def train_mlx_lora(
 
     best_cb = _BestValCallback()
     optimizer = optim.AdamW(learning_rate=learning_rate)
-    train(
-        model=model,
-        optimizer=optimizer,
-        train_dataset=train_dataset,
-        val_dataset=valid_dataset,
-        args=training_args,
-        training_callback=best_cb,
-    )
+    best_iter: int | None = None
+    best_val_loss: float | None = None
 
-    # Copy the saved checkpoint with the lowest validation loss to adapters.safetensors
-    best_candidates: list[tuple[float, Path]] = []
-    for it, loss in best_cb.val_losses.items():
-        ckpt_file = adapter_dir / f"{it:07d}_adapters.safetensors"
-        if ckpt_file.exists():
-            best_candidates.append((loss, ckpt_file))
-    if best_candidates:
-        _, best_ckpt = min(best_candidates, key=lambda pair: pair[0])
-        shutil.copy2(best_ckpt, adapter_file)
+    try:
+        train(
+            model=model,
+            optimizer=optimizer,
+            train_dataset=train_dataset,
+            val_dataset=valid_dataset,
+            args=training_args,
+            training_callback=best_cb,
+        )
+
+        # Copy the saved checkpoint with the lowest validation loss to adapters.safetensors
+        best_candidates: list[tuple[float, int, Path]] = []
+        for it, loss in best_cb.val_losses.items():
+            ckpt_file = adapter_dir / f"{it:07d}_adapters.safetensors"
+            if ckpt_file.exists():
+                best_candidates.append((loss, it, ckpt_file))
+        if best_candidates:
+            best_val_loss, best_iter, best_ckpt = min(best_candidates, key=lambda item: item[0])
+            shutil.copy2(best_ckpt, adapter_file)
+    finally:
+        del model, optimizer, train_dataset, valid_dataset
+        gc.collect()
+        mx.clear_cache()
 
     manifest = AdapterManifest(
+        engram_version=__version__,
         name=adapter_name,
         backend="mlx",
         base_model=base_model,
@@ -143,6 +155,10 @@ def train_mlx_lora(
         lora_alpha=lora_alpha,
         learning_rate=learning_rate,
         iters=iters,
+        num_layers=num_layers,
+        lora_keys=list(lora_params["keys"]),
+        best_iter=best_iter,
+        best_val_loss=round(best_val_loss, 4) if best_val_loss is not None else None,
     )
     (adapter_dir / "manifest.json").write_text(
         manifest.model_dump_json(indent=2),

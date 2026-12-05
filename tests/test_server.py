@@ -194,7 +194,9 @@ def test_cli_connection_error_shows_helpful_hint(monkeypatch: Any, tmp_path: Pat
     runner = CliRunner()
 
     class _FailingEngine:
-        async def interrogate(self, _query: str, adversarial: bool = False) -> Any:
+        async def interrogate(
+            self, _query: str, adversarial: bool = False, depth: str = "standard"
+        ) -> Any:
             raise RuntimeError("LLM JSON call failed after retries: Connection error.")
 
     monkeypatch.setattr(
