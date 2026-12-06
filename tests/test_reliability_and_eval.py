@@ -28,9 +28,15 @@ from engram.evals.framework import (
 )
 from engram.protocol.calibration import CalibrationTracker, calibrate_confidence
 from engram.protocol.engine import InterrogationEngine
-from engram.resources import MemorySnapshot, ResourceGuardError, preflight_check
+from engram.resources import (
+    MemorySnapshot,
+    ResourceGuardError,
+    _find_active_model_pids,
+    preflight_check,
+)
 from engram.train.dataset import AdapterManifest
 from engram.train.merger import compute_proportional_alpha
+from engram.train.mlx_trainer import _promote_best_checkpoint
 from engram.train.packager import inspect_cartridge, pack_cartridge
 
 
@@ -77,6 +83,37 @@ def test_preflight_check_blocks_unsafe_states() -> None:
     )
     with pytest.raises(ResourceGuardError, match="swap usage"):
         preflight_check("train", estimated_gb=4.5, snapshot=high_swap)
+
+
+def test_process_detection_excludes_ancestry_but_catches_independent_jobs() -> None:
+    ps_table = "\n".join(
+        [
+            "  PID  PPID COMMAND",
+            "  300     1 /bin/zsh -c time HF_HUB_OFFLINE=1 .venv/bin/engram eval --suite s.json",
+            "  400   300 /bin/zsh -c .venv/bin/engram eval --suite s.json",
+            "  500   400 /Users/varada/Projects/engram-lm/.venv/bin/python .venv/bin/engram eval --suite s.json",
+            "  777     1 /Applications/Antigravity.app/agy --add-dir=/Users/varada/Projects/engram-lm",
+            "  888     1 .venv/bin/engram inspect artifacts/demo.engram",
+            "  999     1 .venv/bin/python -m mlx_lm.lora --model Qwen/Qwen2.5-1.5B-Instruct",
+        ]
+    )
+    # Independent mlx_lm process (999) is detected; launcher ancestry (300, 400, 500) and unrelated (777, 888) are excluded
+    assert _find_active_model_pids(ps_table, my_pid=500, my_ppid=400) == [999]
+
+    # Without PID 999: zsh -c wrapped CLI returns empty
+    ps_clean = "\n".join(ps_table.splitlines()[:-1])
+    assert _find_active_model_pids(ps_clean, my_pid=500, my_ppid=400) == []
+
+    # Direct CLI execution (no launcher shell in ps) returns empty
+    ps_direct = "\n".join(
+        [
+            "  PID  PPID COMMAND",
+            "  500     1 /Users/varada/Projects/engram-lm/.venv/bin/python .venv/bin/engram eval --suite s.json",
+            "  777     1 /Applications/Antigravity.app/agy --add-dir=/Users/varada/Projects/engram-lm",
+            "  888     1 .venv/bin/engram inspect artifacts/demo.engram",
+        ]
+    )
+    assert _find_active_model_pids(ps_direct, my_pid=500, my_ppid=1) == []
 
 
 def test_proportional_alpha_prevents_exponential_forgetting() -> None:
@@ -190,6 +227,10 @@ async def test_comparative_eval_framework_and_leakage_check(tmp_path: Path) -> N
     assert leakage.has_leakage is True
     assert leakage.leaked_case_ids == ["c1"]
 
+    async def _mock_rag(q: str, ctx: list[Any]) -> str:
+        joined = " ".join(c.text for c in ctx)
+        return "Aegis-256" if "Aegis-256" in joined else "NOT_IN_CORPUS"
+
     async def _mock_engram(q: str) -> str:
         return "NOT_IN_CORPUS" if "Series D" in q else "Aegis-256"
 
@@ -197,12 +238,22 @@ async def test_comparative_eval_framework_and_leakage_check(tmp_path: Path) -> N
         suite=suite,
         corpus_dir=Path("examples/sample_corpus"),
         engram_runner=_mock_engram,
+        rag_runner=_mock_rag,
         train_jsonl=train_jsonl,
     )
     methods = {r.method: r for r in report.results}
     assert {"BM25", "VectorRAG", "HybridRAG", "Engram (MeMo)"} <= set(methods)
     assert methods["Engram (MeMo)"].accuracy == 1.0
     assert methods["Engram (MeMo)"].hallucination_rate == 0.0
+
+    # Retrieval-only run must NOT fabricate Track B answer metrics
+    ret_only = await run_comparative_benchmark(
+        suite=suite,
+        corpus_dir=Path("examples/sample_corpus"),
+    )
+    assert len(ret_only.retrieval_results) == 3
+    assert ret_only.qa_results == []
+    assert ret_only.results == []
     lo, hi = wilson_ci(2, 2)
     assert 0.0 < lo <= hi <= 1.0
 
@@ -443,3 +494,23 @@ def test_proportional_alpha_comprehensive_edge_cases() -> None:
         prior += 20
     assert retention_prop > 0.5
     assert retention_fixed < 0.02
+
+
+def test_promote_best_checkpoint_handles_mlx_zero_based_iterations(tmp_path: Path) -> None:
+    adapter_dir = tmp_path / "eval_v2"
+    adapter_dir.mkdir()
+    (adapter_dir / "0000025_adapters.safetensors").write_bytes(b"ckpt-25")
+    (adapter_dir / "0000125_adapters.safetensors").write_bytes(b"ckpt-125-best")
+    (adapter_dir / "0000150_adapters.safetensors").write_bytes(b"ckpt-150-final")
+    adapter_file = adapter_dir / "adapters.safetensors"
+    adapter_file.write_bytes(b"ckpt-150-final")
+
+    # mlx_lm reports iteration = it - 1 (124 for checkpoint 0000125)
+    best_iter, best_loss = _promote_best_checkpoint(
+        adapter_dir=adapter_dir,
+        adapter_file=adapter_file,
+        val_losses={24: 1.784, 124: 0.176, 149: 0.328},
+    )
+    assert best_iter == 125
+    assert best_loss == pytest.approx(0.176)
+    assert adapter_file.read_bytes() == b"ckpt-125-best"

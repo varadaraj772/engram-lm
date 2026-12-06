@@ -11,13 +11,18 @@ from typing import Any, Literal, TypeVar
 import httpx
 import typer
 import uvicorn
-from openai import APIConnectionError
+from openai import APIConnectionError, AsyncOpenAI
 from rich.console import Console
 from rich.panel import Panel
 from rich.tree import Tree
 
 from engram.config import EngramSettings, get_settings
-from engram.evals.framework import EvalSuite, make_openai_rag_runner, run_comparative_benchmark
+from engram.evals.framework import (
+    EvalSuite,
+    GradeMode,
+    make_openai_rag_runner,
+    run_comparative_benchmark,
+)
 from engram.evals.noise_benchmark import REAL_CORPUS_BENCHMARK_CASES, run_noise_benchmark
 from engram.local_llm import LocalChatClient, clear_local_model_cache
 from engram.protocol.engine import InterrogationEngine, InterrogationResult, QAProbe
@@ -25,6 +30,7 @@ from engram.protocol.memory_client import LocalMemoryClient, MemoryModelClient
 from engram.protocol.router import CartridgeRouter
 from engram.resources import ResourceGuardError, preflight_check
 from engram.server.app import create_app
+from engram.shared_mlx import SharedMLXHandle, get_shared_mlx_handle
 from engram.synth.pipeline import ReflectionSynthesizer
 from engram.synth.tracker import save_corpus_state, scan_corpus_changes
 from engram.train.dataset import AdapterManifest
@@ -166,6 +172,21 @@ def _effective_em_config(settings: EngramSettings, local: bool) -> tuple[str, st
     return base_url, settings.em_api_key, model
 
 
+def _resolve_shared_handle(
+    adapter_dir: Path, em_base_url: str, em_model: str
+) -> SharedMLXHandle | None:
+    """Return a SharedMLXHandle only when local MLX EM and MEM share the exact same base model."""
+    if em_base_url.strip().lower() != "local":
+        return None
+    manifest_path = adapter_dir / "manifest.json"
+    if not manifest_path.exists():
+        return None
+    manifest = AdapterManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+    if manifest.backend == "mlx" and manifest.base_model == em_model:
+        return get_shared_mlx_handle(manifest.base_model, adapter_dir)
+    return None
+
+
 def _build_engine(
     adapter_dir: Path,
     local: bool = False,
@@ -174,6 +195,7 @@ def _build_engine(
     settings = get_settings()
     base_url, api_key, model = _effective_em_config(settings, local=local)
     mem_client: MemoryModelClient
+    shared_handle: SharedMLXHandle | None = None
     if adapters_dir is not None:
         em_client = (
             LocalChatClient(model=model) if base_url.strip().lower() == "local" else None
@@ -184,7 +206,8 @@ def _build_engine(
             em_model=model,
         )
     else:
-        mem_client = LocalMemoryClient(adapter_dir=adapter_dir)
+        shared_handle = _resolve_shared_handle(adapter_dir, base_url, model)
+        mem_client = LocalMemoryClient(adapter_dir=adapter_dir, shared_handle=shared_handle)
     return InterrogationEngine.from_config(
         em_base_url=base_url,
         em_api_key=api_key,
@@ -194,6 +217,7 @@ def _build_engine(
         max_entity_turns=settings.max_entity_turns,
         dead_end_threshold=settings.dead_end_threshold,
         confidence_threshold=settings.mem_confidence_threshold,
+        shared_handle=shared_handle,
     )
 
 
@@ -659,32 +683,110 @@ def eval_cmd(
     force_memory: bool = typer.Option(
         False, "--force-memory", help="Bypass preflight unified-memory guardrail"
     ),
+    rag_reader: Literal["auto", "none", "mlx", "openai"] = typer.Option(
+        "auto",
+        "--rag-reader",
+        help="Track B answering backend for RAG baselines: auto, none (Track A only), mlx, or openai",
+    ),
+    rag_model: str | None = typer.Option(
+        None,
+        "--rag-model",
+        help="Model ID for Track B RAG reader (defaults to Qwen/Qwen2.5-3B-Instruct for mlx, EM_MODEL for openai)",
+    ),
+    grade_mode: GradeMode = typer.Option(
+        "normalized",
+        "--grade-mode",
+        help="Answer grading mode for Track B/C: normalized, exact, or safe",
+    ),
 ) -> None:
     """Run distractor-noise or comparative 4-method benchmark."""
     settings = get_settings()
-    base_url, _, _ = _effective_em_config(settings, local=local)
-    if adapter is not None and adapter.exists():
-        est_gb = 9.0 if base_url.strip().lower() == "local" else 2.5
+    base_url, _, em_model = _effective_em_config(settings, local=local)
+    has_adapter = adapter is not None and adapter.exists()
+    shared_handle = (
+        _resolve_shared_handle(adapter, base_url, em_model)
+        if adapter is not None and has_adapter
+        else None
+    )
+    if has_adapter:
+        if shared_handle is not None:
+            est_gb = 7.0
+        else:
+            est_gb = 9.0 if (base_url.strip().lower() == "local" or rag_reader == "mlx") else 2.5
         _guard_memory("eval", estimated_gb=est_gb, force_memory=force_memory)
+    elif rag_reader == "mlx":
+        _guard_memory("eval --rag-reader mlx", estimated_gb=6.5, force_memory=force_memory)
+
     target_corpus = (
         Path("src/engram")
         if real_corpus and corpus_dir == Path("examples/sample_corpus")
         else corpus_dir
     )
-    engine = _build_engine(adapter, local=local) if adapter is not None and adapter.exists() else None
+    engine = _build_engine(adapter, local=local) if adapter is not None and has_adapter else None
 
     if suite is not None:
         eval_suite = EvalSuite.from_json(suite)
 
         async def _engram_fn(q: str) -> str:
             assert engine is not None
-            return (await engine.interrogate(q)).answer
+            try:
+                return (await engine.interrogate(q)).answer
+            except Exception as exc:  # noqa: BLE001
+                return f"[ERROR] {type(exc).__name__}: {exc}"
 
-        rag_runner = (
-            make_openai_rag_runner(engine._em_client, engine._em_model)  # noqa: SLF001
-            if engine is not None
-            else None
-        )
+        rag_runner = None
+        rag_backend_label: str | None = None
+        rag_model_label: str | None = None
+        if rag_reader == "mlx":
+            rag_backend_label = "mlx"
+            rag_model_label = rag_model or "Qwen/Qwen2.5-3B-Instruct"
+            rag_shared = (
+                shared_handle
+                if shared_handle is not None and rag_model_label == shared_handle.base_model
+                else None
+            )
+            if rag_shared is not None:
+                rag_client: Any = LocalChatClient(
+                    model=rag_model_label,
+                    backend="mlx",
+                    max_tokens=256,
+                    shared_handle=rag_shared,
+                )
+            else:
+                rag_client = LocalChatClient(
+                    model=rag_model_label, backend="mlx", max_tokens=256
+                )
+            rag_runner = make_openai_rag_runner(
+                rag_client,
+                rag_model_label,
+                temperature=0.0,
+                max_tokens=256,
+                timeout_s=45.0,
+            )
+        elif rag_reader == "openai":
+            rag_backend_label = "openai"
+            rag_model_label = rag_model or settings.em_model
+            rag_client = AsyncOpenAI(
+                base_url=settings.em_base_url, api_key=settings.em_api_key
+            )
+            rag_runner = make_openai_rag_runner(
+                rag_client,
+                rag_model_label,
+                temperature=0.0,
+                max_tokens=256,
+                timeout_s=45.0,
+            )
+        elif rag_reader == "auto" and engine is not None:
+            rag_backend_label = "mlx" if base_url.strip().lower() == "local" else "openai"
+            rag_model_label = engine._em_model  # noqa: SLF001
+            rag_runner = make_openai_rag_runner(
+                engine._em_client,  # noqa: SLF001
+                rag_model_label,
+                temperature=0.0,
+                max_tokens=256,
+                timeout_s=45.0,
+            )
+
         valid_data = (
             train_data.with_name("valid.jsonl")
             if train_data is not None and train_data.with_name("valid.jsonl").exists()
@@ -699,6 +801,14 @@ def eval_cmd(
                 rag_runner=rag_runner,
                 train_jsonl=train_data,
                 valid_jsonl=valid_data,
+                checkpoint_path=report_out,
+                rag_reader_backend=rag_backend_label,
+                rag_reader_model=rag_model_label,
+                rag_temperature=0.0,
+                rag_max_tokens=256,
+                rag_timeout_s=45.0,
+                engram_adapter=str(adapter) if engine is not None else None,
+                grade_mode=grade_mode,
             ),
             base_url=base_url,
         )

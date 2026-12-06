@@ -21,6 +21,7 @@ from engram.protocol.prompts import (
     entity_identification_prompt,
     grounding_prompt,
 )
+from engram.shared_mlx import SharedMLXHandle
 from engram.synth.pipeline import AsyncChatClient, extract_json_payload
 
 
@@ -200,10 +201,13 @@ class InterrogationEngine:
         max_entity_turns: int = 3,
         dead_end_threshold: int = 2,
         confidence_threshold: float = 0.55,
+        shared_handle: SharedMLXHandle | None = None,
     ) -> InterrogationEngine:
         """Construct an InterrogationEngine using a local MLX/Torch model or OpenAI client."""
         if em_base_url.strip().lower() == "local":
-            em_client: AsyncChatClient = LocalChatClient(model=em_model)
+            em_client: AsyncChatClient = LocalChatClient(
+                model=em_model, shared_handle=shared_handle
+            )
         else:
             em_client = AsyncOpenAI(base_url=em_base_url, api_key=em_api_key)
         return cls(

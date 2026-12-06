@@ -7,6 +7,8 @@ import gc
 from dataclasses import dataclass
 from typing import Any
 
+from engram.shared_mlx import SharedMLXHandle, clear_shared_mlx_cache
+
 # Process-wide cache so a local model is loaded only once per command.
 _MODEL_CACHE: dict[str, tuple[Any, Any, str]] = {}
 
@@ -31,6 +33,7 @@ def clear_local_model_cache() -> None:
                 torch.cuda.empty_cache()
         except ImportError:
             pass
+    clear_shared_mlx_cache()
 
 
 @dataclass
@@ -94,6 +97,46 @@ def _load_local_model(model_id: str, backend: str = "auto") -> tuple[Any, Any, s
         ) from exc
 
 
+def _format_chat_prompt(tokenizer: Any, messages: list[dict[str, str]]) -> str:
+    if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
+        return str(
+            tokenizer.apply_chat_template(
+                messages,
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+        )
+    return "\n".join(f"{m['role']}: {m['content']}" for m in messages) + "\nassistant:"
+
+
+def _generate_shared_em(
+    handle: SharedMLXHandle,
+    messages: list[dict[str, str]],
+    temperature: float,
+    max_tokens: int,
+) -> str:
+    import mlx.core as mx
+    from mlx_lm import generate
+    from mlx_lm.sample_utils import make_sampler
+
+    model, tokenizer = handle.ensure_loaded()
+    prompt_text = _format_chat_prompt(tokenizer, messages)
+    sampler = make_sampler(temp=temperature)
+    with handle.use_lora(False):
+        try:
+            output = generate(
+                model,
+                tokenizer,
+                prompt=prompt_text,
+                max_tokens=max_tokens,
+                sampler=sampler,
+                verbose=False,
+            )
+            return str(output).strip()
+        finally:
+            mx.clear_cache()
+
+
 def _generate_sync(
     model_id: str,
     messages: list[dict[str, str]],
@@ -102,15 +145,7 @@ def _generate_sync(
     backend: str,
 ) -> str:
     model, tokenizer, active_backend = _load_local_model(model_id, backend=backend)
-
-    if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
-        prompt_text = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-    else:
-        prompt_text = "\n".join(f"{m['role']}: {m['content']}" for m in messages) + "\nassistant:"
+    prompt_text = _format_chat_prompt(tokenizer, messages)
 
     if active_backend == "mlx":
         import mlx.core as mx
@@ -144,11 +179,18 @@ def _generate_sync(
 
 
 class _LocalCompletions:
-    def __init__(self, default_model: str, backend: str = "auto", max_tokens: int = 1536) -> None:
+    def __init__(
+        self,
+        default_model: str,
+        backend: str = "auto",
+        max_tokens: int = 1536,
+        shared_handle: SharedMLXHandle | None = None,
+    ) -> None:
         self._default_model = default_model
         self._backend = backend
         self._max_tokens = max_tokens
-        self._lock = asyncio.Lock()
+        self._shared_handle = shared_handle
+        self._lock = shared_handle.lock if shared_handle is not None else asyncio.Lock()
 
     async def create(
         self,
@@ -162,29 +204,56 @@ class _LocalCompletions:
         target_model = model or self._default_model
         tokens = max_tokens or self._max_tokens
         async with self._lock:
-            text = await asyncio.to_thread(
-                _generate_sync,
-                target_model,
-                messages,
-                temperature,
-                tokens,
-                self._backend,
-            )
+            if self._shared_handle is not None:
+                text = await asyncio.to_thread(
+                    _generate_shared_em,
+                    self._shared_handle,
+                    messages,
+                    temperature,
+                    tokens,
+                )
+            else:
+                text = await asyncio.to_thread(
+                    _generate_sync,
+                    target_model,
+                    messages,
+                    temperature,
+                    tokens,
+                    self._backend,
+                )
         return LocalChatResponse(choices=[LocalChatChoice(message=LocalChatMessage(content=text))])
 
 
 class _LocalChat:
-    def __init__(self, default_model: str, backend: str = "auto", max_tokens: int = 1536) -> None:
+    def __init__(
+        self,
+        default_model: str,
+        backend: str = "auto",
+        max_tokens: int = 1536,
+        shared_handle: SharedMLXHandle | None = None,
+    ) -> None:
         self.completions = _LocalCompletions(
             default_model=default_model,
             backend=backend,
             max_tokens=max_tokens,
+            shared_handle=shared_handle,
         )
 
 
 class LocalChatClient:
     """AsyncChatClient backed by a cached local MLX or Torch language model."""
 
-    def __init__(self, model: str, backend: str = "auto", max_tokens: int = 1536) -> None:
+    def __init__(
+        self,
+        model: str,
+        backend: str = "auto",
+        max_tokens: int = 1536,
+        shared_handle: SharedMLXHandle | None = None,
+    ) -> None:
         self.model = model
-        self.chat = _LocalChat(default_model=model, backend=backend, max_tokens=max_tokens)
+        self.chat = _LocalChat(
+            default_model=model,
+            backend=backend,
+            max_tokens=max_tokens,
+            shared_handle=shared_handle,
+        )

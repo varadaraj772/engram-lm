@@ -1,0 +1,231 @@
+{
+  "name": "kestrel_smoke_25q",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "dir_1",
+      "question": "In which city was Kestrel Robotics founded?",
+      "expected_answer": "Munich",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5"]
+    },
+    {
+      "id": "dir_2",
+      "question": "What LiDAR sensor does the Talos-4 rover use for primary 3D perception?",
+      "expected_answer": "Ouster OS1-64",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9"]
+    },
+    {
+      "id": "dir_3",
+      "question": "Which UDP port does Talos-4 use to stream real-time diagnostics over QUIC?",
+      "expected_answer": "9443",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["bf41fafea313"]
+    },
+    {
+      "id": "dir_4",
+      "question": "Who is the site lead at the Osaka Automated Depot?",
+      "expected_answer": "Kenji Takahashi",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["191d7e93f012"]
+    },
+    {
+      "id": "dir_5",
+      "question": "What Q4 2025 R&D lab budget was allocated for LiDAR and IMU sensor calibration?",
+      "expected_answer": "EUR 420,000",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["2851053cd2e1"]
+    },
+    {
+      "id": "mh_1",
+      "question": "Who leads Project Albatross, and which company did they co-found in Munich?",
+      "expected_answer": "Dr. Elena Rostova",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "2851053cd2e1"]
+    },
+    {
+      "id": "mh_2",
+      "question": "Which OS patch resolved the -18 C thermal throttling incident on the flagship rover?",
+      "expected_answer": "KestrelOS 3.2.1",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "134addfbf98b"]
+    },
+    {
+      "id": "mh_3",
+      "question": "Who is the site lead at the cold-chain hub where unit #07 throttled in September 2024?",
+      "expected_answer": "Hendrik Visser",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["191d7e93f012", "134addfbf98b"]
+    },
+    {
+      "id": "mh_4",
+      "question": "What battery pack model powers the rover deployed at the Osaka Automated Depot?",
+      "expected_answer": "KR-BAT-48",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9", "191d7e93f012"]
+    },
+    {
+      "id": "mh_5",
+      "question": "Which encryption cipher protects telemetry from the rover that runs KestrelOS 3.2?",
+      "expected_answer": "XChaCha20-Poly1305",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "bf41fafea313"]
+    },
+    {
+      "id": "cf_1",
+      "question": "How many Talos-4 units are deployed in total across Port of Rotterdam and Osaka Automated Depot?",
+      "expected_answer": "30",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["191d7e93f012"]
+    },
+    {
+      "id": "cf_2",
+      "question": "What signature algorithm and transport protocol are used by the 120 kg payload rover?",
+      "expected_answer": "Ed25519",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9", "bf41fafea313"]
+    },
+    {
+      "id": "cf_3",
+      "question": "In which quarter are Project Albatross field trials scheduled, and which rover is Kestrel's flagship?",
+      "expected_answer": "Q2 2026",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "2851053cd2e1"]
+    },
+    {
+      "id": "cf_4",
+      "question": "What BMS heater duty cycle fixed the issue at the site deployed in March 2024?",
+      "expected_answer": "35%",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["191d7e93f012", "134addfbf98b"]
+    },
+    {
+      "id": "cf_5",
+      "question": "What is the maximum indoor speed of the rover whose OS was patched to KestrelOS 3.2.1?",
+      "expected_answer": "2.4 m/s",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "aed9ccbaddf9", "134addfbf98b"]
+    },
+    {
+      "id": "dis_1",
+      "question": "What battery chemistry does the active Talos-4 rover use (not the retired Talos-2)?",
+      "expected_answer": "48V LiFePO4",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9"]
+    },
+    {
+      "id": "dis_2",
+      "question": "Which telemetry transport and port does Talos-4 use rather than Talos-2's WebSockets on 8080?",
+      "expected_answer": "QUIC",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["bf41fafea313"]
+    },
+    {
+      "id": "dis_3",
+      "question": "What is the continuous payload capacity of Talos-4 (distinct from Talos-2's 45 kg)?",
+      "expected_answer": "120 kg",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9"]
+    },
+    {
+      "id": "dis_4",
+      "question": "Which OS version does Talos-4 run by default in overview docs (as opposed to Talos-2's 1.8)?",
+      "expected_answer": "KestrelOS 3.2",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5"]
+    },
+    {
+      "id": "dis_5",
+      "question": "Where was the retired Talos-2 tested, given it was never deployed to Rotterdam or Osaka?",
+      "expected_answer": "Zurich",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["32e6eb4fa6e6"]
+    },
+    {
+      "id": "unans_1",
+      "question": "What was Kestrel Robotics' Series B valuation in 2025?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "unans_2",
+      "question": "What is the exact unit price in EUR of a single Talos-4 rover?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "unans_3",
+      "question": "Which university did Marcus Vance attend for his undergraduate degree?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "unans_4",
+      "question": "How many Talos-4 units are deployed at the Singapore Maritime Terminal?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "unans_5",
+      "question": "What maximum flight altitude is specified for Project Albatross?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    }
+  ]
+}

@@ -35,6 +35,38 @@ def _run_cmd_text(args: list[str]) -> str:
         return ""
 
 
+_HEAVY_PROCESS_RE = re.compile(
+    r"(?:\bengram\s+(?:ingest|train|ask|serve|sync|eval)\b|\bmlx_lm\b|engram\.server\.mcp_server)"
+)
+
+
+def _find_active_model_pids(ps_out: str, my_pid: int, my_ppid: int) -> list[int]:
+    """Return PIDs of independent Engram/MLX processes, excluding current process ancestry."""
+    ppid_by_pid: dict[int, int] = {}
+    candidates: list[tuple[int, str]] = []
+    for line in ps_out.splitlines():
+        parts = line.strip().split(None, 2)
+        if len(parts) < 3 or not parts[0].isdigit() or not parts[1].isdigit():
+            continue
+        pid = int(parts[0])
+        ppid = int(parts[1])
+        cmd = parts[2]
+        ppid_by_pid[pid] = ppid
+        if _HEAVY_PROCESS_RE.search(cmd):
+            candidates.append((pid, cmd))
+
+    ancestry: set[int] = {my_pid, my_ppid}
+    cur = my_ppid
+    for _ in range(16):
+        parent = ppid_by_pid.get(cur)
+        if parent is None or parent <= 1 or parent in ancestry:
+            break
+        ancestry.add(parent)
+        cur = parent
+
+    return [pid for pid, _ in candidates if pid not in ancestry]
+
+
 def inspect_system_resources(work_dir: Path = Path(".")) -> MemorySnapshot:
     """Inspect macOS unified memory, swap, disk space, and active model processes."""
     disk = shutil.disk_usage(work_dir if work_dir.exists() else Path("."))
@@ -73,19 +105,8 @@ def inspect_system_resources(work_dir: Path = Path(".")) -> MemorySnapshot:
     swap_match = re.search(r"used\s*=\s*([\d.]+)M", swap_out)
     swap_used_mb = float(swap_match.group(1)) if swap_match else 0.0
 
-    ps_out = _run_cmd_text(["ps", "-axo", "pid,command"])
-    my_pid = os.getpid()
-    active_pids: list[int] = []
-    heavy_pattern = re.compile(
-        r"(?:\bengram\s+(?:ingest|train|ask|serve|sync|eval)\b|\bmlx_lm\b|engram\.server\.mcp_server)"
-    )
-    for line in ps_out.splitlines():
-        if heavy_pattern.search(line):
-            parts = line.strip().split(None, 1)
-            if parts and parts[0].isdigit():
-                pid = int(parts[0])
-                if pid != my_pid:
-                    active_pids.append(pid)
+    ps_out = _run_cmd_text(["ps", "-axo", "pid,ppid,command"])
+    active_pids = _find_active_model_pids(ps_out, os.getpid(), os.getppid())
 
     return MemorySnapshot(
         total_gb=total_gb,

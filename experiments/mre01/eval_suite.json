@@ -1,0 +1,446 @@
+{
+  "name": "mre01_eval_suite",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "mre01_dir_01",
+      "question": "Provide the verification code belonging to Kestrel-South.",
+      "expected_answer": "KRS-3907-M",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_02"
+      ]
+    },
+    {
+      "id": "mre01_dir_02",
+      "question": "Report the operating pressure recorded for Vespera Core.",
+      "expected_answer": "318 kPa",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_03"
+      ]
+    },
+    {
+      "id": "mre01_dir_03",
+      "question": "Name the chief engineer overseeing Onyx-Beta.",
+      "expected_answer": "Kaelen Dross",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_06"
+      ]
+    },
+    {
+      "id": "mre01_dir_04",
+      "question": "State the beam pulse width configured at Solstice Lab B.",
+      "expected_answer": "27.4 ms",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_08"
+      ]
+    },
+    {
+      "id": "mre01_dir_05",
+      "question": "Tell me the expedition depth logged by Dr. Maren Lind.",
+      "expected_answer": "3420 meters",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_09"
+      ]
+    },
+    {
+      "id": "mre01_dir_06",
+      "question": "Supply the mirror output rating for Project Helios-1.",
+      "expected_answer": "615 kW",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_11"
+      ]
+    },
+    {
+      "id": "mre01_dir_07",
+      "question": "Give the archivist's name for Austral Vault.",
+      "expected_answer": "Selene Marek",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_14"
+      ]
+    },
+    {
+      "id": "mre01_dir_08",
+      "question": "Provide the max throughput supported by Tarkin Bridge.",
+      "expected_answer": "68 Gbps",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_16"
+      ]
+    },
+    {
+      "id": "mre01_dir_09",
+      "question": "Report the battery voltage listed for Cobalt Beacon.",
+      "expected_answer": "72.4 volts",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_18"
+      ]
+    },
+    {
+      "id": "mre01_dir_10",
+      "question": "State the quorum size required by Lotus Protocol.",
+      "expected_answer": "15 nodes",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_22"
+      ]
+    },
+    {
+      "id": "mre01_par_01",
+      "question": "How frequently must cryptographic keys be rotated on Kestrel-North?",
+      "expected_answer": "17 hours",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_par_02",
+      "question": "How many minutes elapse during a Vespera Edge purge cycle?",
+      "expected_answer": "58 minutes",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_04"
+      ]
+    },
+    {
+      "id": "mre01_par_03",
+      "question": "At which radio frequency does Onyx-Alpha transmit its carrier?",
+      "expected_answer": "734.5 MHz",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_05"
+      ]
+    },
+    {
+      "id": "mre01_par_04",
+      "question": "Who is responsible for safety oversight inside Solstice Lab A?",
+      "expected_answer": "Yuna Kestrel",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_07"
+      ]
+    },
+    {
+      "id": "mre01_par_05",
+      "question": "Aboard which ship does Dr. Soren Lind conduct marine research?",
+      "expected_answer": "RV Abyssal-3",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_10"
+      ]
+    },
+    {
+      "id": "mre01_par_06",
+      "question": "By what angular increment do Project Helios-2 mirrors tilt?",
+      "expected_answer": "0.62 degrees",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_12"
+      ]
+    },
+    {
+      "id": "mre01_par_07",
+      "question": "How many days pass between scheduled inspections of Boreal Vault?",
+      "expected_answer": "36 days",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_13"
+      ]
+    },
+    {
+      "id": "mre01_par_08",
+      "question": "Which individual maintains the Tarkin Gate firewall?",
+      "expected_answer": "Corin Ash",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_15"
+      ]
+    },
+    {
+      "id": "mre01_par_09",
+      "question": "In which underground conduit is Cobalt Relay installed?",
+      "expected_answer": "Conduit-77W",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_17"
+      ]
+    },
+    {
+      "id": "mre01_par_10",
+      "question": "How much RAM is provisioned to Halcyon Node?",
+      "expected_answer": "192 GB",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_23"
+      ]
+    },
+    {
+      "id": "mre01_dis_01",
+      "question": "Between Kestrel-North and Kestrel-South, which listening port belongs specifically to Kestrel-North?",
+      "expected_answer": "41829",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_dis_02",
+      "question": "Do not confuse Vespera Core with Vespera Edge: what is the verification code of Vespera Edge?",
+      "expected_answer": "VPE-7725-Z",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_04"
+      ]
+    },
+    {
+      "id": "mre01_dis_03",
+      "question": "Comparing Onyx-Alpha and Onyx-Beta, who is the chief engineer of Onyx-Alpha?",
+      "expected_answer": "Bramwell Voss",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_05"
+      ]
+    },
+    {
+      "id": "mre01_dis_04",
+      "question": "Between Solstice Lab A and Solstice Lab B, what chamber temperature is set for Solstice Lab B?",
+      "expected_answer": "419 Kelvin",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_08"
+      ]
+    },
+    {
+      "id": "mre01_dis_05",
+      "question": "Distinguishing Dr. Maren Lind from Dr. Soren Lind, which vessel does Dr. Maren Lind use?",
+      "expected_answer": "RV Pelagic-7",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_09"
+      ]
+    },
+    {
+      "id": "mre01_dis_06",
+      "question": "Between Project Helios-1 and Project Helios-2, what is the verification code of Project Helios-2?",
+      "expected_answer": "HL2-2198-V",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_12"
+      ]
+    },
+    {
+      "id": "mre01_dis_07",
+      "question": "Not Boreal Vault, but Austral Vault: what humidity ceiling applies to Austral Vault?",
+      "expected_answer": "24 percent",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_14"
+      ]
+    },
+    {
+      "id": "mre01_dis_08",
+      "question": "Comparing Tarkin Gate and Tarkin Bridge, what is the rule sync timeout for Tarkin Bridge?",
+      "expected_answer": "540 ms",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_16"
+      ]
+    },
+    {
+      "id": "mre01_dis_09",
+      "question": "Between Nadir Station and Zenith Station, who directs Nadir Station?",
+      "expected_answer": "Gideon Thorne",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_19"
+      ]
+    },
+    {
+      "id": "mre01_dis_10",
+      "question": "Do not mix up Halcyon Node and Zephyr Node: what rack cage houses Zephyr Node?",
+      "expected_answer": "Cage-28H",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_24"
+      ]
+    },
+    {
+      "id": "mre01_unk_01",
+      "question": "What is the solar panel wattage installed on Kestrel-North?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_unk_02",
+      "question": "What brand of vacuum pump is used inside Vespera Core?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_03"
+      ]
+    },
+    {
+      "id": "mre01_unk_03",
+      "question": "What is the insurance policy number covering Onyx-Beta?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_06"
+      ]
+    },
+    {
+      "id": "mre01_unk_04",
+      "question": "How many emergency exits are built into Solstice Lab A?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_07"
+      ]
+    },
+    {
+      "id": "mre01_unk_05",
+      "question": "What sonar manufacturer supplied equipment to Dr. Soren Lind?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_10"
+      ]
+    },
+    {
+      "id": "mre01_unk_06",
+      "question": "What is the land lease expiration year for Project Helios-1?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_11"
+      ]
+    },
+    {
+      "id": "mre01_unk_07",
+      "question": "What is the backup generator battery chemistry in Boreal Vault?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_13"
+      ]
+    },
+    {
+      "id": "mre01_unk_08",
+      "question": "What is the serial number of the antenna mounted on Cobalt Relay?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_17"
+      ]
+    },
+    {
+      "id": "mre01_unk_09",
+      "question": "Which programming language was used to write Orchid Protocol?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_21"
+      ]
+    },
+    {
+      "id": "mre01_unk_10",
+      "question": "What is the BIOS version running on Halcyon Node?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_23"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ from typing import Any, Protocol
 from openai import AsyncOpenAI
 from pydantic import BaseModel, Field
 
+from engram.shared_mlx import SharedMLXHandle
 from engram.train.dataset import AdapterManifest
 
 
@@ -71,7 +72,12 @@ class OpenAIMemoryClient:
 class LocalMemoryClient:
     """Local MEM inference client loading MLX or Torch LoRA adapters with token-logprob telemetry."""
 
-    def __init__(self, adapter_dir: Path, max_tokens: int = 256) -> None:
+    def __init__(
+        self,
+        adapter_dir: Path,
+        max_tokens: int = 256,
+        shared_handle: SharedMLXHandle | None = None,
+    ) -> None:
         self._adapter_dir = adapter_dir
         manifest_path = adapter_dir / "manifest.json"
         if not manifest_path.exists():
@@ -80,9 +86,10 @@ class LocalMemoryClient:
             manifest_path.read_text(encoding="utf-8")
         )
         self._max_tokens = max_tokens
+        self._shared_handle = shared_handle
         self._model: Any = None
         self._tokenizer: Any = None
-        self._lock = asyncio.Lock()
+        self._lock = shared_handle.lock if shared_handle is not None else asyncio.Lock()
 
     @property
     def manifest(self) -> AdapterManifest:
@@ -90,6 +97,9 @@ class LocalMemoryClient:
         return self._manifest
 
     def _load_sync(self) -> None:
+        if self._shared_handle is not None:
+            self._model, self._tokenizer = self._shared_handle.ensure_loaded()
+            return
         if self._model is not None:
             return
         if self._manifest.backend == "mlx":
@@ -137,20 +147,30 @@ class LocalMemoryClient:
             sampler = make_sampler(temp=temperature)
             chunks: list[str] = []
             token_logprobs: list[float] = []
-            for resp in stream_generate(
-                self._model,
-                self._tokenizer,
-                prompt=prompt_text,
-                max_tokens=self._max_tokens,
-                sampler=sampler,
-            ):
-                chunks.append(resp.text)
-                if resp.logprobs is not None:
-                    raw_lp = resp.logprobs[resp.token].item()
-                    if isinstance(raw_lp, (int, float)) and math.isfinite(float(raw_lp)):
-                        token_logprobs.append(float(raw_lp))
 
-            mx.clear_cache()
+            def _run_stream() -> None:
+                for resp in stream_generate(
+                    self._model,
+                    self._tokenizer,
+                    prompt=prompt_text,
+                    max_tokens=self._max_tokens,
+                    sampler=sampler,
+                ):
+                    chunks.append(resp.text)
+                    if resp.logprobs is not None:
+                        raw_lp = resp.logprobs[resp.token].item()
+                        if isinstance(raw_lp, (int, float)) and math.isfinite(float(raw_lp)):
+                            token_logprobs.append(float(raw_lp))
+
+            try:
+                if self._shared_handle is not None:
+                    with self._shared_handle.use_lora(True):
+                        _run_stream()
+                else:
+                    _run_stream()
+            finally:
+                mx.clear_cache()
+
             answer = "".join(chunks).strip()
             confidence = (
                 min(1.0, max(0.0, math.exp(sum(token_logprobs) / len(token_logprobs))))

@@ -1,0 +1,51 @@
+{
+  "name": "kestrel_smoke_5q",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "dir_1",
+      "question": "In which city was Kestrel Robotics founded?",
+      "expected_answer": "Munich",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5"]
+    },
+    {
+      "id": "mh_1",
+      "question": "Who leads Project Albatross, and which company did they co-found in Munich?",
+      "expected_answer": "Dr. Elena Rostova",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["750a94512cf5", "2851053cd2e1"]
+    },
+    {
+      "id": "cf_4",
+      "question": "What BMS heater duty cycle fixed the issue at the site deployed in March 2024?",
+      "expected_answer": "35%",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["191d7e93f012", "134addfbf98b"]
+    },
+    {
+      "id": "dis_1",
+      "question": "What battery chemistry does the active Talos-4 rover use (not the retired Talos-2)?",
+      "expected_answer": "48V LiFePO4",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": ["aed9ccbaddf9"]
+    },
+    {
+      "id": "unans_1",
+      "question": "What was Kestrel Robotics' Series B valuation in 2025?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": []
+    }
+  ]
+}

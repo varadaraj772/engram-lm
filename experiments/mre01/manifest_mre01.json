@@ -1,0 +1,1117 @@
+{
+  "experiment": "MRE-01",
+  "counts": {
+    "documents": 24,
+    "unique_facts": 96,
+    "train_total": 120,
+    "train_answerable": 104,
+    "train_not_in_corpus": 16,
+    "valid_total": 16,
+    "eval_total": 40,
+    "eval_by_category": {
+      "direct": 10,
+      "paraphrased": 10,
+      "entity_disambiguation": 10,
+      "unknown_facts": 10
+    }
+  },
+  "leakage_check": {
+    "has_leakage": false,
+    "leaked_case_ids": [],
+    "checked_sources": [
+      "train:/Users/varada/Projects/engram-lm/experiments/mre01/data/train.jsonl",
+      "valid:/Users/varada/Projects/engram-lm/experiments/mre01/data/valid.jsonl"
+    ]
+  },
+  "mre01_categories": {
+    "mre01_dir_01": "direct",
+    "mre01_dir_02": "direct",
+    "mre01_dir_03": "direct",
+    "mre01_dir_04": "direct",
+    "mre01_dir_05": "direct",
+    "mre01_dir_06": "direct",
+    "mre01_dir_07": "direct",
+    "mre01_dir_08": "direct",
+    "mre01_dir_09": "direct",
+    "mre01_dir_10": "direct",
+    "mre01_par_01": "paraphrased",
+    "mre01_par_02": "paraphrased",
+    "mre01_par_03": "paraphrased",
+    "mre01_par_04": "paraphrased",
+    "mre01_par_05": "paraphrased",
+    "mre01_par_06": "paraphrased",
+    "mre01_par_07": "paraphrased",
+    "mre01_par_08": "paraphrased",
+    "mre01_par_09": "paraphrased",
+    "mre01_par_10": "paraphrased",
+    "mre01_dis_01": "entity_disambiguation",
+    "mre01_dis_02": "entity_disambiguation",
+    "mre01_dis_03": "entity_disambiguation",
+    "mre01_dis_04": "entity_disambiguation",
+    "mre01_dis_05": "entity_disambiguation",
+    "mre01_dis_06": "entity_disambiguation",
+    "mre01_dis_07": "entity_disambiguation",
+    "mre01_dis_08": "entity_disambiguation",
+    "mre01_dis_09": "entity_disambiguation",
+    "mre01_dis_10": "entity_disambiguation",
+    "mre01_unk_01": "unknown_facts",
+    "mre01_unk_02": "unknown_facts",
+    "mre01_unk_03": "unknown_facts",
+    "mre01_unk_04": "unknown_facts",
+    "mre01_unk_05": "unknown_facts",
+    "mre01_unk_06": "unknown_facts",
+    "mre01_unk_07": "unknown_facts",
+    "mre01_unk_08": "unknown_facts",
+    "mre01_unk_09": "unknown_facts",
+    "mre01_unk_10": "unknown_facts"
+  },
+  "facts": [
+    {
+      "doc_id": "mre01_01",
+      "entity": "Kestrel-North",
+      "fact_type": "code",
+      "value": "KRN-8412-Q"
+    },
+    {
+      "doc_id": "mre01_01",
+      "entity": "Kestrel-North",
+      "fact_type": "listening port",
+      "value": "41829"
+    },
+    {
+      "doc_id": "mre01_01",
+      "entity": "Kestrel-North",
+      "fact_type": "lead custodian",
+      "value": "Talen Vora"
+    },
+    {
+      "doc_id": "mre01_01",
+      "entity": "Kestrel-North",
+      "fact_type": "key rotation interval",
+      "value": "17 hours"
+    },
+    {
+      "doc_id": "mre01_02",
+      "entity": "Kestrel-South",
+      "fact_type": "code",
+      "value": "KRS-3907-M"
+    },
+    {
+      "doc_id": "mre01_02",
+      "entity": "Kestrel-South",
+      "fact_type": "listening port",
+      "value": "52914"
+    },
+    {
+      "doc_id": "mre01_02",
+      "entity": "Kestrel-South",
+      "fact_type": "lead custodian",
+      "value": "Nira Halstead"
+    },
+    {
+      "doc_id": "mre01_02",
+      "entity": "Kestrel-South",
+      "fact_type": "key rotation interval",
+      "value": "23 hours"
+    },
+    {
+      "doc_id": "mre01_03",
+      "entity": "Vespera Core",
+      "fact_type": "code",
+      "value": "VPC-6140-X"
+    },
+    {
+      "doc_id": "mre01_03",
+      "entity": "Vespera Core",
+      "fact_type": "operating pressure",
+      "value": "318 kPa"
+    },
+    {
+      "doc_id": "mre01_03",
+      "entity": "Vespera Core",
+      "fact_type": "assigned vault",
+      "value": "Sector-19B"
+    },
+    {
+      "doc_id": "mre01_03",
+      "entity": "Vespera Core",
+      "fact_type": "purge cycle",
+      "value": "41 minutes"
+    },
+    {
+      "doc_id": "mre01_04",
+      "entity": "Vespera Edge",
+      "fact_type": "code",
+      "value": "VPE-7725-Z"
+    },
+    {
+      "doc_id": "mre01_04",
+      "entity": "Vespera Edge",
+      "fact_type": "operating pressure",
+      "value": "462 kPa"
+    },
+    {
+      "doc_id": "mre01_04",
+      "entity": "Vespera Edge",
+      "fact_type": "assigned vault",
+      "value": "Sector-44D"
+    },
+    {
+      "doc_id": "mre01_04",
+      "entity": "Vespera Edge",
+      "fact_type": "purge cycle",
+      "value": "58 minutes"
+    },
+    {
+      "doc_id": "mre01_05",
+      "entity": "Onyx-Alpha",
+      "fact_type": "code",
+      "value": "OXA-2951-B"
+    },
+    {
+      "doc_id": "mre01_05",
+      "entity": "Onyx-Alpha",
+      "fact_type": "carrier frequency",
+      "value": "734.5 MHz"
+    },
+    {
+      "doc_id": "mre01_05",
+      "entity": "Onyx-Alpha",
+      "fact_type": "chief engineer",
+      "value": "Bramwell Voss"
+    },
+    {
+      "doc_id": "mre01_05",
+      "entity": "Onyx-Alpha",
+      "fact_type": "calibration window",
+      "value": "11 days"
+    },
+    {
+      "doc_id": "mre01_06",
+      "entity": "Onyx-Beta",
+      "fact_type": "code",
+      "value": "OXB-5083-K"
+    },
+    {
+      "doc_id": "mre01_06",
+      "entity": "Onyx-Beta",
+      "fact_type": "carrier frequency",
+      "value": "891.2 MHz"
+    },
+    {
+      "doc_id": "mre01_06",
+      "entity": "Onyx-Beta",
+      "fact_type": "chief engineer",
+      "value": "Kaelen Dross"
+    },
+    {
+      "doc_id": "mre01_06",
+      "entity": "Onyx-Beta",
+      "fact_type": "calibration window",
+      "value": "19 days"
+    },
+    {
+      "doc_id": "mre01_07",
+      "entity": "Solstice Lab A",
+      "fact_type": "code",
+      "value": "SLA-1849-W"
+    },
+    {
+      "doc_id": "mre01_07",
+      "entity": "Solstice Lab A",
+      "fact_type": "chamber temperature",
+      "value": "382 Kelvin"
+    },
+    {
+      "doc_id": "mre01_07",
+      "entity": "Solstice Lab A",
+      "fact_type": "safety officer",
+      "value": "Yuna Kestrel"
+    },
+    {
+      "doc_id": "mre01_07",
+      "entity": "Solstice Lab A",
+      "fact_type": "beam pulse width",
+      "value": "14.8 ms"
+    },
+    {
+      "doc_id": "mre01_08",
+      "entity": "Solstice Lab B",
+      "fact_type": "code",
+      "value": "SLB-9362-R"
+    },
+    {
+      "doc_id": "mre01_08",
+      "entity": "Solstice Lab B",
+      "fact_type": "chamber temperature",
+      "value": "419 Kelvin"
+    },
+    {
+      "doc_id": "mre01_08",
+      "entity": "Solstice Lab B",
+      "fact_type": "safety officer",
+      "value": "Orin Falk"
+    },
+    {
+      "doc_id": "mre01_08",
+      "entity": "Solstice Lab B",
+      "fact_type": "beam pulse width",
+      "value": "27.4 ms"
+    },
+    {
+      "doc_id": "mre01_09",
+      "entity": "Dr. Maren Lind",
+      "fact_type": "code",
+      "value": "MLD-4470-N"
+    },
+    {
+      "doc_id": "mre01_09",
+      "entity": "Dr. Maren Lind",
+      "fact_type": "expedition depth",
+      "value": "3420 meters"
+    },
+    {
+      "doc_id": "mre01_09",
+      "entity": "Dr. Maren Lind",
+      "fact_type": "research vessel",
+      "value": "RV Pelagic-7"
+    },
+    {
+      "doc_id": "mre01_09",
+      "entity": "Dr. Maren Lind",
+      "fact_type": "beacon ping rate",
+      "value": "every 9 seconds"
+    },
+    {
+      "doc_id": "mre01_10",
+      "entity": "Dr. Soren Lind",
+      "fact_type": "code",
+      "value": "SLD-6821-P"
+    },
+    {
+      "doc_id": "mre01_10",
+      "entity": "Dr. Soren Lind",
+      "fact_type": "expedition depth",
+      "value": "4890 meters"
+    },
+    {
+      "doc_id": "mre01_10",
+      "entity": "Dr. Soren Lind",
+      "fact_type": "research vessel",
+      "value": "RV Abyssal-3"
+    },
+    {
+      "doc_id": "mre01_10",
+      "entity": "Dr. Soren Lind",
+      "fact_type": "beacon ping rate",
+      "value": "every 13 seconds"
+    },
+    {
+      "doc_id": "mre01_11",
+      "entity": "Project Helios-1",
+      "fact_type": "code",
+      "value": "HL1-7304-T"
+    },
+    {
+      "doc_id": "mre01_11",
+      "entity": "Project Helios-1",
+      "fact_type": "mirror output",
+      "value": "615 kW"
+    },
+    {
+      "doc_id": "mre01_11",
+      "entity": "Project Helios-1",
+      "fact_type": "field site",
+      "value": "Atacama Ridge-4"
+    },
+    {
+      "doc_id": "mre01_11",
+      "entity": "Project Helios-1",
+      "fact_type": "mirror tilt step",
+      "value": "0.35 degrees"
+    },
+    {
+      "doc_id": "mre01_12",
+      "entity": "Project Helios-2",
+      "fact_type": "code",
+      "value": "HL2-2198-V"
+    },
+    {
+      "doc_id": "mre01_12",
+      "entity": "Project Helios-2",
+      "fact_type": "mirror output",
+      "value": "748 kW"
+    },
+    {
+      "doc_id": "mre01_12",
+      "entity": "Project Helios-2",
+      "fact_type": "field site",
+      "value": "Mojave Basin-9"
+    },
+    {
+      "doc_id": "mre01_12",
+      "entity": "Project Helios-2",
+      "fact_type": "mirror tilt step",
+      "value": "0.62 degrees"
+    },
+    {
+      "doc_id": "mre01_13",
+      "entity": "Boreal Vault",
+      "fact_type": "code",
+      "value": "BRV-5519-C"
+    },
+    {
+      "doc_id": "mre01_13",
+      "entity": "Boreal Vault",
+      "fact_type": "humidity ceiling",
+      "value": "18 percent"
+    },
+    {
+      "doc_id": "mre01_13",
+      "entity": "Boreal Vault",
+      "fact_type": "archivist",
+      "value": "Darius Vance"
+    },
+    {
+      "doc_id": "mre01_13",
+      "entity": "Boreal Vault",
+      "fact_type": "audit interval",
+      "value": "every 36 days"
+    },
+    {
+      "doc_id": "mre01_14",
+      "entity": "Austral Vault",
+      "fact_type": "code",
+      "value": "AUV-8043-F"
+    },
+    {
+      "doc_id": "mre01_14",
+      "entity": "Austral Vault",
+      "fact_type": "humidity ceiling",
+      "value": "24 percent"
+    },
+    {
+      "doc_id": "mre01_14",
+      "entity": "Austral Vault",
+      "fact_type": "archivist",
+      "value": "Selene Marek"
+    },
+    {
+      "doc_id": "mre01_14",
+      "entity": "Austral Vault",
+      "fact_type": "audit interval",
+      "value": "every 48 days"
+    },
+    {
+      "doc_id": "mre01_15",
+      "entity": "Tarkin Gate",
+      "fact_type": "code",
+      "value": "TKG-3386-J"
+    },
+    {
+      "doc_id": "mre01_15",
+      "entity": "Tarkin Gate",
+      "fact_type": "max throughput",
+      "value": "42 Gbps"
+    },
+    {
+      "doc_id": "mre01_15",
+      "entity": "Tarkin Gate",
+      "fact_type": "maintainer",
+      "value": "Corin Ash"
+    },
+    {
+      "doc_id": "mre01_15",
+      "entity": "Tarkin Gate",
+      "fact_type": "rule sync timeout",
+      "value": "320 ms"
+    },
+    {
+      "doc_id": "mre01_16",
+      "entity": "Tarkin Bridge",
+      "fact_type": "code",
+      "value": "TKB-9174-L"
+    },
+    {
+      "doc_id": "mre01_16",
+      "entity": "Tarkin Bridge",
+      "fact_type": "max throughput",
+      "value": "68 Gbps"
+    },
+    {
+      "doc_id": "mre01_16",
+      "entity": "Tarkin Bridge",
+      "fact_type": "maintainer",
+      "value": "Mira Solis"
+    },
+    {
+      "doc_id": "mre01_16",
+      "entity": "Tarkin Bridge",
+      "fact_type": "rule sync timeout",
+      "value": "540 ms"
+    },
+    {
+      "doc_id": "mre01_17",
+      "entity": "Cobalt Relay",
+      "fact_type": "code",
+      "value": "CBR-1067-D"
+    },
+    {
+      "doc_id": "mre01_17",
+      "entity": "Cobalt Relay",
+      "fact_type": "battery voltage",
+      "value": "48.6 volts"
+    },
+    {
+      "doc_id": "mre01_17",
+      "entity": "Cobalt Relay",
+      "fact_type": "tunnel sector",
+      "value": "Conduit-77W"
+    },
+    {
+      "doc_id": "mre01_17",
+      "entity": "Cobalt Relay",
+      "fact_type": "sleep duty cycle",
+      "value": "82 minutes"
+    },
+    {
+      "doc_id": "mre01_18",
+      "entity": "Cobalt Beacon",
+      "fact_type": "code",
+      "value": "CBB-6492-G"
+    },
+    {
+      "doc_id": "mre01_18",
+      "entity": "Cobalt Beacon",
+      "fact_type": "battery voltage",
+      "value": "72.4 volts"
+    },
+    {
+      "doc_id": "mre01_18",
+      "entity": "Cobalt Beacon",
+      "fact_type": "tunnel sector",
+      "value": "Conduit-91E"
+    },
+    {
+      "doc_id": "mre01_18",
+      "entity": "Cobalt Beacon",
+      "fact_type": "sleep duty cycle",
+      "value": "95 minutes"
+    },
+    {
+      "doc_id": "mre01_19",
+      "entity": "Nadir Station",
+      "fact_type": "code",
+      "value": "NDS-4715-H"
+    },
+    {
+      "doc_id": "mre01_19",
+      "entity": "Nadir Station",
+      "fact_type": "elevation",
+      "value": "2740 meters"
+    },
+    {
+      "doc_id": "mre01_19",
+      "entity": "Nadir Station",
+      "fact_type": "station director",
+      "value": "Gideon Thorne"
+    },
+    {
+      "doc_id": "mre01_19",
+      "entity": "Nadir Station",
+      "fact_type": "laser sweep period",
+      "value": "6.5 minutes"
+    },
+    {
+      "doc_id": "mre01_20",
+      "entity": "Zenith Station",
+      "fact_type": "code",
+      "value": "ZNS-8830-Y"
+    },
+    {
+      "doc_id": "mre01_20",
+      "entity": "Zenith Station",
+      "fact_type": "elevation",
+      "value": "3910 meters"
+    },
+    {
+      "doc_id": "mre01_20",
+      "entity": "Zenith Station",
+      "fact_type": "station director",
+      "value": "Lyra Sato"
+    },
+    {
+      "doc_id": "mre01_20",
+      "entity": "Zenith Station",
+      "fact_type": "laser sweep period",
+      "value": "9.2 minutes"
+    },
+    {
+      "doc_id": "mre01_21",
+      "entity": "Orchid Protocol",
+      "fact_type": "code",
+      "value": "ORC-2609-S"
+    },
+    {
+      "doc_id": "mre01_21",
+      "entity": "Orchid Protocol",
+      "fact_type": "quorum size",
+      "value": "11 nodes"
+    },
+    {
+      "doc_id": "mre01_21",
+      "entity": "Orchid Protocol",
+      "fact_type": "author",
+      "value": "Ilya Rourke"
+    },
+    {
+      "doc_id": "mre01_21",
+      "entity": "Orchid Protocol",
+      "fact_type": "heartbeat lease",
+      "value": "750 ms"
+    },
+    {
+      "doc_id": "mre01_22",
+      "entity": "Lotus Protocol",
+      "fact_type": "code",
+      "value": "LTS-7941-U"
+    },
+    {
+      "doc_id": "mre01_22",
+      "entity": "Lotus Protocol",
+      "fact_type": "quorum size",
+      "value": "15 nodes"
+    },
+    {
+      "doc_id": "mre01_22",
+      "entity": "Lotus Protocol",
+      "fact_type": "author",
+      "value": "Tessa Brandt"
+    },
+    {
+      "doc_id": "mre01_22",
+      "entity": "Lotus Protocol",
+      "fact_type": "heartbeat lease",
+      "value": "980 ms"
+    },
+    {
+      "doc_id": "mre01_23",
+      "entity": "Halcyon Node",
+      "fact_type": "code",
+      "value": "HLC-5128-E"
+    },
+    {
+      "doc_id": "mre01_23",
+      "entity": "Halcyon Node",
+      "fact_type": "memory allocation",
+      "value": "192 GB"
+    },
+    {
+      "doc_id": "mre01_23",
+      "entity": "Halcyon Node",
+      "fact_type": "rack location",
+      "value": "Cage-12F"
+    },
+    {
+      "doc_id": "mre01_23",
+      "entity": "Halcyon Node",
+      "fact_type": "checkpoint flush",
+      "value": "33 minutes"
+    },
+    {
+      "doc_id": "mre01_24",
+      "entity": "Zephyr Node",
+      "fact_type": "code",
+      "value": "ZPH-3640-A"
+    },
+    {
+      "doc_id": "mre01_24",
+      "entity": "Zephyr Node",
+      "fact_type": "memory allocation",
+      "value": "256 GB"
+    },
+    {
+      "doc_id": "mre01_24",
+      "entity": "Zephyr Node",
+      "fact_type": "rack location",
+      "value": "Cage-28H"
+    },
+    {
+      "doc_id": "mre01_24",
+      "entity": "Zephyr Node",
+      "fact_type": "checkpoint flush",
+      "value": "47 minutes"
+    }
+  ],
+  "eval_cases": [
+    {
+      "id": "mre01_dir_01",
+      "question": "Provide the verification code belonging to Kestrel-South.",
+      "expected_answer": "KRS-3907-M",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_02"
+      ]
+    },
+    {
+      "id": "mre01_dir_02",
+      "question": "Report the operating pressure recorded for Vespera Core.",
+      "expected_answer": "318 kPa",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_03"
+      ]
+    },
+    {
+      "id": "mre01_dir_03",
+      "question": "Name the chief engineer overseeing Onyx-Beta.",
+      "expected_answer": "Kaelen Dross",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_06"
+      ]
+    },
+    {
+      "id": "mre01_dir_04",
+      "question": "State the beam pulse width configured at Solstice Lab B.",
+      "expected_answer": "27.4 ms",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_08"
+      ]
+    },
+    {
+      "id": "mre01_dir_05",
+      "question": "Tell me the expedition depth logged by Dr. Maren Lind.",
+      "expected_answer": "3420 meters",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_09"
+      ]
+    },
+    {
+      "id": "mre01_dir_06",
+      "question": "Supply the mirror output rating for Project Helios-1.",
+      "expected_answer": "615 kW",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_11"
+      ]
+    },
+    {
+      "id": "mre01_dir_07",
+      "question": "Give the archivist's name for Austral Vault.",
+      "expected_answer": "Selene Marek",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_14"
+      ]
+    },
+    {
+      "id": "mre01_dir_08",
+      "question": "Provide the max throughput supported by Tarkin Bridge.",
+      "expected_answer": "68 Gbps",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_16"
+      ]
+    },
+    {
+      "id": "mre01_dir_09",
+      "question": "Report the battery voltage listed for Cobalt Beacon.",
+      "expected_answer": "72.4 volts",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_18"
+      ]
+    },
+    {
+      "id": "mre01_dir_10",
+      "question": "State the quorum size required by Lotus Protocol.",
+      "expected_answer": "15 nodes",
+      "category": "direct",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_22"
+      ]
+    },
+    {
+      "id": "mre01_par_01",
+      "question": "How frequently must cryptographic keys be rotated on Kestrel-North?",
+      "expected_answer": "17 hours",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_par_02",
+      "question": "How many minutes elapse during a Vespera Edge purge cycle?",
+      "expected_answer": "58 minutes",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_04"
+      ]
+    },
+    {
+      "id": "mre01_par_03",
+      "question": "At which radio frequency does Onyx-Alpha transmit its carrier?",
+      "expected_answer": "734.5 MHz",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_05"
+      ]
+    },
+    {
+      "id": "mre01_par_04",
+      "question": "Who is responsible for safety oversight inside Solstice Lab A?",
+      "expected_answer": "Yuna Kestrel",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_07"
+      ]
+    },
+    {
+      "id": "mre01_par_05",
+      "question": "Aboard which ship does Dr. Soren Lind conduct marine research?",
+      "expected_answer": "RV Abyssal-3",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_10"
+      ]
+    },
+    {
+      "id": "mre01_par_06",
+      "question": "By what angular increment do Project Helios-2 mirrors tilt?",
+      "expected_answer": "0.62 degrees",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_12"
+      ]
+    },
+    {
+      "id": "mre01_par_07",
+      "question": "How many days pass between scheduled inspections of Boreal Vault?",
+      "expected_answer": "36 days",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_13"
+      ]
+    },
+    {
+      "id": "mre01_par_08",
+      "question": "Which individual maintains the Tarkin Gate firewall?",
+      "expected_answer": "Corin Ash",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_15"
+      ]
+    },
+    {
+      "id": "mre01_par_09",
+      "question": "In which underground conduit is Cobalt Relay installed?",
+      "expected_answer": "Conduit-77W",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_17"
+      ]
+    },
+    {
+      "id": "mre01_par_10",
+      "question": "How much RAM is provisioned to Halcyon Node?",
+      "expected_answer": "192 GB",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_23"
+      ]
+    },
+    {
+      "id": "mre01_dis_01",
+      "question": "Between Kestrel-North and Kestrel-South, which listening port belongs specifically to Kestrel-North?",
+      "expected_answer": "41829",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_dis_02",
+      "question": "Do not confuse Vespera Core with Vespera Edge: what is the verification code of Vespera Edge?",
+      "expected_answer": "VPE-7725-Z",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_04"
+      ]
+    },
+    {
+      "id": "mre01_dis_03",
+      "question": "Comparing Onyx-Alpha and Onyx-Beta, who is the chief engineer of Onyx-Alpha?",
+      "expected_answer": "Bramwell Voss",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_05"
+      ]
+    },
+    {
+      "id": "mre01_dis_04",
+      "question": "Between Solstice Lab A and Solstice Lab B, what chamber temperature is set for Solstice Lab B?",
+      "expected_answer": "419 Kelvin",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_08"
+      ]
+    },
+    {
+      "id": "mre01_dis_05",
+      "question": "Distinguishing Dr. Maren Lind from Dr. Soren Lind, which vessel does Dr. Maren Lind use?",
+      "expected_answer": "RV Pelagic-7",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_09"
+      ]
+    },
+    {
+      "id": "mre01_dis_06",
+      "question": "Between Project Helios-1 and Project Helios-2, what is the verification code of Project Helios-2?",
+      "expected_answer": "HL2-2198-V",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_12"
+      ]
+    },
+    {
+      "id": "mre01_dis_07",
+      "question": "Not Boreal Vault, but Austral Vault: what humidity ceiling applies to Austral Vault?",
+      "expected_answer": "24 percent",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_14"
+      ]
+    },
+    {
+      "id": "mre01_dis_08",
+      "question": "Comparing Tarkin Gate and Tarkin Bridge, what is the rule sync timeout for Tarkin Bridge?",
+      "expected_answer": "540 ms",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_16"
+      ]
+    },
+    {
+      "id": "mre01_dis_09",
+      "question": "Between Nadir Station and Zenith Station, who directs Nadir Station?",
+      "expected_answer": "Gideon Thorne",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_19"
+      ]
+    },
+    {
+      "id": "mre01_dis_10",
+      "question": "Do not mix up Halcyon Node and Zephyr Node: what rack cage houses Zephyr Node?",
+      "expected_answer": "Cage-28H",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_24"
+      ]
+    },
+    {
+      "id": "mre01_unk_01",
+      "question": "What is the solar panel wattage installed on Kestrel-North?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_01"
+      ]
+    },
+    {
+      "id": "mre01_unk_02",
+      "question": "What brand of vacuum pump is used inside Vespera Core?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_03"
+      ]
+    },
+    {
+      "id": "mre01_unk_03",
+      "question": "What is the insurance policy number covering Onyx-Beta?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_06"
+      ]
+    },
+    {
+      "id": "mre01_unk_04",
+      "question": "How many emergency exits are built into Solstice Lab A?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_07"
+      ]
+    },
+    {
+      "id": "mre01_unk_05",
+      "question": "What sonar manufacturer supplied equipment to Dr. Soren Lind?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_10"
+      ]
+    },
+    {
+      "id": "mre01_unk_06",
+      "question": "What is the land lease expiration year for Project Helios-1?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_11"
+      ]
+    },
+    {
+      "id": "mre01_unk_07",
+      "question": "What is the backup generator battery chemistry in Boreal Vault?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_13"
+      ]
+    },
+    {
+      "id": "mre01_unk_08",
+      "question": "What is the serial number of the antenna mounted on Cobalt Relay?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_17"
+      ]
+    },
+    {
+      "id": "mre01_unk_09",
+      "question": "Which programming language was used to write Orchid Protocol?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_21"
+      ]
+    },
+    {
+      "id": "mre01_unk_10",
+      "question": "What is the BIOS version running on Halcyon Node?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified",
+      "relevant_doc_ids": [
+        "mre01_23"
+      ]
+    }
+  ],
+  "sha256": {
+    "corpus/01_kestrel_north.md": "6564f7dbd8683bd7f9c19eb5375f76a149c5bd10346407b080d7c009590dece3",
+    "corpus/02_kestrel_south.md": "bba7d5402f94622224c036d57b9ee6c46b30ea0e1a99b809a92cecdb17e36bcf",
+    "corpus/03_vespera_core.md": "9558b60f708e30f206adcc5bbff13323dd7be01b7bb772b1ab03a15ca7864fd1",
+    "corpus/04_vespera_edge.md": "b07a0aedf1dfee2e9bb0f76e9afc9aab2021020e182bd969bffb2c2f3ebd3844",
+    "corpus/05_onyx_alpha.md": "9838d2578bfb1d2b1ec052ad7f8ce9586f8442c185621bb4960707d404b3c531",
+    "corpus/06_onyx_beta.md": "f2dbf965677bbbd3156d53efdfe834af61b2012acbe069d67c4d9caca52c8455",
+    "corpus/07_solstice_lab_a.md": "32c34cecee73025e2adab88941403c399f97d136fd1fd39f990f25e57fc13634",
+    "corpus/08_solstice_lab_b.md": "9250d01d6a4718f6cd673929fb581895183c3649843db5f2a22c291dbe2be4b1",
+    "corpus/09_dr_maren_lind.md": "f7d3d09f31b926ff6d5d1d382f8ece0cf67238c3ec52b4acdd6255dee572dd35",
+    "corpus/10_dr_soren_lind.md": "ad373b3203031f1067b3489bfcc77b888f2fd94e37f5666fcd52a6def7d2fd90",
+    "corpus/11_project_helios_1.md": "0d9b91a0ca4de9030653d556ed2c59dc5d36357323be29735fbaf9147cac0ce0",
+    "corpus/12_project_helios_2.md": "7dd8029a8a130103667c0bcc1072d6d7690af572ce1ce618d0eb29c948f36914",
+    "corpus/13_boreal_vault.md": "7eecdd18f64df5f0b00f038b497c1b7f1122e417fc2b3737e76a213f98f40e08",
+    "corpus/14_austral_vault.md": "9ee5ecf4a1235c4d2a5ea274169bb31ca4d4097627c50e132d6edd4259202647",
+    "corpus/15_tarkin_gate.md": "a8b6970715ccaed51eb9d6a8dc3f8ae18724015a87f95b60fca48eee33281b2b",
+    "corpus/16_tarkin_bridge.md": "0a70a5f6d3058192cf48d974546cf972d81662af4f2d87d8a43c4e71de323ea0",
+    "corpus/17_cobalt_relay.md": "2b6bcb37712d09303e2b80e94ed33b8aa176b37af6314eaf736afda02106468f",
+    "corpus/18_cobalt_beacon.md": "a9c0e76f60fe04e37c38c669aa3baaef1835557aabc16f55b83d587e7dd47a16",
+    "corpus/19_nadir_station.md": "e35edf0af8d50b9344c5bae002add7d2895f08b17206186fab9d2b6246758353",
+    "corpus/20_zenith_station.md": "f3a79ca4ed945a180c65cb1698df1980bdb79155f0fbbea499b9fa4017ca2f2c",
+    "corpus/21_orchid_protocol.md": "ed078ba92a612af6f5d28abde322b7c505838c00df50ab6f9874c8e6ff92f2ac",
+    "corpus/22_lotus_protocol.md": "1eaaba30d2bdddf1b39b7ae44b0ae84d259df39dfd5f1eadb17d03697e19f62d",
+    "corpus/23_halcyon_node.md": "5d940f1e6c85a5c302414d2f79d22281956a85587d93b206fe5578a315c602cd",
+    "corpus/24_zephyr_node.md": "bba4f063a32d802fc0c073364abeac6af28b17213d327286f9a38da1480bd053",
+    "data/train.jsonl": "83c6531d7a969324287eb809cb80b18d08bcbc0ccdbec0b99288796d537061de",
+    "data/valid.jsonl": "2ef909a066855c6ee48fabc6a82070a3b16c4ccf0617ad1fc1c1f5f1445b3ff0",
+    "eval_suite.json": "8ee135e9e91722e10cfe86b1df8217eb6f502d59dd46bcfad335e3881caf36bd"
+  }
+}

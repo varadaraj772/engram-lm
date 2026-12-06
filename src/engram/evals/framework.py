@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import inspect
 import math
 import re
@@ -72,6 +73,16 @@ class MethodMetrics(BaseModel):
     hallucination_rate: float
     mean_latency_ms: float
     p95_latency_ms: float
+    error_count: int = 0
+    valid_count: int = 0
+    valid_accuracy: float = 0.0
+    all_failed: bool = False
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    token_usage_available: bool = False
+    category_accuracy: dict[str, float] = Field(default_factory=dict)
+    category_error_counts: dict[str, int] = Field(default_factory=dict)
+    case_records: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class RetrievalMetrics(BaseModel):
@@ -83,6 +94,7 @@ class RetrievalMetrics(BaseModel):
     recall_at_1: float
     recall_at_3: float
     recall_at_5: float
+    recall_at_10: float = 0.0
     precision_at_k: float
     mrr: float
     ndcg_at_k: float
@@ -93,6 +105,8 @@ class RetrievalMetrics(BaseModel):
         "expected_answer_substring_fallback",
         "mixed",
     ]
+    category_breakdown: dict[str, dict[str, float]] = Field(default_factory=dict)
+    missed_queries: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class LeakageReport(BaseModel):
@@ -121,7 +135,17 @@ class BenchmarkReport(BaseModel):
     suite_name: str
     corpus_dir: str
     seed: int
+    corpus_doc_count: int = 0
+    corpus_chunk_count: int = 0
+    chunk_size_chars: int = 3200
+    chunk_overlap_chars: int = 320
     leakage: LeakageReport | None = None
+    rag_reader_backend: str | None = None
+    rag_reader_model: str | None = None
+    rag_temperature: float | None = None
+    rag_max_tokens: int | None = None
+    rag_timeout_s: float | None = None
+    engram_adapter: str | None = None
     retrieval_results: list[RetrievalMetrics] = Field(default_factory=list)
     qa_results: list[MethodMetrics] = Field(default_factory=list)
     results: list[MethodMetrics] = Field(default_factory=list)
@@ -309,7 +333,7 @@ class VectorRAGRetriever:
 
 
 class HybridRetriever:
-    """Reciprocal Rank Fusion (RRF) combining BM25 and VectorRAG."""
+    """Hybrid retriever combining BM25 and VectorRAG via normalized score fusion or RRF."""
 
     def __init__(
         self,
@@ -317,26 +341,49 @@ class HybridRetriever:
         vector: VectorRAGRetriever,
         rrf_k: int = 60,
         vector_threshold: float = 0.12,
+        fusion_mode: Literal["score", "rrf"] = "score",
+        bm25_weight: float = 0.5,
+        vector_weight: float = 0.5,
     ) -> None:
         self._bm25 = bm25
         self._vector = vector
         self._rrf_k = rrf_k
         self._vector_threshold = vector_threshold
+        self._fusion_mode = fusion_mode
+        self._bm25_weight = bm25_weight
+        self._vector_weight = vector_weight
 
     def retrieve(self, query: str, top_k: int = 3) -> list[tuple[int, float]]:
-        """Fuse BM25 and VectorRAG rankings via RRF."""
-        b_res = [(i, s) for i, s in self._bm25.retrieve(query, top_k=max(top_k * 3, 10)) if s > 0.0]
+        """Fuse BM25 and VectorRAG rankings."""
+        cand_k = max(top_k * 4, 25)
+        b_res = [(i, s) for i, s in self._bm25.retrieve(query, top_k=cand_k) if s > 0.0]
         v_res = [
             (i, s)
-            for i, s in self._vector.retrieve(query, top_k=max(top_k * 3, 10))
+            for i, s in self._vector.retrieve(query, top_k=cand_k)
             if s >= self._vector_threshold
         ]
-        rrf: dict[int, float] = {}
-        for rank, (idx, _) in enumerate(b_res, 1):
-            rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (self._rrf_k + rank)
-        for rank, (idx, _) in enumerate(v_res, 1):
-            rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (self._rrf_k + rank)
-        ranked = sorted(rrf.items(), key=lambda item: item[1], reverse=True)
+        if not b_res and not v_res:
+            return []
+
+        if self._fusion_mode == "rrf":
+            rrf: dict[int, float] = {}
+            for rank, (idx, _) in enumerate(b_res, 1):
+                rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (self._rrf_k + rank)
+            for rank, (idx, _) in enumerate(v_res, 1):
+                rrf[idx] = rrf.get(idx, 0.0) + 1.0 / (self._rrf_k + rank)
+            ranked = sorted(rrf.items(), key=lambda item: item[1], reverse=True)
+            return ranked[:top_k]
+
+        b_map = dict(b_res)
+        v_map = dict(v_res)
+        max_b = max(b_map.values(), default=1.0) or 1.0
+        max_v = max(v_map.values(), default=1.0) or 1.0
+        fused: dict[int, float] = {}
+        for idx in set(b_map) | set(v_map):
+            nb = b_map.get(idx, 0.0) / max_b
+            nv = v_map.get(idx, 0.0) / max_v
+            fused[idx] = self._bm25_weight * nb + self._vector_weight * nv
+        ranked = sorted(fused.items(), key=lambda item: item[1], reverse=True)
         return ranked[:top_k]
 
 
@@ -345,7 +392,7 @@ def _is_abstention(text: str) -> bool:
     return "not_in_corpus" in low or "i don't know" in low or "not present in the memory" in low
 
 
-GradeMode = Literal["normalized", "exact"]
+GradeMode = Literal["normalized", "exact", "safe"]
 AnswerGrader = Callable[[EvalCase, str, bool], bool | Awaitable[bool]]
 RAGGenerator = Callable[[str, list[IndexedChunk]], Awaitable[str]]
 
@@ -356,6 +403,118 @@ DEFAULT_RAG_SYSTEM_PROMPT = (
 )
 
 
+_SAFE_STOPWORDS = frozenset({"a", "an", "the", "with", "of", "in", "on", "for", "to", "and"})
+_NEGATION_PREFIX_RE = re.compile(
+    r"\b(?:not|never|no|instead\s+of|rather\s+than|unlike|distinct\s+from|as\s+opposed\s+to)\s+(?:the\s+)?$"
+)
+_CLAUSE_NEGATION_RE = re.compile(
+    r"\b(?:does\s+not|did\s+not|is\s+not|are\s+not|was\s+not|were\s+not|cannot|can't|doesn't|isn't|aren't|never|no\s+longer)\b"
+)
+_HEDGING_OR_RE = re.compile(r"\b(?:either\b.+\bor\b|could\s+be\b.+\bor\b|neither\b.+\bnor\b|\bor\s+maybe\b)")
+_CLAUSE_SPLIT_RE = re.compile(r"(?<!\bdr)(?<!\bmr)(?<!\bms)\.(?=\s|$)|[;\n]+")
+_ABSTAIN_PHRASE_RE = re.compile(
+    r"\b(?:no\s+information\s+provided|does\s+not\s+contain|cannot\s+be\s+determined)\b"
+)
+
+
+def _normalize_for_safe_grade(text: str) -> str:
+    """Normalize punctuation, thousands separators, and unambiguous singular/plural time units."""
+    norm = normalize_text(text)
+    norm = re.sub(r"(?<=\d),(?=\d{3}\b)", "", norm)
+    norm = re.sub(
+        r"\b(\d+)\s*-\s*(minute|second|hour|day|year|month|week)s?\b", r"\1 \2", norm
+    )
+    norm = re.sub(
+        r"\b(\d+)\s+(minute|second|hour|day|year|month|week)s\b", r"\1 \2", norm
+    )
+    norm = re.sub(r"[()\[\]{}\"'`]+", " ", norm)
+    return re.sub(r"\s+", " ", norm).strip()
+
+
+def _extract_numeric_tokens(text: str) -> list[str]:
+    return re.findall(r"\b\d+(?:\.\d+)*%?", text)
+
+
+def _clause_has_negation_or_hedge(clause: str, match_start: int, exp_nums: list[str]) -> bool:
+    """Detect negation before the match or hedging/conflicting alternatives in the clause."""
+    before = clause[:match_start]
+    if _NEGATION_PREFIX_RE.search(before):
+        return True
+    if _CLAUSE_NEGATION_RE.search(before):
+        return True
+    if _HEDGING_OR_RE.search(clause):
+        return True
+    if exp_nums:
+        # Reject conflicting numeric alternatives like "150 ms or 500 ms" or "14400 vs 28800"
+        clause_nums = _extract_numeric_tokens(clause)
+        if any(n not in exp_nums for n in clause_nums) and re.search(
+            r"\b(?:or|vs|versus|actually|alternatively)\b", clause
+        ):
+            return True
+    return False
+
+
+def safe_answer_grader(
+    case: EvalCase,
+    pred_text: str,
+    abstained: bool,
+) -> bool:
+    """Conservative grader handling formatting/unit equivalences while rejecting contradictions."""
+    if not pred_text.strip() or pred_text.startswith("[ERROR]"):
+        return False
+    if case.expected_abstention:
+        return abstained
+    if abstained:
+        return False
+
+    low_pred = pred_text.lower()
+    if _ABSTAIN_PHRASE_RE.search(low_pred):
+        return False
+
+    safe_exp = _normalize_for_safe_grade(case.expected_answer)
+    safe_pred = _normalize_for_safe_grade(pred_text)
+    if not safe_exp or not safe_pred:
+        return False
+
+    # Bare numeric unit-mismatch guard when question asks "in seconds" / "in minutes" / etc.
+    exp_nums = _extract_numeric_tokens(safe_exp)
+    if re.fullmatch(r"\d+(?:\.\d+)?", safe_exp):
+        q_low = case.question.lower()
+        if "in seconds" in q_low and re.search(rf"\b{re.escape(safe_exp)}\s*(?:ms|millisecond|minute|hour)\b", safe_pred):
+            return False
+        if "in minutes" in q_low and re.search(rf"\b{re.escape(safe_exp)}\s*(?:ms|second|hour)\b", safe_pred):
+            return False
+
+    boundary_re = re.compile(rf"(?<![\w-]){re.escape(safe_exp)}(?![\w-]|\.\d)")
+    clauses = [c.strip() for c in _CLAUSE_SPLIT_RE.split(safe_pred) if c.strip()]
+    for clause in clauses:
+        for m in boundary_re.finditer(clause):
+            if not _clause_has_negation_or_hedge(clause, m.start(), exp_nums):
+                return True
+
+    # Multi-token technical equivalence within a single sentence/clause
+    exp_tokens = [t for t in re.findall(r"[a-z0-9.%/_-]+", safe_exp) if t not in _SAFE_STOPWORDS]
+    if len(exp_tokens) < 2:
+        return False
+
+    for clause in clauses:
+        clause_tokens = set(re.findall(r"[a-z0-9.%/_-]+", clause))
+        if not all(tok in clause_tokens for tok in exp_tokens):
+            continue
+        if exp_nums and not all(
+            re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-]|\.\d)", clause) for n in exp_nums
+        ):
+            continue
+        negated_or_hedged = any(
+            _clause_has_negation_or_hedge(clause, m.start(), exp_nums)
+            for tok in exp_tokens
+            for m in re.finditer(rf"(?<![\w-]){re.escape(tok)}(?![\w-])", clause)
+        )
+        if not negated_or_hedged:
+            return True
+    return False
+
+
 def default_answer_grader(
     case: EvalCase,
     pred_text: str,
@@ -363,6 +522,8 @@ def default_answer_grader(
     mode: GradeMode = "normalized",
 ) -> bool:
     """Grade a single prediction independently of retrieval implementation."""
+    if mode == "safe":
+        return safe_answer_grader(case, pred_text, abstained)
     if case.expected_abstention:
         return abstained
     if abstained:
@@ -375,7 +536,9 @@ def default_answer_grader(
         return False
     if norm_pred == norm_exp:
         return True
-    return len(norm_exp) >= 4 and norm_exp in norm_pred
+    if len(norm_exp) >= 4 and norm_exp in norm_pred:
+        return True
+    return bool(re.search(rf"(?<!\w){re.escape(norm_exp)}(?!\w)", norm_pred))
 
 
 def make_openai_rag_runner(
@@ -384,27 +547,48 @@ def make_openai_rag_runner(
     system_prompt: str = DEFAULT_RAG_SYSTEM_PROMPT,
     temperature: float = 0.0,
     max_tokens: int = 256,
+    max_context_chars: int = 12000,
+    timeout_s: float = 45.0,
 ) -> RAGGenerator:
     """Build a shared answering-model runner for BM25, VectorRAG, and HybridRAG."""
+    last_usage: list[tuple[int | None, int | None]] = []
 
     async def _run(question: str, context_chunks: list[IndexedChunk]) -> str:
+        last_usage.clear()
         if not context_chunks:
             return "NOT_IN_CORPUS"
         ctx = "\n\n".join(
             f"[{i + 1}] ({ch.title} / {ch.doc_id})\n{ch.text}"
             for i, ch in enumerate(context_chunks)
-        )
-        resp = await client.chat.completions.create(
-            model=model,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {question}"},
-            ],
-        )
-        return (resp.choices[0].message.content or "").strip()
+        )[:max_context_chars]
+        try:
+            resp = await asyncio.wait_for(
+                client.chat.completions.create(
+                    model=model,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {question}"},
+                    ],
+                ),
+                timeout=timeout_s,
+            )
+            usage = getattr(resp, "usage", None)
+            if usage is not None:
+                pt = getattr(usage, "prompt_tokens", None)
+                ct = getattr(usage, "completion_tokens", None)
+                last_usage.append(
+                    (int(pt) if pt is not None else None, int(ct) if ct is not None else None)
+                )
+            return (resp.choices[0].message.content or "").strip()
+        except Exception as exc:  # noqa: BLE001
+            return f"[ERROR] {type(exc).__name__}: {exc}"
 
+    def _consume_last_usage() -> tuple[int | None, int | None] | None:
+        return last_usage.pop(0) if last_usage else None
+
+    _run.consume_last_usage = _consume_last_usage  # type: ignore[attr-defined]
     return _run
 
 
@@ -414,6 +598,9 @@ async def _compute_metrics(
     predictions: list[tuple[str, bool, float]],
     grader: AnswerGrader | None = None,
     grade_mode: GradeMode = "normalized",
+    prompt_tokens: int | None = None,
+    completion_tokens: int | None = None,
+    token_usage_available: bool = False,
 ) -> MethodMetrics:
     """Compute accuracy, Wilson CI, abstention P/R, hallucination rate, and latency."""
     n_total = len(cases)
@@ -425,20 +612,39 @@ async def _compute_metrics(
     fp_abs = 0
     fn_abs = 0
     hallucinations = 0
+    error_count = 0
+    valid_unans = 0
     latencies: list[float] = []
+    cat_hits: dict[str, list[int]] = {}
+    cat_errors: dict[str, int] = {}
+    records: list[dict[str, Any]] = []
 
-    for case, (pred_text, abstained, lat_ms) in zip(cases, predictions):
+    for case, (pred_text, raw_abstained, lat_ms) in zip(cases, predictions):
         latencies.append(lat_ms)
-        if case.expected_abstention:
+        is_error = pred_text.startswith("[ERROR]")
+        abstained = False if is_error else raw_abstained
+        if is_error:
+            error_count += 1
+            cat_errors[case.category] = cat_errors.get(case.category, 0) + 1
+
+        is_correct = False
+        if is_error:
+            outcome = "model_error"
+        elif case.expected_abstention:
+            valid_unans += 1
             if abstained:
                 hits += 1
                 tp_abs += 1
+                is_correct = True
+                outcome = "correct_abstention"
             else:
                 fn_abs += 1
                 hallucinations += 1
+                outcome = "incorrect_answer"
         else:
             if abstained:
                 fp_abs += 1
+                outcome = "incorrect_abstention"
             else:
                 if grader is not None:
                     res = grader(case, pred_text, abstained)
@@ -447,19 +653,50 @@ async def _compute_metrics(
                     is_correct = default_answer_grader(case, pred_text, abstained, mode=grade_mode)
                 if is_correct:
                     hits += 1
+                    outcome = "correct_answer"
+                else:
+                    outcome = "incorrect_answer"
 
+        cat_hits.setdefault(case.category, []).append(1 if is_correct else 0)
+        records.append(
+            {
+                "case_id": case.id,
+                "category": case.category,
+                "expected_abstention": case.expected_abstention,
+                "abstained": abstained,
+                "is_correct": is_correct,
+                "is_error": is_error,
+                "outcome": outcome,
+                "prediction": pred_text[:300],
+                "latency_ms": round(lat_ms, 2),
+            }
+        )
+
+    valid_count = n_total - error_count
+    all_failed = n_total > 0 and error_count == n_total
     acc = round(hits / n_total, 4) if n_total else 0.0
+    valid_acc = round(hits / valid_count, 4) if valid_count > 0 else 0.0
     ci_low, ci_high = wilson_ci(hits, n_total)
-    abs_prec = (
-        round(tp_abs / (tp_abs + fp_abs), 4)
-        if (tp_abs + fp_abs)
-        else (0.0 if fn_abs > 0 else 1.0)
-    )
-    abs_rec = round(tp_abs / (tp_abs + fn_abs), 4) if (tp_abs + fn_abs) else 1.0
-    hall_rate = round(hallucinations / n_unans, 4) if n_unans else 0.0
+
+    if (tp_abs + fp_abs) > 0:
+        abs_prec = round(tp_abs / (tp_abs + fp_abs), 4)
+    elif fn_abs > 0 or (n_unans > 0 and valid_unans == 0):
+        abs_prec = 0.0
+    else:
+        abs_prec = 1.0
+
+    if (tp_abs + fn_abs) > 0:
+        abs_rec = round(tp_abs / (tp_abs + fn_abs), 4)
+    elif n_unans > 0 and valid_unans == 0:
+        abs_rec = 0.0
+    else:
+        abs_rec = 1.0
+
+    hall_rate = round(hallucinations / valid_unans, 4) if valid_unans > 0 else 0.0
 
     mean_lat = round(float(np.mean(latencies)), 2) if latencies else 0.0
     p95_lat = round(float(np.percentile(latencies, 95)), 2) if latencies else 0.0
+    cat_acc = {k: round(sum(v) / len(v), 4) for k, v in cat_hits.items() if v}
 
     return MethodMetrics(
         method=method,
@@ -474,6 +711,16 @@ async def _compute_metrics(
         hallucination_rate=hall_rate,
         mean_latency_ms=mean_lat,
         p95_latency_ms=p95_lat,
+        error_count=error_count,
+        valid_count=valid_count,
+        valid_accuracy=valid_acc,
+        all_failed=all_failed,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        token_usage_available=token_usage_available,
+        category_accuracy=cat_acc,
+        category_error_counts=cat_errors,
+        case_records=records,
     )
 
 
@@ -496,27 +743,29 @@ def evaluate_retrieval_track(
         rel_source = "mixed"
 
     eval_k = max(1, top_k)
-    fetch_k = max(eval_k, 5)
+    fetch_k = max(eval_k, 10)
     out: list[RetrievalMetrics] = []
 
     for name, retriever in retrievers.items():
         r1_sum = 0.0
         r3_sum = 0.0
         r5_sum = 0.0
+        r10_sum = 0.0
         p_sum = 0.0
         mrr_sum = 0.0
         ndcg_sum = 0.0
         latencies: list[float] = []
+        cat_acc: dict[str, list[tuple[float, float, float, float, float, float]]] = {}
+        missed_queries: list[dict[str, Any]] = []
 
         for case in answerable:
             t0 = time.perf_counter()
             hits = retriever.retrieve(case.question, top_k=fetch_k)
             latencies.append((time.perf_counter() - t0) * 1000.0)
 
+            seen_docs: list[str] = []
             if case.relevant_doc_ids:
                 rel_docs = set(case.relevant_doc_ids)
-                # Deduplicate retrieved doc_ids in rank order for doc-level recall/MRR/nDCG
-                seen_docs: list[str] = []
                 for idx, _ in hits:
                     did = chunks[idx].doc_id
                     if did not in seen_docs:
@@ -529,16 +778,21 @@ def evaluate_retrieval_track(
                     1.0 if (norm_ans and norm_ans in normalize_text(chunks[idx].text)) else 0.0
                     for idx, _ in hits
                 ]
+                seen_docs = [chunks[idx].doc_id for idx, _ in hits]
                 total_rel = sum(
                     1
                     for ch in chunks
                     if norm_ans and norm_ans in normalize_text(ch.text)
                 )
 
-            if total_rel > 0:
-                r1_sum += sum(rel_flags[:1]) / total_rel
-                r3_sum += sum(rel_flags[:3]) / total_rel
-                r5_sum += sum(rel_flags[:5]) / total_rel
+            q_r1 = (sum(rel_flags[:1]) / total_rel) if total_rel > 0 else 0.0
+            q_r3 = (sum(rel_flags[:3]) / total_rel) if total_rel > 0 else 0.0
+            q_r5 = (sum(rel_flags[:5]) / total_rel) if total_rel > 0 else 0.0
+            q_r10 = (sum(rel_flags[:10]) / total_rel) if total_rel > 0 else 0.0
+            r1_sum += q_r1
+            r3_sum += q_r3
+            r5_sum += q_r5
+            r10_sum += q_r10
 
             top_k_flags = rel_flags[:eval_k]
             p_sum += sum(top_k_flags) / eval_k
@@ -553,7 +807,33 @@ def evaluate_retrieval_track(
             dcg = sum(flag / math.log2(rank_idx + 1) for rank_idx, flag in enumerate(top_k_flags, 1))
             ideal_hits = min(total_rel, eval_k)
             idcg = sum(1.0 / math.log2(rank_idx + 1) for rank_idx in range(1, ideal_hits + 1))
-            ndcg_sum += (dcg / idcg) if idcg > 0.0 else 0.0
+            q_ndcg = (dcg / idcg) if idcg > 0.0 else 0.0
+            ndcg_sum += q_ndcg
+
+            cat_acc.setdefault(case.category, []).append((q_r1, q_r3, q_r5, q_r10, rr, q_ndcg))
+            if case.relevant_doc_ids and q_r5 < 1.0:
+                missing = [d for d in case.relevant_doc_ids if d not in seen_docs[:5]]
+                missed_queries.append(
+                    {
+                        "case_id": case.id,
+                        "category": case.category,
+                        "missing_doc_ids": missing,
+                        "top5_doc_ids": seen_docs[:5],
+                    }
+                )
+
+        cat_breakdown: dict[str, dict[str, float]] = {}
+        for cat, vals in cat_acc.items():
+            cn = len(vals)
+            cat_breakdown[cat] = {
+                "n": float(cn),
+                "recall_at_1": round(sum(v[0] for v in vals) / cn, 4),
+                "recall_at_3": round(sum(v[1] for v in vals) / cn, 4),
+                "recall_at_5": round(sum(v[2] for v in vals) / cn, 4),
+                "recall_at_10": round(sum(v[3] for v in vals) / cn, 4),
+                "mrr": round(sum(v[4] for v in vals) / cn, 4),
+                "ndcg_at_k": round(sum(v[5] for v in vals) / cn, 4),
+            }
 
         n = len(answerable)
         out.append(
@@ -564,12 +844,15 @@ def evaluate_retrieval_track(
                 recall_at_1=round(r1_sum / n, 4) if n else 0.0,
                 recall_at_3=round(r3_sum / n, 4) if n else 0.0,
                 recall_at_5=round(r5_sum / n, 4) if n else 0.0,
+                recall_at_10=round(r10_sum / n, 4) if n else 0.0,
                 precision_at_k=round(p_sum / n, 4) if n else 0.0,
                 mrr=round(mrr_sum / n, 4) if n else 0.0,
                 ndcg_at_k=round(ndcg_sum / n, 4) if n else 0.0,
                 mean_latency_ms=round(float(np.mean(latencies)), 2) if latencies else 0.0,
                 p95_latency_ms=round(float(np.percentile(latencies, 95)), 2) if latencies else 0.0,
                 relevance_source=rel_source,
+                category_breakdown=cat_breakdown,
+                missed_queries=missed_queries,
             )
         )
     return out
@@ -585,42 +868,66 @@ async def evaluate_qa_track(
     vector_abstention_threshold: float = 0.12,
     grader: AnswerGrader | None = None,
     grade_mode: GradeMode = "normalized",
+    on_method_complete: Callable[[list[MethodMetrics]], None] | None = None,
 ) -> list[MethodMetrics]:
-    """Track B: End-to-end QA evaluation using a shared answering model for RAG baselines."""
+    """Track B: End-to-end QA evaluation. Requires `rag_runner` for RAG baselines."""
     qa_results: list[MethodMetrics] = []
 
-    for name, retriever in retrievers.items():
-        preds: list[tuple[str, bool, float]] = []
-        for case in suite.cases:
-            t0 = time.perf_counter()
-            hits = retriever.retrieve(case.question, top_k=top_k)
-            if not hits:
-                lat_ms = (time.perf_counter() - t0) * 1000.0
-                preds.append(("NOT_IN_CORPUS", True, lat_ms))
-                continue
+    if rag_runner is not None:
+        consume_usage = getattr(rag_runner, "consume_last_usage", None)
+        for name, retriever in retrievers.items():
+            preds: list[tuple[str, bool, float]] = []
+            pt_sum = 0
+            ct_sum = 0
+            saw_usage = False
+            for case in suite.cases:
+                t0 = time.perf_counter()
+                hits = retriever.retrieve(case.question, top_k=top_k)
+                if not hits:
+                    lat_ms = (time.perf_counter() - t0) * 1000.0
+                    preds.append(("NOT_IN_CORPUS", True, lat_ms))
+                    continue
 
-            top_score = hits[0][1]
-            retrieval_abstained = (
-                top_score < vector_abstention_threshold
-                if name == "VectorRAG"
-                else top_score <= 0.0
+                retrieved_chunks = [chunks[idx] for idx, _ in hits]
+                ans = await rag_runner(case.question, retrieved_chunks)
+                lat_ms = (time.perf_counter() - t0) * 1000.0
+                if callable(consume_usage):
+                    usage_pair = consume_usage()
+                    if usage_pair is not None:
+                        pt, ct = usage_pair
+                        if pt is not None or ct is not None:
+                            saw_usage = True
+                            pt_sum += pt or 0
+                            ct_sum += ct or 0
+                is_abs = False if ans.startswith("[ERROR]") else _is_abstention(ans)
+                preds.append((ans, is_abs, lat_ms))
+                if on_method_complete is not None and len(preds) < len(suite.cases):
+                    partial_m = await _compute_metrics(
+                        name,
+                        suite.cases[: len(preds)],
+                        preds,
+                        grader=grader,
+                        grade_mode=grade_mode,
+                        prompt_tokens=pt_sum if saw_usage else None,
+                        completion_tokens=ct_sum if saw_usage else None,
+                        token_usage_available=saw_usage,
+                    )
+                    on_method_complete([*qa_results, partial_m])
+
+            qa_results.append(
+                await _compute_metrics(
+                    name,
+                    suite.cases,
+                    preds,
+                    grader=grader,
+                    grade_mode=grade_mode,
+                    prompt_tokens=pt_sum if saw_usage else None,
+                    completion_tokens=ct_sum if saw_usage else None,
+                    token_usage_available=saw_usage,
+                )
             )
-            retrieved_chunks = [chunks[idx] for idx, _ in hits]
-            if rag_runner is not None:
-                if retrieval_abstained:
-                    ans = "NOT_IN_CORPUS"
-                else:
-                    ans = await rag_runner(case.question, retrieved_chunks)
-                lat_ms = (time.perf_counter() - t0) * 1000.0
-                preds.append((ans, _is_abstention(ans), lat_ms))
-            else:
-                lat_ms = (time.perf_counter() - t0) * 1000.0
-                combined = " ".join(ch.text for ch in retrieved_chunks)
-                preds.append((combined, retrieval_abstained, lat_ms))
-
-        qa_results.append(
-            await _compute_metrics(name, suite.cases, preds, grader=grader, grade_mode=grade_mode)
-        )
+            if on_method_complete is not None:
+                on_method_complete(list(qa_results))
 
     if engram_runner is not None:
         engram_preds: list[tuple[str, bool, float]] = []
@@ -628,12 +935,24 @@ async def evaluate_qa_track(
             t0 = time.perf_counter()
             ans = await engram_runner(case.question)
             lat_ms = (time.perf_counter() - t0) * 1000.0
-            engram_preds.append((ans, _is_abstention(ans), lat_ms))
+            is_abs = False if ans.startswith("[ERROR]") else _is_abstention(ans)
+            engram_preds.append((ans, is_abs, lat_ms))
+            if on_method_complete is not None and len(engram_preds) < len(suite.cases):
+                partial_engram = await _compute_metrics(
+                    "Engram (MeMo)",
+                    suite.cases[: len(engram_preds)],
+                    engram_preds,
+                    grader=grader,
+                    grade_mode=grade_mode,
+                )
+                on_method_complete([*qa_results, partial_engram])
         qa_results.append(
             await _compute_metrics(
                 "Engram (MeMo)", suite.cases, engram_preds, grader=grader, grade_mode=grade_mode
             )
         )
+        if on_method_complete is not None:
+            on_method_complete(list(qa_results))
 
     return qa_results
 
@@ -650,6 +969,13 @@ async def run_comparative_benchmark(
     vector_abstention_threshold: float = 0.12,
     grader: AnswerGrader | None = None,
     grade_mode: GradeMode = "normalized",
+    checkpoint_path: Path | None = None,
+    rag_reader_backend: str | None = None,
+    rag_reader_model: str | None = None,
+    rag_temperature: float = 0.0,
+    rag_max_tokens: int = 256,
+    rag_timeout_s: float = 45.0,
+    engram_adapter: str | None = None,
 ) -> BenchmarkReport:
     """Run independent Track A (retrieval) and Track B (end-to-end QA) benchmarks."""
     chunks = build_chunks_from_corpus(corpus_dir)
@@ -670,6 +996,49 @@ async def run_comparative_benchmark(
     )
 
     retrieval_results = evaluate_retrieval_track(suite, chunks, retrievers, top_k=max(top_k, 5))
+
+    notes = [
+        "Track A evaluates pure chunk retrieval (BM25, VectorRAG, HybridRAG); Engram is excluded because parametric LoRA weights do not expose chunk rankings.",
+        (
+            "Track B feeds retrieved chunks from BM25, VectorRAG, and HybridRAG into the same answering model, system prompt, and token budget."
+            if rag_runner is not None
+            else "Track B skipped RAG baselines because no answering model (`rag_runner`) was provided; retrieval-only methods are never assigned answer-quality metrics."
+        ),
+        "Engram uses parametric LoRA memory + 3-stage EM interrogation rather than non-parametric chunk prompting; architectural differences prevent a strictly identical comparison.",
+    ]
+
+    def _build_report(qa_res: list[MethodMetrics]) -> BenchmarkReport:
+        return BenchmarkReport(
+            suite_name=suite.name,
+            corpus_dir=str(corpus_dir),
+            seed=suite.seed,
+            corpus_doc_count=len({c.doc_id for c in chunks}),
+            corpus_chunk_count=len(chunks),
+            chunk_size_chars=3200,
+            chunk_overlap_chars=320,
+            leakage=leakage,
+            rag_reader_backend=rag_reader_backend if rag_runner is not None else None,
+            rag_reader_model=rag_reader_model if rag_runner is not None else None,
+            rag_temperature=rag_temperature if rag_runner is not None else None,
+            rag_max_tokens=rag_max_tokens if rag_runner is not None else None,
+            rag_timeout_s=rag_timeout_s if rag_runner is not None else None,
+            engram_adapter=engram_adapter,
+            retrieval_results=retrieval_results,
+            qa_results=qa_res,
+            results=qa_res,
+            architectural_notes=notes,
+        )
+
+    def _save_checkpoint(partial_qa: list[MethodMetrics]) -> None:
+        if checkpoint_path is not None:
+            checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint_path.write_text(
+                _build_report(partial_qa).model_dump_json(indent=2), encoding="utf-8"
+            )
+
+    if checkpoint_path is not None:
+        _save_checkpoint([])
+
     qa_results = await evaluate_qa_track(
         suite=suite,
         chunks=chunks,
@@ -680,14 +1049,16 @@ async def run_comparative_benchmark(
         vector_abstention_threshold=vector_abstention_threshold,
         grader=grader,
         grade_mode=grade_mode,
+        on_method_complete=_save_checkpoint if checkpoint_path is not None else None,
     )
+    return _build_report(qa_results)
 
     notes = [
         "Track A evaluates pure chunk retrieval (BM25, VectorRAG, HybridRAG); Engram is excluded because parametric LoRA weights do not expose chunk rankings.",
         (
             "Track B feeds retrieved chunks from BM25, VectorRAG, and HybridRAG into the same answering model, system prompt, and token budget."
             if rag_runner is not None
-            else "Track B ran RAG baselines without an answering LLM (retrieval-only chunk concatenation); pass rag_runner for end-to-end RAG vs. Engram comparison."
+            else "Track B skipped RAG baselines because no answering model (`rag_runner`) was provided; retrieval-only methods are never assigned answer-quality metrics."
         ),
         "Engram uses parametric LoRA memory + 3-stage EM interrogation rather than non-parametric chunk prompting; architectural differences prevent a strictly identical comparison.",
     ]
@@ -696,6 +1067,10 @@ async def run_comparative_benchmark(
         suite_name=suite.name,
         corpus_dir=str(corpus_dir),
         seed=suite.seed,
+        corpus_doc_count=len({c.doc_id for c in chunks}),
+        corpus_chunk_count=len(chunks),
+        chunk_size_chars=3200,
+        chunk_overlap_chars=320,
         leakage=leakage,
         retrieval_results=retrieval_results,
         qa_results=qa_results,

@@ -16,6 +16,7 @@ from engram.evals.framework import (
     evaluate_retrieval_track,
     make_openai_rag_runner,
     run_comparative_benchmark,
+    safe_answer_grader,
 )
 from engram.evals.noise_benchmark import (
     DEFAULT_BENCHMARK_CASES,
@@ -24,6 +25,7 @@ from engram.evals.noise_benchmark import (
     BenchmarkSummary,
     run_noise_benchmark,
 )
+from engram.evals.regrade import RegradeReport, regrade_benchmark_report
 
 __all__ = [
     "BM25Retriever",
@@ -37,6 +39,7 @@ __all__ = [
     "LeakageReport",
     "MethodMetrics",
     "REAL_CORPUS_BENCHMARK_CASES",
+    "RegradeReport",
     "RetrievalMetrics",
     "VectorRAGRetriever",
     "check_benchmark_leakage",
@@ -44,6 +47,8 @@ __all__ = [
     "evaluate_qa_track",
     "evaluate_retrieval_track",
     "make_openai_rag_runner",
+    "regrade_benchmark_report",
     "run_comparative_benchmark",
     "run_noise_benchmark",
+    "safe_answer_grader",
 ]

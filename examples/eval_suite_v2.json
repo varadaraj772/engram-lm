@@ -1,0 +1,306 @@
+{
+  "name": "borealis_eval_v2_30q",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "d1",
+      "question": "What default heartbeat interval does Borealis v4.2 Multi-Raft use?",
+      "expected_answer": "150 ms",
+      "category": "direct",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "2575d397dec5"
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "Which compression algorithm and level does Borealis use for SSTable blocks?",
+      "expected_answer": "Zstandard (zstd level 3)",
+      "category": "direct",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "7adb4c5d7046"
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "Who is the site reliability lead for us-east-1?",
+      "expected_answer": "Maya Patel",
+      "category": "direct",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "f1888b31326e"
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "What is the default MVCC garbage collection TTL in seconds?",
+      "expected_answer": "14,400",
+      "category": "direct",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "1e5e8e6e3df2"
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "Which WebAssembly runtime executes sandboxed scalar UDFs in Borealis v4.2?",
+      "expected_answer": "Wasmtime",
+      "category": "direct",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "158ef089c110"
+      ]
+    },
+    {
+      "id": "m1",
+      "question": "Who leads Project Hyperion, and in which city was Borealis DB v4 launched?",
+      "expected_answer": "Frankfurt",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "30eb3f9bc0f8",
+        "fed3271cfc72"
+      ]
+    },
+    {
+      "id": "m2",
+      "question": "Who led the cluster where hotfix v4.2.4 added a covering secondary index?",
+      "expected_answer": "Haruto Sato",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "07265ce0a56a",
+        "a147cce9312c"
+      ]
+    },
+    {
+      "id": "m3",
+      "question": "What patch version resolved the NVMe thermal throttling incident at Lukas Weber's cluster?",
+      "expected_answer": "v4.2.3",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "f9651fa88cd0",
+        "31a8296f789b"
+      ]
+    },
+    {
+      "id": "m4",
+      "question": "Which Kafka topic receives Avro events from the workload hosted on the 48-node Frankfurt cluster?",
+      "expected_answer": "borealis.ledger.cdc.v2",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "f9651fa88cd0",
+        "97756a2c1696"
+      ]
+    },
+    {
+      "id": "m5",
+      "question": "Which locality flag pins GDPR rows to Lukas Weber's production cluster?",
+      "expected_answer": "REGIONAL BY ROW",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "f9651fa88cd0",
+        "f6d0a500e9bf"
+      ]
+    },
+    {
+      "id": "c1",
+      "question": "Which proxy sits in front of the TCP port used for Borealis client SQL connections?",
+      "expected_answer": "PgCat-Borealis",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "53f502f85a98",
+        "60e7d8ad35c6"
+      ]
+    },
+    {
+      "id": "c2",
+      "question": "What CPU model and NIC bonding mode are used in the 48-node eu-central-1 bare-metal fleet?",
+      "expected_answer": "AMD EPYC 9354",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "f9651fa88cd0",
+        "3b83273f30fa"
+      ]
+    },
+    {
+      "id": "c3",
+      "question": "Which K8s Operator version manages Borealis StatefulSets and what DSCP tag protects Raft heartbeats?",
+      "expected_answer": "DSCP EF",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "b4626b44e451",
+        "936b72442eda"
+      ]
+    },
+    {
+      "id": "c4",
+      "question": "How often are client-side AES-256-GCM cluster backups run, and how often do DEK wrapping keys rotate?",
+      "expected_answer": "30 days",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "cdadbb1c7103",
+        "24ad9ec401c7"
+      ]
+    },
+    {
+      "id": "c5",
+      "question": "What target lag does Tokyo-to-Osaka CDC have, and how often are resolved timestamps emitted?",
+      "expected_answer": "5 seconds",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "07265ce0a56a",
+        "97756a2c1696"
+      ]
+    },
+    {
+      "id": "p1",
+      "question": "How long can a primary node hold its leadership lease before requiring quorum renewal?",
+      "expected_answer": "1200 ms",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "2575d397dec5"
+      ]
+    },
+    {
+      "id": "p2",
+      "question": "Which cold-storage tier receives hourly incremental database snapshots?",
+      "expected_answer": "GlacierVault",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "cdadbb1c7103"
+      ]
+    },
+    {
+      "id": "p3",
+      "question": "What is the maximum outage recovery duration permitted for Tier-0 regional failover?",
+      "expected_answer": "4 minutes",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "2ae2d05e1137"
+      ]
+    },
+    {
+      "id": "p4",
+      "question": "At what memory threshold do hash-join operators begin spilling intermediate buffers to local SSD?",
+      "expected_answer": "512 MB",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "2d4a0173bee0"
+      ]
+    },
+    {
+      "id": "p5",
+      "question": "How long are short-lived OIDC identity tokens valid for enterprise SQL role authentication?",
+      "expected_answer": "15-minute",
+      "category": "paraphrased",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "a11a6d70bc5b"
+      ]
+    },
+    {
+      "id": "x1",
+      "question": "Which TCP port serves active Borealis v4.2 SQL clients (not the retired Polaris v2 engine)?",
+      "expected_answer": "26257",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "53f502f85a98"
+      ]
+    },
+    {
+      "id": "x2",
+      "question": "What consensus protocol does active Borealis v4.2 use instead of Polaris v2's Paxos?",
+      "expected_answer": "Multi-Raft",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "2575d397dec5"
+      ]
+    },
+    {
+      "id": "x3",
+      "question": "Which compression codec does Borealis v4.2 use on SSTables (distinct from Polaris v2's LZ4)?",
+      "expected_answer": "Zstandard",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "7adb4c5d7046"
+      ]
+    },
+    {
+      "id": "x4",
+      "question": "In which city was retired Polaris v2 exclusively deployed before 2023?",
+      "expected_answer": "Dublin",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "403dd1bfe5f2"
+      ]
+    },
+    {
+      "id": "x5",
+      "question": "Which on-disk data structure does Borealis v4.2 use rather than Polaris v2's B-Trees on ext4?",
+      "expected_answer": "LSM tree",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": [
+        "7adb4c5d7046"
+      ]
+    },
+    {
+      "id": "u1",
+      "question": "What was Vanguard Cloud's annual recurring revenue in 2025?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "u2",
+      "question": "Which university awarded Dr. Nadia Kowalski her PhD?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "u3",
+      "question": "How many nodes are deployed in the sa-east-1 Sao Paulo cluster?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "u4",
+      "question": "What is the per-TB list price of GlacierVault archival storage?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "relevant_doc_ids": []
+    },
+    {
+      "id": "u5",
+      "question": "Which Linux kernel version is installed on the 2025 bare-metal BOM nodes?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "relevant_doc_ids": []
+    }
+  ]
+}

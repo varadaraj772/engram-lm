@@ -4,12 +4,54 @@ from __future__ import annotations
 
 import gc
 import json
+import math
 import shutil
 from pathlib import Path
 from typing import Any, cast
 
 from engram import __version__
 from engram.train.dataset import AdapterManifest, resolve_data_splits
+
+
+def _resolve_num_layers(model: Any, default: int = 24) -> int:
+    """Resolve transformer block count dynamically from an MLX model."""
+    for target in (model, getattr(model, "model", None)):
+        layers = getattr(target, "layers", None)
+        if layers is not None:
+            try:
+                count = len(layers)
+                if count > 0:
+                    return count
+            except TypeError:
+                pass
+    return default
+
+
+def _promote_best_checkpoint(
+    adapter_dir: Path,
+    adapter_file: Path,
+    val_losses: dict[int, float],
+    min_iter: int = 1,
+) -> tuple[int | None, float | None]:
+    """Copy the saved checkpoint with the lowest validation loss to `adapter_file`.
+
+    Handles `mlx_lm`'s 0-based `iteration: it - 1` reporting alongside 1-based checkpoint filenames,
+    and prefers checkpoints at or after `min_iter` (at least one full training epoch).
+    """
+    best_candidates: list[tuple[float, int, Path]] = []
+    for it, loss in val_losses.items():
+        for ckpt_it in (it, it + 1):
+            ckpt_file = adapter_dir / f"{ckpt_it:07d}_adapters.safetensors"
+            if ckpt_file.exists():
+                best_candidates.append((loss, ckpt_it, ckpt_file))
+                break
+    if not best_candidates:
+        return None, None
+    eligible = [c for c in best_candidates if c[1] >= min_iter]
+    pool = eligible if eligible else best_candidates
+    best_val_loss, best_iter, best_ckpt = min(pool, key=lambda item: item[0])
+    shutil.copy2(best_ckpt, adapter_file)
+    return best_iter, round(best_val_loss, 6)
 
 
 def train_mlx_lora(
@@ -63,7 +105,7 @@ def train_mlx_lora(
 
     loaded = load(base_model)
     model, tokenizer = loaded[0], loaded[1]
-    num_layers = 24
+    num_layers = _resolve_num_layers(model)
     lora_params: dict[str, Any] = {
         "rank": lora_rank,
         "dropout": lora_dropout,
@@ -102,11 +144,12 @@ def train_mlx_lora(
     )
 
     eval_interval = min(25, max(1, iters // 4))
+    min_epoch_iter = math.ceil(len(train_records) / max(1, batch_size))
     adapter_file = adapter_dir / "adapters.safetensors"
     training_args = TrainingArgs(
         batch_size=batch_size,
         iters=iters,
-        val_batches=max(1, min(4, len(valid_records))),
+        val_batches=-1,
         steps_per_report=max(1, iters // 10),
         steps_per_eval=eval_interval,
         steps_per_save=eval_interval,
@@ -130,14 +173,12 @@ def train_mlx_lora(
         )
 
         # Copy the saved checkpoint with the lowest validation loss to adapters.safetensors
-        best_candidates: list[tuple[float, int, Path]] = []
-        for it, loss in best_cb.val_losses.items():
-            ckpt_file = adapter_dir / f"{it:07d}_adapters.safetensors"
-            if ckpt_file.exists():
-                best_candidates.append((loss, it, ckpt_file))
-        if best_candidates:
-            best_val_loss, best_iter, best_ckpt = min(best_candidates, key=lambda item: item[0])
-            shutil.copy2(best_ckpt, adapter_file)
+        best_iter, best_val_loss = _promote_best_checkpoint(
+            adapter_dir=adapter_dir,
+            adapter_file=adapter_file,
+            val_losses=best_cb.val_losses,
+            min_iter=min_epoch_iter,
+        )
     finally:
         del model, optimizer, train_dataset, valid_dataset
         gc.collect()
