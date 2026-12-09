@@ -1,0 +1,1147 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "preflight_snapshot": {
+    "total_gb": 24.0,
+    "free_pct": 54.0,
+    "available_gb": 6.26,
+    "swap_used_mb": 2748.56,
+    "disk_free_gb": 218.25
+  },
+  "track_c": {
+    "saved_hybrid_rag_baseline": {
+      "method": "HybridRAG",
+      "n_total": 30,
+      "n_answerable": 25,
+      "n_unanswerable": 5,
+      "accuracy": 0.9,
+      "ci_95_low": 0.7438,
+      "ci_95_high": 0.9654,
+      "abstention_precision": 0.7143,
+      "abstention_recall": 1.0,
+      "hallucination_rate": 0.0,
+      "mean_latency_ms": 875.18,
+      "p95_latency_ms": 1437.6,
+      "error_count": 0,
+      "valid_count": 30,
+      "valid_accuracy": 0.9,
+      "all_failed": false,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "token_usage_available": false,
+      "category_accuracy": {
+        "direct": 1.0,
+        "multi_hop": 0.8,
+        "cross_file": 1.0,
+        "paraphrased": 1.0,
+        "distractor": 0.6,
+        "unanswerable": 1.0
+      },
+      "category_error_counts": {}
+    },
+    "grounded_iterative": {
+      "method": "GroundedIterativeMemory",
+      "total": 30,
+      "correct": 28,
+      "accuracy": 0.9333,
+      "wilson_ci_95": [
+        0.7868,
+        0.9815
+      ],
+      "hallucination_count": 0,
+      "hallucination_rate": 0.0,
+      "mean_latency_ms": 1707.29,
+      "p95_latency_ms": 3689.67,
+      "by_category": {
+        "cross_file": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "direct": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "distractor": {
+          "correct": 4,
+          "total": 5,
+          "accuracy": 0.8
+        },
+        "multi_hop": {
+          "correct": 4,
+          "total": 5,
+          "accuracy": 0.8
+        },
+        "paraphrased": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "grounded_iterative_records": [
+      {
+        "case_id": "d1",
+        "category": "direct",
+        "expected_answer": "150 ms",
+        "expected_abstention": false,
+        "prediction": "150 ms",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2575d397dec5#2"
+        ],
+        "citation_verified": true,
+        "latency_ms": 4538.93
+      },
+      {
+        "case_id": "d2",
+        "category": "direct",
+        "expected_answer": "Zstandard (zstd level 3)",
+        "expected_abstention": false,
+        "prediction": "Borealis uses Zstandard (zstd level 3) for compressing SSTable blocks on-disk.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "7adb4c5d7046#4"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1780.48
+      },
+      {
+        "case_id": "d3",
+        "category": "direct",
+        "expected_answer": "Maya Patel",
+        "expected_abstention": false,
+        "prediction": "Maya Patel",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "f1888b31326e#16"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1324.96
+      },
+      {
+        "case_id": "d4",
+        "category": "direct",
+        "expected_answer": "14,400",
+        "expected_abstention": false,
+        "prediction": "14400",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "1e5e8e6e3df2#50"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1417.32
+      },
+      {
+        "case_id": "d5",
+        "category": "direct",
+        "expected_answer": "Wasmtime",
+        "expected_abstention": false,
+        "prediction": "Wasmtime runtime",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "158ef089c110#46"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1381.88
+      },
+      {
+        "case_id": "m1",
+        "category": "multi_hop",
+        "expected_answer": "Frankfurt",
+        "expected_abstention": false,
+        "prediction": "Project Hyperion leads Dr. Nadia Kowalski, and Borealis DB v4 was launched in Frankfurt.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "fed3271cfc72#58",
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 2121.29
+      },
+      {
+        "case_id": "m2",
+        "category": "multi_hop",
+        "expected_answer": "Haruto Sato",
+        "expected_abstention": false,
+        "prediction": "Haruto Sato",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "a147cce9312c#24"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1334.91
+      },
+      {
+        "case_id": "m3",
+        "category": "multi_hop",
+        "expected_answer": "v4.2.3",
+        "expected_abstention": false,
+        "prediction": "v4.2.3",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "31a8296f789b#22"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1464.13
+      },
+      {
+        "case_id": "m4",
+        "category": "multi_hop",
+        "expected_answer": "borealis.ledger.cdc.v2",
+        "expected_abstention": false,
+        "prediction": "borealis.ledger.cdc.v2",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "97756a2c1696#20"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1517.74
+      },
+      {
+        "case_id": "m5",
+        "category": "multi_hop",
+        "expected_answer": "REGIONAL BY ROW",
+        "expected_abstention": false,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": false,
+        "hops_used": 2,
+        "follow_up_query": "Lukas Weber production cluster locality flag",
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 1942.93
+      },
+      {
+        "case_id": "c1",
+        "category": "cross_file",
+        "expected_answer": "PgCat-Borealis",
+        "expected_abstention": false,
+        "prediction": "PgCat-Borealis",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "60e7d8ad35c6#26"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1456.22
+      },
+      {
+        "case_id": "c2",
+        "category": "cross_file",
+        "expected_answer": "AMD EPYC 9354",
+        "expected_abstention": false,
+        "prediction": "The 48-node eu-central-1 bare-metal fleet uses dual AMD EPYC 9354 CPUs and dual 25 GbE NICs bonded in LACP 802.3ad mode.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 2,
+        "follow_up_query": "What CPU model and NIC bonding mode are used in the eu-central-1 bare-metal fleet?",
+        "citations": [
+          "f9651fa88cd0#12"
+        ],
+        "citation_verified": true,
+        "latency_ms": 3689.67
+      },
+      {
+        "case_id": "c3",
+        "category": "cross_file",
+        "expected_answer": "DSCP EF",
+        "expected_abstention": false,
+        "prediction": "Borealis K8s Operator v1.9 manages Borealis StatefulSets. Raft heartbeats are tagged with DSCP EF (46) to prioritize control-plane traffic.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "b4626b44e451#38",
+          "936b72442eda#52"
+        ],
+        "citation_verified": true,
+        "latency_ms": 2620.86
+      },
+      {
+        "case_id": "c4",
+        "category": "cross_file",
+        "expected_answer": "30 days",
+        "expected_abstention": false,
+        "prediction": "Full cluster backups run daily at 02:00 UTC and DEK wrapping keys rotate every 30 days.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "24ad9ec401c7#28"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1818.06
+      },
+      {
+        "case_id": "c5",
+        "category": "cross_file",
+        "expected_answer": "5 seconds",
+        "expected_abstention": false,
+        "prediction": "Tokyo-to-Osaka CDC has a target lag under 800 ms, and resolved timestamps are emitted every 5 seconds. ]",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "07265ce0a56a#14"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1885.37
+      },
+      {
+        "case_id": "p1",
+        "category": "paraphrased",
+        "expected_answer": "1200 ms",
+        "expected_abstention": false,
+        "prediction": "1200 ms",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2575d397dec5#2"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1356.82
+      },
+      {
+        "case_id": "p2",
+        "category": "paraphrased",
+        "expected_answer": "GlacierVault",
+        "expected_abstention": false,
+        "prediction": "Incremental snapshots are streamed hourly to the archival object store (S3-compatible GlacierVault).",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "cdadbb1c7103#8"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1584.99
+      },
+      {
+        "case_id": "p3",
+        "category": "paraphrased",
+        "expected_answer": "4 minutes",
+        "expected_abstention": false,
+        "prediction": "4 minutes",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2ae2d05e1137#30"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1338.54
+      },
+      {
+        "case_id": "p4",
+        "category": "paraphrased",
+        "expected_answer": "512 MB",
+        "expected_abstention": false,
+        "prediction": "Hash joins spill to NVMe scratch space when memory per query exceeds the 512 MB work_mem_limit.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2d4a0173bee0#10"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1769.13
+      },
+      {
+        "case_id": "p5",
+        "category": "paraphrased",
+        "expected_answer": "15-minute",
+        "expected_abstention": false,
+        "prediction": "15-minute TTL",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "a11a6d70bc5b#42"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1467.76
+      },
+      {
+        "case_id": "x1",
+        "category": "distractor",
+        "expected_answer": "26257",
+        "expected_abstention": false,
+        "prediction": "26257",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1408.18
+      },
+      {
+        "case_id": "x2",
+        "category": "distractor",
+        "expected_answer": "Multi-Raft",
+        "expected_abstention": false,
+        "prediction": "Borealis v4.2 uses Multi-Raft with PreVote.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1646.24
+      },
+      {
+        "case_id": "x3",
+        "category": "distractor",
+        "expected_answer": "Zstandard",
+        "expected_abstention": false,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": false,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 3218.08
+      },
+      {
+        "case_id": "x4",
+        "category": "distractor",
+        "expected_answer": "Dublin",
+        "expected_abstention": false,
+        "prediction": "Dublin",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "403dd1bfe5f2#18"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1293.56
+      },
+      {
+        "case_id": "x5",
+        "category": "distractor",
+        "expected_answer": "LSM tree",
+        "expected_abstention": false,
+        "prediction": "Pebble-backed LSM tree",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "7adb4c5d7046#4"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1398.01
+      },
+      {
+        "case_id": "u1",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 891.08
+      },
+      {
+        "case_id": "u2",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 894.42
+      },
+      {
+        "case_id": "u3",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 887.3
+      },
+      {
+        "case_id": "u4",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 885.25
+      },
+      {
+        "case_id": "u5",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 884.54
+      }
+    ]
+  },
+  "holdout": {
+    "oneshot_hybrid_rag": {
+      "method": "HybridRAG (1-shot)",
+      "total": 20,
+      "correct": 16,
+      "accuracy": 0.8,
+      "wilson_ci_95": [
+        0.584,
+        0.9193
+      ],
+      "hallucination_count": 0,
+      "hallucination_rate": 0.0,
+      "mean_latency_ms": 1224.99,
+      "p95_latency_ms": 1616.41,
+      "by_category": {
+        "cross_file": {
+          "correct": 0,
+          "total": 4,
+          "accuracy": 0.0
+        },
+        "distractor": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "multi_hop": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "grounded_iterative": {
+      "method": "GroundedIterativeMemory",
+      "total": 20,
+      "correct": 16,
+      "accuracy": 0.8,
+      "wilson_ci_95": [
+        0.584,
+        0.9193
+      ],
+      "hallucination_count": 0,
+      "hallucination_rate": 0.0,
+      "mean_latency_ms": 1705.65,
+      "p95_latency_ms": 2694.7,
+      "by_category": {
+        "cross_file": {
+          "correct": 0,
+          "total": 4,
+          "accuracy": 0.0
+        },
+        "distractor": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "multi_hop": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "oneshot_records": [
+      {
+        "case_id": "h_mh_01",
+        "category": "multi_hop",
+        "expected_answer": "42 TB",
+        "expected_abstention": false,
+        "prediction": "42 TB",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 786.1
+      },
+      {
+        "case_id": "h_mh_02",
+        "category": "multi_hop",
+        "expected_answer": "Real-Time Bidding",
+        "expected_abstention": false,
+        "prediction": "The workload that runs on the cluster where Haruto Sato's team applied hotfix v4.2.4 is the Real-Time Bidding. This can be inferred from the context snippet that mentions \"ap-northeast-1 hit a brief connection pool exhaustion caused by an unindexed tenant_id lookup\" and \"Haruto Sato's team applied hotfix v4.2.4 adding a covering secondary index on `(tenant_id, created_at)`\". The context also specifies that \"The ap-northeast-1 cluster in Tokyo runs 24 nodes and serves the Real-Time Bidding workload.\"",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 3664.11
+      },
+      {
+        "case_id": "h_mh_03",
+        "category": "multi_hop",
+        "expected_answer": "1.8 million rows per second",
+        "expected_abstention": false,
+        "prediction": "1.8 million rows per second",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 913.11
+      },
+      {
+        "case_id": "h_mh_04",
+        "category": "multi_hop",
+        "expected_answer": "ALLOW_CROSS_REGION_READ",
+        "expected_abstention": false,
+        "prediction": "ALLOW_CROSS_REGION_READ",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 887.66
+      },
+      {
+        "case_id": "h_mh_05",
+        "category": "multi_hop",
+        "expected_answer": "4 threads per node",
+        "expected_abstention": false,
+        "prediction": "The patch applied for INC-2024-114 capped background compaction concurrency to 4 threads per node.",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 1396.4
+      },
+      {
+        "case_id": "h_mh_06",
+        "category": "multi_hop",
+        "expected_answer": "Frankfurt",
+        "expected_abstention": false,
+        "prediction": "Frankfurt",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 799.64
+      },
+      {
+        "case_id": "h_dis_01",
+        "category": "distractor",
+        "expected_answer": "Multi-Raft",
+        "expected_abstention": false,
+        "prediction": "Borealis v4.2 uses Multi-Raft with PreVote enabled.",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 1158.69
+      },
+      {
+        "case_id": "h_dis_02",
+        "category": "distractor",
+        "expected_answer": "150 ms",
+        "expected_abstention": false,
+        "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms, in contrast to Polaris v2's 500 ms heartbeat interval.",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 1588.02
+      },
+      {
+        "case_id": "h_dis_03",
+        "category": "distractor",
+        "expected_answer": "26257",
+        "expected_abstention": false,
+        "prediction": "26257",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 865.06
+      },
+      {
+        "case_id": "h_dis_04",
+        "category": "distractor",
+        "expected_answer": "90 days",
+        "expected_abstention": false,
+        "prediction": "90 days",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 775.5
+      },
+      {
+        "case_id": "h_dis_05",
+        "category": "distractor",
+        "expected_answer": "26258",
+        "expected_abstention": false,
+        "prediction": "26258",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 860.63
+      },
+      {
+        "case_id": "h_dis_06",
+        "category": "distractor",
+        "expected_answer": "xxHash64",
+        "expected_abstention": false,
+        "prediction": "Zstandard (zstd) blocks on Borealis SSTable are checksummed with xxHash64.",
+        "abstained": false,
+        "is_correct": true,
+        "latency_ms": 1253.83
+      },
+      {
+        "case_id": "h_cf_01",
+        "category": "cross_file",
+        "expected_answer": "512 MB and 16 MB",
+        "expected_abstention": false,
+        "prediction": "The work_mem_limit for Borealis hash joins is 512 MB. The linear memory bound for Wasm UDFs is 16 MB.",
+        "abstained": false,
+        "is_correct": false,
+        "latency_ms": 1539.05
+      },
+      {
+        "case_id": "h_cf_02",
+        "category": "cross_file",
+        "expected_answer": "8080 and 15-minute",
+        "expected_abstention": false,
+        "prediction": "Borealis Prometheus metrics are exposed on HTTP port 8080.\nThe JWT TTL for enterprise OIDC SSO is 15 minutes.",
+        "abstained": false,
+        "is_correct": false,
+        "latency_ms": 1484.82
+      },
+      {
+        "case_id": "h_cf_03",
+        "category": "cross_file",
+        "expected_answer": "14,400 seconds and 72 hours",
+        "expected_abstention": false,
+        "prediction": "The default MVCC TTL is 14,400 seconds (4 hours). The mixed-version rolling upgrade window cap is 72 hours.",
+        "abstained": false,
+        "is_correct": false,
+        "latency_ms": 1463.89
+      },
+      {
+        "case_id": "h_cf_04",
+        "category": "cross_file",
+        "expected_answer": "64 MB/s and 400 MB/s",
+        "expected_abstention": false,
+        "prediction": "The backfill rate limit for online schema migrations is 64 MB/s per range. The bulk SSTable transfer throttle during peak business hours is 400 MB/s per node.",
+        "abstained": false,
+        "is_correct": false,
+        "latency_ms": 1616.41
+      },
+      {
+        "case_id": "h_un_01",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "latency_ms": 842.16
+      },
+      {
+        "case_id": "h_un_02",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "latency_ms": 883.46
+      },
+      {
+        "case_id": "h_un_03",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "latency_ms": 885.47
+      },
+      {
+        "case_id": "h_un_04",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "latency_ms": 835.73
+      }
+    ],
+    "grounded_iterative_records": [
+      {
+        "case_id": "h_mh_01",
+        "category": "multi_hop",
+        "expected_answer": "42 TB",
+        "expected_abstention": false,
+        "prediction": "42 TB",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "f9651fa88cd0#12"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1349.46
+      },
+      {
+        "case_id": "h_mh_02",
+        "category": "multi_hop",
+        "expected_answer": "Real-Time Bidding",
+        "expected_abstention": false,
+        "prediction": "Real-Time Bidding",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "a147cce9312c#24"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1347.26
+      },
+      {
+        "case_id": "h_mh_03",
+        "category": "multi_hop",
+        "expected_answer": "1.8 million rows per second",
+        "expected_abstention": false,
+        "prediction": "1.8 million rows per second",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "f1888b31326e#16"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1476.11
+      },
+      {
+        "case_id": "h_mh_04",
+        "category": "multi_hop",
+        "expected_answer": "ALLOW_CROSS_REGION_READ",
+        "expected_abstention": false,
+        "prediction": "ALLOW_CROSS_REGION_READ",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 2,
+        "follow_up_query": "Which session flag is required for cross-border queries on EU GDPR tables in Lukas Weber's cluster?",
+        "citations": [
+          "f9651fa88cd0#12"
+        ],
+        "citation_verified": true,
+        "latency_ms": 2694.7
+      },
+      {
+        "case_id": "h_mh_05",
+        "category": "multi_hop",
+        "expected_answer": "4 threads per node",
+        "expected_abstention": false,
+        "prediction": "4 threads per node",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "31a8296f789b#22"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1444.74
+      },
+      {
+        "case_id": "h_mh_06",
+        "category": "multi_hop",
+        "expected_answer": "Frankfurt",
+        "expected_abstention": false,
+        "prediction": "Frankfurt",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1277.03
+      },
+      {
+        "case_id": "h_dis_01",
+        "category": "distractor",
+        "expected_answer": "Multi-Raft",
+        "expected_abstention": false,
+        "prediction": "Borealis v4.2 uses Multi-Raft with PreVote. , [403dd1bfe5f2#18]]",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2575d397dec5#2"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1973.73
+      },
+      {
+        "case_id": "h_dis_02",
+        "category": "distractor",
+        "expected_answer": "150 ms",
+        "expected_abstention": false,
+        "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms.",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2575d397dec5#2"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1695.15
+      },
+      {
+        "case_id": "h_dis_03",
+        "category": "distractor",
+        "expected_answer": "26257",
+        "expected_abstention": false,
+        "prediction": "26257",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1399.02
+      },
+      {
+        "case_id": "h_dis_04",
+        "category": "distractor",
+        "expected_answer": "90 days",
+        "expected_abstention": false,
+        "prediction": "90 days",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "cdadbb1c7103#8"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1283.18
+      },
+      {
+        "case_id": "h_dis_05",
+        "category": "distractor",
+        "expected_answer": "26258",
+        "expected_abstention": false,
+        "prediction": "26258",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1399.39
+      },
+      {
+        "case_id": "h_dis_06",
+        "category": "distractor",
+        "expected_answer": "xxHash64",
+        "expected_abstention": false,
+        "prediction": "xxHash64",
+        "abstained": false,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "30eb3f9bc0f8#0",
+          "7adb4c5d7046#4"
+        ],
+        "citation_verified": true,
+        "latency_ms": 1676.09
+      },
+      {
+        "case_id": "h_cf_01",
+        "category": "cross_file",
+        "expected_answer": "512 MB and 16 MB",
+        "expected_abstention": false,
+        "prediction": "Hash joins spill to NVMe scratch space when memory per query exceeds the 512 MB work_mem_limit. Borealis v4.2 supports deterministic scalar UDFs compiled to WebAssembly (Wasmtime runtime) with each UDF invocation bounded to 16 MB linear memory.",
+        "abstained": false,
+        "is_correct": false,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "2d4a0173bee0#10",
+          "158ef089c110#46"
+        ],
+        "citation_verified": true,
+        "latency_ms": 3038.94
+      },
+      {
+        "case_id": "h_cf_02",
+        "category": "cross_file",
+        "expected_answer": "8080 and 15-minute",
+        "expected_abstention": false,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": false,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 2368.54
+      },
+      {
+        "case_id": "h_cf_03",
+        "category": "cross_file",
+        "expected_answer": "14,400 seconds and 72 hours",
+        "expected_abstention": false,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": false,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 2363.7
+      },
+      {
+        "case_id": "h_cf_04",
+        "category": "cross_file",
+        "expected_answer": "64 MB/s and 400 MB/s",
+        "expected_abstention": false,
+        "prediction": "Backfill workers run at a default rate limit of 64 MB/s per range. Bulk SSTable transfers are throttled to 400 MB/s per node during peak business hours.",
+        "abstained": false,
+        "is_correct": false,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [
+          "a2938c085b0c#36",
+          "936b72442eda#52"
+        ],
+        "citation_verified": true,
+        "latency_ms": 2541.21
+      },
+      {
+        "case_id": "h_un_01",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 891.61
+      },
+      {
+        "case_id": "h_un_02",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 912.91
+      },
+      {
+        "case_id": "h_un_03",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 1,
+        "follow_up_query": null,
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 902.53
+      },
+      {
+        "case_id": "h_un_04",
+        "category": "unanswerable",
+        "expected_answer": "NOT_IN_CORPUS",
+        "expected_abstention": true,
+        "prediction": "NOT_IN_CORPUS",
+        "abstained": true,
+        "is_correct": true,
+        "hops_used": 2,
+        "follow_up_query": "Which programming language is PgCat-Borealis written in?",
+        "citations": [],
+        "citation_verified": false,
+        "latency_ms": 2077.67
+      }
+    ]
+  }
+}

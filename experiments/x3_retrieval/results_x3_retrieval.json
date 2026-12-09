@@ -1,0 +1,4490 @@
+{
+  "track_c": [
+    {
+      "name": "baseline_hybrid",
+      "retrieval": {
+        "recall_at_k": 0.96,
+        "hits": 24,
+        "total": 25,
+        "ranks": {
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "d4": 1,
+          "d5": 1,
+          "m1": 1,
+          "m2": 1,
+          "m3": 1,
+          "m4": 1,
+          "m5": 1,
+          "c1": 1,
+          "c2": 1,
+          "c3": 1,
+          "c4": 1,
+          "c5": 1,
+          "p1": 2,
+          "p2": 1,
+          "p3": 1,
+          "p4": 1,
+          "p5": 1,
+          "x1": 3,
+          "x2": 3,
+          "x3": null,
+          "x4": 1,
+          "x5": 5
+        }
+      },
+      "summary": {
+        "correct": 29,
+        "total": 30,
+        "accuracy": 0.9667,
+        "wilson_ci_95": [
+          0.8333,
+          0.9941
+        ],
+        "mean_latency_ms": 901.83,
+        "p95_latency_ms": 1397.73
+      },
+      "records": [
+        {
+          "case_id": "d1",
+          "category": "direct",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 Multi-Raft uses a default heartbeat interval of 150 ms.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 4209.26,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.5668
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4675
+            }
+          ]
+        },
+        {
+          "case_id": "d2",
+          "category": "direct",
+          "expected_answer": "Zstandard (zstd level 3)",
+          "prediction": "Borealis uses Zstandard (zstd) with level 3 for compressing SSTable blocks on-disk.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1026.52,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.5167
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.491
+            }
+          ]
+        },
+        {
+          "case_id": "d3",
+          "category": "direct",
+          "expected_answer": "Maya Patel",
+          "prediction": "Maya Patel",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 515.22,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.6169
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5894
+            }
+          ]
+        },
+        {
+          "case_id": "d4",
+          "category": "direct",
+          "expected_answer": "14,400",
+          "prediction": "14400",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 580.44,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "1e5e8e6e3df2",
+              "title": "MVCC Garbage Collection",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4434
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.3722
+            }
+          ]
+        },
+        {
+          "case_id": "d5",
+          "category": "direct",
+          "expected_answer": "Wasmtime",
+          "prediction": "Wasmtime runtime executes sandboxed scalar UDFs in Borealis v4.2.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 942.0,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4178
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.3098
+            }
+          ]
+        },
+        {
+          "case_id": "m1",
+          "category": "multi_hop",
+          "expected_answer": "Frankfurt",
+          "prediction": "Project Hyperion leads are Dr. Nadia Kowalski. Borealis DB v4 was launched in Frankfurt.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1080.09,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.7613
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.5024
+            }
+          ]
+        },
+        {
+          "case_id": "m2",
+          "category": "multi_hop",
+          "expected_answer": "Haruto Sato",
+          "prediction": "Haruto Sato's team led the cluster where hotfix v4.2.4 added a covering secondary index.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1023.24,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4236
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.4009
+            }
+          ]
+        },
+        {
+          "case_id": "m3",
+          "category": "multi_hop",
+          "expected_answer": "v4.2.3",
+          "prediction": "v4.2.3",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 594.47,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.944
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8471
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.5404
+            }
+          ]
+        },
+        {
+          "case_id": "m4",
+          "category": "multi_hop",
+          "expected_answer": "borealis.ledger.cdc.v2",
+          "prediction": "borealis.ledger.cdc.v2",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 675.92,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8087
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6331
+            }
+          ]
+        },
+        {
+          "case_id": "m5",
+          "category": "multi_hop",
+          "expected_answer": "REGIONAL BY ROW",
+          "prediction": "REGIONAL BY ROW",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 560.79,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7333
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.5363
+            }
+          ]
+        },
+        {
+          "case_id": "c1",
+          "category": "cross_file",
+          "expected_answer": "PgCat-Borealis",
+          "prediction": "PgCat-Borealis sits in front of the TCP port 26257 used for Borealis client SQL connections.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1090.03,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.8204
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6224
+            }
+          ]
+        },
+        {
+          "case_id": "c2",
+          "category": "cross_file",
+          "expected_answer": "AMD EPYC 9354",
+          "prediction": "The 48-node eu-central-1 bare-metal fleet uses AMD EPYC 9354 CPUs and NICs are bonded in LACP 802.3ad mode.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1397.73,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.9529
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.9514
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6933
+            }
+          ]
+        },
+        {
+          "case_id": "c3",
+          "category": "cross_file",
+          "expected_answer": "DSCP EF",
+          "prediction": "Borealis K8s Operator v1.9 manages Borealis StatefulSets. Raft heartbeats are tagged with DSCP EF (46).",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1248.17,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.6911
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.3763
+            }
+          ]
+        },
+        {
+          "case_id": "c4",
+          "category": "cross_file",
+          "expected_answer": "30 days",
+          "prediction": "Client-side AES-256-GCM cluster backups run daily at 02:00 UTC. DEK wrapping keys rotate every 30 days.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1185.17,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4256
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.3558
+            }
+          ]
+        },
+        {
+          "case_id": "c5",
+          "category": "cross_file",
+          "expected_answer": "5 seconds",
+          "prediction": "Tokyo-to-Osaka CDC has a target lag under 800 ms. Resolved timestamps are emitted every 5 seconds.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1052.34,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 0.9934
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.7889
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4271
+            }
+          ]
+        },
+        {
+          "case_id": "p1",
+          "category": "paraphrased",
+          "expected_answer": "1200 ms",
+          "prediction": "1200 ms",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 589.63,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8617
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6724
+            }
+          ]
+        },
+        {
+          "case_id": "p2",
+          "category": "paraphrased",
+          "expected_answer": "GlacierVault",
+          "prediction": "GlacierVault",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 523.4,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5572
+            },
+            {
+              "rank": 3,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5426
+            }
+          ]
+        },
+        {
+          "case_id": "p3",
+          "category": "paraphrased",
+          "expected_answer": "4 minutes",
+          "prediction": "4 minutes",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 487.97,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2ae2d05e1137",
+              "title": "Disaster Recovery & Failover",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.4032
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.3675
+            }
+          ]
+        },
+        {
+          "case_id": "p4",
+          "category": "paraphrased",
+          "expected_answer": "512 MB",
+          "prediction": "512 MB",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 545.68,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2d4a0173bee0",
+              "title": "Cost-Based Query Optimizer",
+              "score": 0.9452
+            },
+            {
+              "rank": 2,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 0.9282
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.884
+            }
+          ]
+        },
+        {
+          "case_id": "p5",
+          "category": "paraphrased",
+          "expected_answer": "15-minute",
+          "prediction": "Short-lived OIDC identity tokens are valid for 15 minutes in the context of enterprise SQL role authentication.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 981.94,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a11a6d70bc5b",
+              "title": "RBAC & Audit Logging",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5861
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4908
+            }
+          ]
+        },
+        {
+          "case_id": "x1",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 603.96,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.9582
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9438
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.4968
+            }
+          ]
+        },
+        {
+          "case_id": "x2",
+          "category": "distractor",
+          "expected_answer": "Multi-Raft",
+          "prediction": "Borealis v4.2 uses Multi-Raft consensus protocol instead of Polaris v2's Paxos.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1039.54,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.9644
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9437
+            },
+            {
+              "rank": 3,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.6133
+            }
+          ]
+        },
+        {
+          "case_id": "x3",
+          "category": "distractor",
+          "expected_answer": "Zstandard",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": false,
+          "latency_ms": 602.58,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7218
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.4966
+            }
+          ]
+        },
+        {
+          "case_id": "x4",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 519.2,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4913
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2779
+            }
+          ]
+        },
+        {
+          "case_id": "x5",
+          "category": "distractor",
+          "expected_answer": "LSM tree",
+          "prediction": "Borealis v4.2 uses a Pebble-backed LSM tree on-disk rather than Polaris v2's B-Trees on ext4.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1195.84,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7032
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.4593
+            }
+          ]
+        },
+        {
+          "case_id": "u1",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 586.86,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.7629
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.4789
+            }
+          ]
+        },
+        {
+          "case_id": "u2",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 472.87,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9889
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.8961
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2485
+            }
+          ]
+        },
+        {
+          "case_id": "u3",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 573.02,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.9346
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8264
+            }
+          ]
+        },
+        {
+          "case_id": "u4",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 563.86,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6677
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.655
+            }
+          ]
+        },
+        {
+          "case_id": "u5",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 587.28,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6831
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6387
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "query_expansion",
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "hits": 25,
+        "total": 25,
+        "ranks": {
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "d4": 1,
+          "d5": 1,
+          "m1": 1,
+          "m2": 1,
+          "m3": 1,
+          "m4": 1,
+          "m5": 1,
+          "c1": 1,
+          "c2": 1,
+          "c3": 1,
+          "c4": 1,
+          "c5": 1,
+          "p1": 2,
+          "p2": 1,
+          "p3": 1,
+          "p4": 2,
+          "p5": 1,
+          "x1": 3,
+          "x2": 3,
+          "x3": 2,
+          "x4": 1,
+          "x5": 4
+        }
+      },
+      "summary": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1.0,
+        "wilson_ci_95": [
+          0.8865,
+          1.0
+        ],
+        "mean_latency_ms": 776.77,
+        "p95_latency_ms": 1221.81
+      },
+      "records": [
+        {
+          "case_id": "d1",
+          "category": "direct",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 Multi-Raft uses a default heartbeat interval of 150 ms.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1004.85,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.5738
+            },
+            {
+              "rank": 3,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5177
+            }
+          ]
+        },
+        {
+          "case_id": "d2",
+          "category": "direct",
+          "expected_answer": "Zstandard (zstd level 3)",
+          "prediction": "Borealis uses Zstandard (zstd) with level 3 for compressing SSTable blocks on-disk.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1006.59,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.4332
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.3927
+            }
+          ]
+        },
+        {
+          "case_id": "d3",
+          "category": "direct",
+          "expected_answer": "Maya Patel",
+          "prediction": "Maya Patel",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 510.66,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.6169
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5894
+            }
+          ]
+        },
+        {
+          "case_id": "d4",
+          "category": "direct",
+          "expected_answer": "14,400",
+          "prediction": "14400",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 571.48,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "1e5e8e6e3df2",
+              "title": "MVCC Garbage Collection",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4439
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.3873
+            }
+          ]
+        },
+        {
+          "case_id": "d5",
+          "category": "direct",
+          "expected_answer": "Wasmtime",
+          "prediction": "Wasmtime runtime executes sandboxed scalar UDFs in Borealis v4.2.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 931.12,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4377
+            },
+            {
+              "rank": 3,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.3202
+            }
+          ]
+        },
+        {
+          "case_id": "m1",
+          "category": "multi_hop",
+          "expected_answer": "Frankfurt",
+          "prediction": "Project Hyperion leads are Dr. Nadia Kowalski. Borealis DB v4 was launched in Frankfurt.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1024.39,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.7246
+            },
+            {
+              "rank": 3,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.4273
+            }
+          ]
+        },
+        {
+          "case_id": "m2",
+          "category": "multi_hop",
+          "expected_answer": "Haruto Sato",
+          "prediction": "Haruto Sato's team led the cluster where hotfix v4.2.4 added a covering secondary index.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1015.44,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4236
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.4009
+            }
+          ]
+        },
+        {
+          "case_id": "m3",
+          "category": "multi_hop",
+          "expected_answer": "v4.2.3",
+          "prediction": "v4.2.3",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 596.04,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.944
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8598
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.5444
+            }
+          ]
+        },
+        {
+          "case_id": "m4",
+          "category": "multi_hop",
+          "expected_answer": "borealis.ledger.cdc.v2",
+          "prediction": "borealis.ledger.cdc.v2",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 671.28,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7842
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.646
+            }
+          ]
+        },
+        {
+          "case_id": "m5",
+          "category": "multi_hop",
+          "expected_answer": "REGIONAL BY ROW",
+          "prediction": "REGIONAL BY ROW",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 548.62,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6495
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.4676
+            }
+          ]
+        },
+        {
+          "case_id": "c1",
+          "category": "cross_file",
+          "expected_answer": "PgCat-Borealis",
+          "prediction": "PgCat-Borealis sits in front of the TCP port 26257 used for Borealis client SQL connections.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1066.57,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.7369
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5598
+            }
+          ]
+        },
+        {
+          "case_id": "c2",
+          "category": "cross_file",
+          "expected_answer": "AMD EPYC 9354",
+          "prediction": "The 48-node eu-central-1 bare-metal fleet uses AMD EPYC 9354 CPUs and NICs are bonded in LACP 802.3ad mode.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1370.43,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.9529
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.9514
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6933
+            }
+          ]
+        },
+        {
+          "case_id": "c3",
+          "category": "cross_file",
+          "expected_answer": "DSCP EF",
+          "prediction": "Borealis K8s Operator v1.9 manages Borealis StatefulSets. Raft heartbeats are tagged with DSCP EF (46).",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1221.81,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.6494
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.4227
+            }
+          ]
+        },
+        {
+          "case_id": "c4",
+          "category": "cross_file",
+          "expected_answer": "30 days",
+          "prediction": "Client-side AES-256-GCM cluster backups run daily at 02:00 UTC. DEK wrapping keys rotate every 30 days.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1160.82,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4033
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.3433
+            }
+          ]
+        },
+        {
+          "case_id": "c5",
+          "category": "cross_file",
+          "expected_answer": "5 seconds",
+          "prediction": "Tokyo-to-Osaka CDC has a target lag under 800 ms. Resolved timestamps are emitted every 5 seconds.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1018.96,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.7511
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.3736
+            }
+          ]
+        },
+        {
+          "case_id": "p1",
+          "category": "paraphrased",
+          "expected_answer": "1200 ms",
+          "prediction": "1200 ms",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 572.12,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8617
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6724
+            }
+          ]
+        },
+        {
+          "case_id": "p2",
+          "category": "paraphrased",
+          "expected_answer": "GlacierVault",
+          "prediction": "GlacierVault",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 517.58,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5062
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.445
+            }
+          ]
+        },
+        {
+          "case_id": "p3",
+          "category": "paraphrased",
+          "expected_answer": "4 minutes",
+          "prediction": "4 minutes",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 465.61,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2ae2d05e1137",
+              "title": "Disaster Recovery & Failover",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.4032
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.3675
+            }
+          ]
+        },
+        {
+          "case_id": "p4",
+          "category": "paraphrased",
+          "expected_answer": "512 MB",
+          "prediction": "512 MB",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 534.51,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 0.958
+            },
+            {
+              "rank": 2,
+              "doc_id": "2d4a0173bee0",
+              "title": "Cost-Based Query Optimizer",
+              "score": 0.7018
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.6064
+            }
+          ]
+        },
+        {
+          "case_id": "p5",
+          "category": "paraphrased",
+          "expected_answer": "15-minute",
+          "prediction": "Short-lived OIDC identity tokens are valid for 15 minutes in the context of enterprise SQL role authentication.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 956.25,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a11a6d70bc5b",
+              "title": "RBAC & Audit Logging",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5892
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4906
+            }
+          ]
+        },
+        {
+          "case_id": "x1",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 594.47,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.9582
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9308
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5493
+            }
+          ]
+        },
+        {
+          "case_id": "x2",
+          "category": "distractor",
+          "expected_answer": "Multi-Raft",
+          "prediction": "Borealis v4.2 uses Multi-Raft consensus protocol instead of Polaris v2's Paxos.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1015.66,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.9644
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9058
+            },
+            {
+              "rank": 3,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.6163
+            }
+          ]
+        },
+        {
+          "case_id": "x3",
+          "category": "distractor",
+          "expected_answer": "Zstandard",
+          "prediction": "Zstandard (zstd level 3)",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 687.42,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.6538
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5962
+            }
+          ]
+        },
+        {
+          "case_id": "x4",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 519.52,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4802
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2725
+            }
+          ]
+        },
+        {
+          "case_id": "x5",
+          "category": "distractor",
+          "expected_answer": "LSM tree",
+          "prediction": "Borealis v4.2 uses a Pebble-backed LSM tree on-disk.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 889.6,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.684
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.4289
+            }
+          ]
+        },
+        {
+          "case_id": "u1",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 587.49,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.7629
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.4789
+            }
+          ]
+        },
+        {
+          "case_id": "u2",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 472.65,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9889
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.8961
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2485
+            }
+          ]
+        },
+        {
+          "case_id": "u3",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 580.84,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.9037
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8777
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.8648
+            }
+          ]
+        },
+        {
+          "case_id": "u4",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 589.32,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.658
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5731
+            }
+          ]
+        },
+        {
+          "case_id": "u5",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 600.89,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7075
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5603
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entity_scope_ranking",
+      "retrieval": {
+        "recall_at_k": 0.96,
+        "hits": 24,
+        "total": 25,
+        "ranks": {
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "d4": 1,
+          "d5": 1,
+          "m1": 1,
+          "m2": 1,
+          "m3": 1,
+          "m4": 1,
+          "m5": 1,
+          "c1": 1,
+          "c2": 1,
+          "c3": 1,
+          "c4": 1,
+          "c5": 1,
+          "p1": 2,
+          "p2": 1,
+          "p3": 1,
+          "p4": 1,
+          "p5": 1,
+          "x1": 3,
+          "x2": 1,
+          "x3": null,
+          "x4": 1,
+          "x5": 1
+        }
+      },
+      "summary": {
+        "correct": 29,
+        "total": 30,
+        "accuracy": 0.9667,
+        "wilson_ci_95": [
+          0.8333,
+          0.9941
+        ],
+        "mean_latency_ms": 790.81,
+        "p95_latency_ms": 1236.04
+      },
+      "records": [
+        {
+          "case_id": "d1",
+          "category": "direct",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 Multi-Raft uses a default heartbeat interval of 150 ms.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 998.97,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.3924
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.3913
+            }
+          ]
+        },
+        {
+          "case_id": "d2",
+          "category": "direct",
+          "expected_answer": "Zstandard (zstd level 3)",
+          "prediction": "Borealis uses Zstandard (zstd) with level 3 for compressing SSTable blocks on-disk.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 996.04,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.5167
+            },
+            {
+              "rank": 3,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.4825
+            }
+          ]
+        },
+        {
+          "case_id": "d3",
+          "category": "direct",
+          "expected_answer": "Maya Patel",
+          "prediction": "Maya Patel",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 518.24,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.6169
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5894
+            }
+          ]
+        },
+        {
+          "case_id": "d4",
+          "category": "direct",
+          "expected_answer": "14,400",
+          "prediction": "14400",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 571.3,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "1e5e8e6e3df2",
+              "title": "MVCC Garbage Collection",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4434
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.3722
+            }
+          ]
+        },
+        {
+          "case_id": "d5",
+          "category": "direct",
+          "expected_answer": "Wasmtime",
+          "prediction": "Wasmtime runtime executes sandboxed scalar UDFs in Borealis v4.2.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 913.27,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.2962
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.2715
+            }
+          ]
+        },
+        {
+          "case_id": "m1",
+          "category": "multi_hop",
+          "expected_answer": "Frankfurt",
+          "prediction": "Dr. Nadia Kowalski leads Project Hyperion. Borealis DB v4 was launched in Frankfurt.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1021.37,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.7613
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.65
+            },
+            {
+              "rank": 3,
+              "doc_id": "aabd4b2b1486",
+              "title": "Internal TPC-C Benchmark Notes",
+              "score": 0.3722
+            }
+          ]
+        },
+        {
+          "case_id": "m2",
+          "category": "multi_hop",
+          "expected_answer": "Haruto Sato",
+          "prediction": "Haruto Sato's team led the cluster where hotfix v4.2.4 added a covering secondary index.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1013.11,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4236
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.4009
+            }
+          ]
+        },
+        {
+          "case_id": "m3",
+          "category": "multi_hop",
+          "expected_answer": "v4.2.3",
+          "prediction": "v4.2.3",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 594.33,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.944
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8471
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.5404
+            }
+          ]
+        },
+        {
+          "case_id": "m4",
+          "category": "multi_hop",
+          "expected_answer": "borealis.ledger.cdc.v2",
+          "prediction": "borealis.ledger.cdc.v2",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 669.87,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8087
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6331
+            }
+          ]
+        },
+        {
+          "case_id": "m5",
+          "category": "multi_hop",
+          "expected_answer": "REGIONAL BY ROW",
+          "prediction": "REGIONAL BY ROW",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 551.67,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7333
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.5363
+            }
+          ]
+        },
+        {
+          "case_id": "c1",
+          "category": "cross_file",
+          "expected_answer": "PgCat-Borealis",
+          "prediction": "PgCat-Borealis sits in front of the TCP port 26257 used for Borealis client SQL connections.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1085.55,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.8204
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4046
+            }
+          ]
+        },
+        {
+          "case_id": "c2",
+          "category": "cross_file",
+          "expected_answer": "AMD EPYC 9354",
+          "prediction": "The 48-node eu-central-1 bare-metal fleet uses AMD EPYC 9354 CPUs and NICs are bonded in LACP 802.3ad mode.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1368.59,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.9529
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.9514
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6933
+            }
+          ]
+        },
+        {
+          "case_id": "c3",
+          "category": "cross_file",
+          "expected_answer": "DSCP EF",
+          "prediction": "Borealis K8s Operator v1.9 manages Borealis StatefulSets. Raft heartbeats are tagged with DSCP EF (46).",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1216.64,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.6911
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.3763
+            }
+          ]
+        },
+        {
+          "case_id": "c4",
+          "category": "cross_file",
+          "expected_answer": "30 days",
+          "prediction": "Client-side AES-256-GCM cluster backups are run daily at 02:00 UTC. DEK wrapping keys rotate every 30 days.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1221.94,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4256
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.3558
+            }
+          ]
+        },
+        {
+          "case_id": "c5",
+          "category": "cross_file",
+          "expected_answer": "5 seconds",
+          "prediction": "Tokyo-to-Osaka CDC has a target lag under 800 ms. Resolved timestamps are emitted every 5 seconds.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1080.61,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 0.9934
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.7889
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4271
+            }
+          ]
+        },
+        {
+          "case_id": "p1",
+          "category": "paraphrased",
+          "expected_answer": "1200 ms",
+          "prediction": "1200 ms",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 572.93,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8617
+            },
+            {
+              "rank": 3,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.7082
+            }
+          ]
+        },
+        {
+          "case_id": "p2",
+          "category": "paraphrased",
+          "expected_answer": "GlacierVault",
+          "prediction": "GlacierVault",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 519.31,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5572
+            },
+            {
+              "rank": 3,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5426
+            }
+          ]
+        },
+        {
+          "case_id": "p3",
+          "category": "paraphrased",
+          "expected_answer": "4 minutes",
+          "prediction": "4 minutes",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 497.05,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2ae2d05e1137",
+              "title": "Disaster Recovery & Failover",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.4032
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.3699
+            }
+          ]
+        },
+        {
+          "case_id": "p4",
+          "category": "paraphrased",
+          "expected_answer": "512 MB",
+          "prediction": "512 MB",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 536.83,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2d4a0173bee0",
+              "title": "Cost-Based Query Optimizer",
+              "score": 0.9452
+            },
+            {
+              "rank": 2,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 0.9282
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.884
+            }
+          ]
+        },
+        {
+          "case_id": "p5",
+          "category": "paraphrased",
+          "expected_answer": "15-minute",
+          "prediction": "Short-lived OIDC identity tokens are valid for 15 minutes in the context of enterprise SQL role authentication.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 954.42,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a11a6d70bc5b",
+              "title": "RBAC & Audit Logging",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5861
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4908
+            }
+          ]
+        },
+        {
+          "case_id": "x1",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 599.04,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6228
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6134
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.4968
+            }
+          ]
+        },
+        {
+          "case_id": "x2",
+          "category": "distractor",
+          "expected_answer": "Multi-Raft",
+          "prediction": "Borealis v4.2 uses Multi-Raft with PreVote enabled instead of Polaris v2's Paxos.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1064.32,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8905
+            },
+            {
+              "rank": 2,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.6535
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.65
+            }
+          ]
+        },
+        {
+          "case_id": "x3",
+          "category": "distractor",
+          "expected_answer": "Zstandard",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": false,
+          "latency_ms": 583.62,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.8178
+            },
+            {
+              "rank": 2,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 0.7445
+            },
+            {
+              "rank": 3,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.7386
+            }
+          ]
+        },
+        {
+          "case_id": "x4",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 525.3,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4913
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2779
+            }
+          ]
+        },
+        {
+          "case_id": "x5",
+          "category": "distractor",
+          "expected_answer": "LSM tree",
+          "prediction": "Borealis v4.2 uses an LSM tree on top of a Pebble storage engine rather than Polaris v2's B-Trees on ext4.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1236.04,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.8077
+            },
+            {
+              "rank": 2,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.7373
+            },
+            {
+              "rank": 3,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.736
+            }
+          ]
+        },
+        {
+          "case_id": "u1",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 579.45,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.7629
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.4789
+            }
+          ]
+        },
+        {
+          "case_id": "u2",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 475.09,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9889
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.8961
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2485
+            }
+          ]
+        },
+        {
+          "case_id": "u3",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 584.3,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.9346
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8264
+            }
+          ]
+        },
+        {
+          "case_id": "u4",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 574.39,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6677
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.655
+            }
+          ]
+        },
+        {
+          "case_id": "u5",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 600.75,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6831
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6387
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "combined_exp_scope",
+      "retrieval": {
+        "recall_at_k": 1.0,
+        "hits": 25,
+        "total": 25,
+        "ranks": {
+          "d1": 1,
+          "d2": 1,
+          "d3": 1,
+          "d4": 1,
+          "d5": 1,
+          "m1": 1,
+          "m2": 1,
+          "m3": 1,
+          "m4": 1,
+          "m5": 1,
+          "c1": 1,
+          "c2": 1,
+          "c3": 1,
+          "c4": 1,
+          "c5": 1,
+          "p1": 2,
+          "p2": 1,
+          "p3": 1,
+          "p4": 2,
+          "p5": 1,
+          "x1": 3,
+          "x2": 1,
+          "x3": 1,
+          "x4": 1,
+          "x5": 1
+        }
+      },
+      "summary": {
+        "correct": 28,
+        "total": 30,
+        "accuracy": 0.9333,
+        "wilson_ci_95": [
+          0.7868,
+          0.9815
+        ],
+        "mean_latency_ms": 815.78,
+        "p95_latency_ms": 1387.96
+      },
+      "records": [
+        {
+          "case_id": "d1",
+          "category": "direct",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 Multi-Raft uses a default heartbeat interval of 150 ms.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1005.69,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5177
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.3945
+            }
+          ]
+        },
+        {
+          "case_id": "d2",
+          "category": "direct",
+          "expected_answer": "Zstandard (zstd level 3)",
+          "prediction": "Borealis uses Zstandard (zstd) with level 3 for compressing SSTable blocks.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 931.56,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.4332
+            },
+            {
+              "rank": 3,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.3782
+            }
+          ]
+        },
+        {
+          "case_id": "d3",
+          "category": "direct",
+          "expected_answer": "Maya Patel",
+          "prediction": "Maya Patel",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 529.08,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.6169
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5894
+            }
+          ]
+        },
+        {
+          "case_id": "d4",
+          "category": "direct",
+          "expected_answer": "14,400",
+          "prediction": "14400",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 581.51,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "1e5e8e6e3df2",
+              "title": "MVCC Garbage Collection",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4439
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.3873
+            }
+          ]
+        },
+        {
+          "case_id": "d5",
+          "category": "direct",
+          "expected_answer": "Wasmtime",
+          "prediction": "Wasmtime runtime executes sandboxed scalar UDFs in Borealis v4.2.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 951.92,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.3202
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.2845
+            }
+          ]
+        },
+        {
+          "case_id": "m1",
+          "category": "multi_hop",
+          "expected_answer": "Frankfurt",
+          "prediction": "Project Hyperion is led by Dr. Nadia Kowalski. Borealis DB v4 was launched in Frankfurt.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1087.76,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.7246
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.65
+            },
+            {
+              "rank": 3,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.4273
+            }
+          ]
+        },
+        {
+          "case_id": "m2",
+          "category": "multi_hop",
+          "expected_answer": "Haruto Sato",
+          "prediction": "Haruto Sato's team led the cluster where hotfix v4.2.4 added a covering secondary index.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1041.34,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4236
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.4009
+            }
+          ]
+        },
+        {
+          "case_id": "m3",
+          "category": "multi_hop",
+          "expected_answer": "v4.2.3",
+          "prediction": "v4.2.3",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 608.7,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.944
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8598
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.5444
+            }
+          ]
+        },
+        {
+          "case_id": "m4",
+          "category": "multi_hop",
+          "expected_answer": "borealis.ledger.cdc.v2",
+          "prediction": "borealis.ledger.cdc.v2",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 683.91,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7842
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.646
+            }
+          ]
+        },
+        {
+          "case_id": "m5",
+          "category": "multi_hop",
+          "expected_answer": "REGIONAL BY ROW",
+          "prediction": "ALLOW_CROSS_REGION_READ",
+          "abstained": false,
+          "is_correct": false,
+          "latency_ms": 587.66,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.6495
+            },
+            {
+              "rank": 3,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.4676
+            }
+          ]
+        },
+        {
+          "case_id": "c1",
+          "category": "cross_file",
+          "expected_answer": "PgCat-Borealis",
+          "prediction": "PgCat-Borealis sits in front of the TCP port 26257 used for Borealis client SQL connections.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1110.89,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.7369
+            },
+            {
+              "rank": 3,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.3785
+            }
+          ]
+        },
+        {
+          "case_id": "c2",
+          "category": "cross_file",
+          "expected_answer": "AMD EPYC 9354",
+          "prediction": "The 48-node eu-central-1 bare-metal fleet uses AMD EPYC 9354 CPUs and NICs are bonded in LACP 802.3ad mode.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1387.96,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.9529
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.9514
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6933
+            }
+          ]
+        },
+        {
+          "case_id": "c3",
+          "category": "cross_file",
+          "expected_answer": "DSCP EF",
+          "prediction": "Borealis v4.2.0 manages Borealis StatefulSets on EKS 1.30 using local NVMe PVCs. Raft heartbeats are tagged with DSCP EF (46).",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1509.57,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.6494
+            },
+            {
+              "rank": 3,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.4023
+            }
+          ]
+        },
+        {
+          "case_id": "c4",
+          "category": "cross_file",
+          "expected_answer": "30 days",
+          "prediction": "Client-side AES-256-GCM cluster backups are run daily at 02:00 UTC. DEK wrapping keys rotate every 30 days.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1236.12,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4033
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.3433
+            }
+          ]
+        },
+        {
+          "case_id": "c5",
+          "category": "cross_file",
+          "expected_answer": "5 seconds",
+          "prediction": "Tokyo-to-Osaka CDC has a target lag under 800 ms. Resolved timestamps are emitted every 5 seconds.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1091.3,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "97756a2c1696",
+              "title": "Change Data Capture (CDC) Pipeline",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "07265ce0a56a",
+              "title": "AP-Northeast Production Cluster",
+              "score": 0.7511
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.4124
+            }
+          ]
+        },
+        {
+          "case_id": "p1",
+          "category": "paraphrased",
+          "expected_answer": "1200 ms",
+          "prediction": "1200 ms",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 582.71,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8617
+            },
+            {
+              "rank": 3,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.7082
+            }
+          ]
+        },
+        {
+          "case_id": "p2",
+          "category": "paraphrased",
+          "expected_answer": "GlacierVault",
+          "prediction": "GlacierVault",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 533.79,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5062
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.445
+            }
+          ]
+        },
+        {
+          "case_id": "p3",
+          "category": "paraphrased",
+          "expected_answer": "4 minutes",
+          "prediction": "4 minutes",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 510.7,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2ae2d05e1137",
+              "title": "Disaster Recovery & Failover",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.4032
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.3699
+            }
+          ]
+        },
+        {
+          "case_id": "p4",
+          "category": "paraphrased",
+          "expected_answer": "512 MB",
+          "prediction": "512 MB",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 552.27,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "b4626b44e451",
+              "title": "Kubernetes Operator",
+              "score": 0.958
+            },
+            {
+              "rank": 2,
+              "doc_id": "2d4a0173bee0",
+              "title": "Cost-Based Query Optimizer",
+              "score": 0.7018
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.6064
+            }
+          ]
+        },
+        {
+          "case_id": "p5",
+          "category": "paraphrased",
+          "expected_answer": "15-minute",
+          "prediction": "Short-lived OIDC identity tokens are valid for 15 minutes in the context of enterprise SQL role authentication.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 965.2,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "a11a6d70bc5b",
+              "title": "RBAC & Audit Logging",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5892
+            },
+            {
+              "rank": 3,
+              "doc_id": "24ad9ec401c7",
+              "title": "Key Management & Rotation",
+              "score": 0.4906
+            }
+          ]
+        },
+        {
+          "case_id": "x1",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 610.19,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.6228
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.605
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.5493
+            }
+          ]
+        },
+        {
+          "case_id": "x2",
+          "category": "distractor",
+          "expected_answer": "Multi-Raft",
+          "prediction": "Borealis v4.2 uses Multi-Raft with PreVote enabled instead of Polaris v2's Paxos.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1064.76,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8905
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6017
+            },
+            {
+              "rank": 3,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.5755
+            }
+          ]
+        },
+        {
+          "case_id": "x3",
+          "category": "distractor",
+          "expected_answer": "Zstandard",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": false,
+          "latency_ms": 615.22,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.9798
+            },
+            {
+              "rank": 2,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.589
+            },
+            {
+              "rank": 3,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.5793
+            }
+          ]
+        },
+        {
+          "case_id": "x4",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 539.11,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4802
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2725
+            }
+          ]
+        },
+        {
+          "case_id": "x5",
+          "category": "distractor",
+          "expected_answer": "LSM tree",
+          "prediction": "Borealis v4.2 uses an LSM tree on top of a Pebble storage engine rather than Polaris v2's B-Trees on ext4.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1248.74,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.8139
+            },
+            {
+              "rank": 2,
+              "doc_id": "31a8296f789b",
+              "title": "Incident INC-2024-114 (Frankfurt)",
+              "score": 0.7429
+            },
+            {
+              "rank": 3,
+              "doc_id": "158ef089c110",
+              "title": "Sandboxed WebAssembly UDFs",
+              "score": 0.7373
+            }
+          ]
+        },
+        {
+          "case_id": "u1",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 592.37,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.7629
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.4789
+            }
+          ]
+        },
+        {
+          "case_id": "u2",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 483.83,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.9889
+            },
+            {
+              "rank": 2,
+              "doc_id": "fed3271cfc72",
+              "title": "2026 Engineering Roadmap",
+              "score": 0.8961
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2485
+            }
+          ]
+        },
+        {
+          "case_id": "u3",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 593.85,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "f1888b31326e",
+              "title": "US-East Production Cluster",
+              "score": 0.9037
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.8777
+            },
+            {
+              "rank": 3,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 0.8648
+            }
+          ]
+        },
+        {
+          "case_id": "u4",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 610.88,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "cdadbb1c7103",
+              "title": "Archival Object Store & Backups",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.658
+            },
+            {
+              "rank": 3,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.5731
+            }
+          ]
+        },
+        {
+          "case_id": "u5",
+          "category": "unanswerable",
+          "expected_answer": "NOT_IN_CORPUS",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": true,
+          "latency_ms": 624.94,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "3b83273f30fa",
+              "title": "Bare-Metal Node BOM (2025 Spec)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "f9651fa88cd0",
+              "title": "EU-Central Production Cluster",
+              "score": 0.7075
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5603
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "name": "baseline_hybrid",
+      "retrieval": {
+        "recall_at_k": 0.8333,
+        "hits": 5,
+        "total": 6,
+        "ranks": {
+          "ce_pol_01": 1,
+          "ce_pol_02": 1,
+          "ce_pol_03": 1,
+          "ce_bor_01": 2,
+          "ce_bor_02": 3,
+          "ce_bor_03": null
+        }
+      },
+      "summary": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1.0,
+        "wilson_ci_95": [
+          0.6097,
+          1.0
+        ],
+        "mean_latency_ms": 734.3,
+        "p95_latency_ms": 1258.64
+      },
+      "records": [
+        {
+          "case_id": "ce_pol_01",
+          "category": "distractor",
+          "expected_answer": "LZ4",
+          "prediction": "LZ4",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 543.29,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7942
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.3624
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_02",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 509.36,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4707
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2232
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_03",
+          "category": "distractor",
+          "expected_answer": "5432",
+          "prediction": "5432",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 563.14,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7443
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.6769
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_01",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 586.65,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.8668
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.8073
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_02",
+          "category": "distractor",
+          "expected_answer": "xxHash64",
+          "prediction": "Borealis v4.2 uses xxHash64 as the checksum algorithm for SSTable blocks.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 944.71,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.8334
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.7509
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_03",
+          "category": "distractor",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms, in contrast to Polaris v2's 500 ms heartbeat.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1258.64,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.9221
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7941
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "query_expansion",
+      "retrieval": {
+        "recall_at_k": 0.8333,
+        "hits": 5,
+        "total": 6,
+        "ranks": {
+          "ce_pol_01": 1,
+          "ce_pol_02": 1,
+          "ce_pol_03": 1,
+          "ce_bor_01": 2,
+          "ce_bor_02": 1,
+          "ce_bor_03": null
+        }
+      },
+      "summary": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1.0,
+        "wilson_ci_95": [
+          0.6097,
+          1.0
+        ],
+        "mean_latency_ms": 611.87,
+        "p95_latency_ms": 906.05
+      },
+      "records": [
+        {
+          "case_id": "ce_pol_01",
+          "category": "distractor",
+          "expected_answer": "LZ4",
+          "prediction": "LZ4",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 544.22,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6288
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.4174
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_02",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 510.88,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4607
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2238
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_03",
+          "category": "distractor",
+          "expected_answer": "5432",
+          "prediction": "5432",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 564.53,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7215
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.6386
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_01",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 588.25,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.994
+            },
+            {
+              "rank": 2,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.9405
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7969
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_02",
+          "category": "distractor",
+          "expected_answer": "xxHash64",
+          "prediction": "xxHash64",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 557.27,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 0.7953
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5859
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_03",
+          "category": "distractor",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 906.05,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 0.8755
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.7742
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entity_scope_ranking",
+      "retrieval": {
+        "recall_at_k": 0.8333,
+        "hits": 5,
+        "total": 6,
+        "ranks": {
+          "ce_pol_01": 1,
+          "ce_pol_02": 1,
+          "ce_pol_03": 1,
+          "ce_bor_01": 1,
+          "ce_bor_02": 1,
+          "ce_bor_03": null
+        }
+      },
+      "summary": {
+        "correct": 5,
+        "total": 6,
+        "accuracy": 0.8333,
+        "wilson_ci_95": [
+          0.4365,
+          0.9699
+        ],
+        "mean_latency_ms": 691.98,
+        "p95_latency_ms": 1290.06
+      },
+      "records": [
+        {
+          "case_id": "ce_pol_01",
+          "category": "distractor",
+          "expected_answer": "LZ4",
+          "prediction": "NOT_IN_CORPUS",
+          "abstained": true,
+          "is_correct": false,
+          "latency_ms": 599.25,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.6066
+            },
+            {
+              "rank": 3,
+              "doc_id": "f6d0a500e9bf",
+              "title": "Geo-Partitioning & Residency",
+              "score": 0.1819
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_02",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 522.06,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4707
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2232
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_03",
+          "category": "distractor",
+          "expected_answer": "5432",
+          "prediction": "5432",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 572.36,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.5458
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.4648
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_01",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 594.52,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.5263
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4654
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_02",
+          "category": "distractor",
+          "expected_answer": "xxHash64",
+          "prediction": "xxHash64",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 573.6,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.6163
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.58
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_03",
+          "category": "distractor",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms, in contrast to Polaris v2's 500 ms heartbeat interval.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1290.06,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4423
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.4255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "combined_exp_scope",
+      "retrieval": {
+        "recall_at_k": 0.8333,
+        "hits": 5,
+        "total": 6,
+        "ranks": {
+          "ce_pol_01": 1,
+          "ce_pol_02": 1,
+          "ce_pol_03": 1,
+          "ce_bor_01": 1,
+          "ce_bor_02": 1,
+          "ce_bor_03": null
+        }
+      },
+      "summary": {
+        "correct": 6,
+        "total": 6,
+        "accuracy": 1.0,
+        "wilson_ci_95": [
+          0.6097,
+          1.0
+        ],
+        "mean_latency_ms": 734.07,
+        "p95_latency_ms": 1295.31
+      },
+      "records": [
+        {
+          "case_id": "ce_pol_01",
+          "category": "distractor",
+          "expected_answer": "LZ4",
+          "prediction": "LZ4",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 556.35,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4695
+            },
+            {
+              "rank": 3,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 0.2534
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_02",
+          "category": "distractor",
+          "expected_answer": "Dublin",
+          "prediction": "Dublin",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 537.61,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4607
+            },
+            {
+              "rank": 3,
+              "doc_id": "14459abc5144",
+              "title": "Rolling Upgrade Policy",
+              "score": 0.2238
+            }
+          ]
+        },
+        {
+          "case_id": "ce_pol_03",
+          "category": "distractor",
+          "expected_answer": "5432",
+          "prediction": "TCP port 5432 was used by Polaris v2.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 831.36,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "403dd1bfe5f2",
+              "title": "Legacy Polaris v2 Archive (Retired 2023)",
+              "score": 1.25
+            },
+            {
+              "rank": 2,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.526
+            },
+            {
+              "rank": 3,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 0.4266
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_01",
+          "category": "distractor",
+          "expected_answer": "26257",
+          "prediction": "26257",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 602.4,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "53f502f85a98",
+              "title": "Wire Security & Transport",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "60e7d8ad35c6",
+              "title": "Connection Pooling & Proxy",
+              "score": 0.63
+            },
+            {
+              "rank": 3,
+              "doc_id": "a147cce9312c",
+              "title": "Incident INC-2025-019 (Tokyo)",
+              "score": 0.5339
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_02",
+          "category": "distractor",
+          "expected_answer": "xxHash64",
+          "prediction": "xxHash64",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 581.41,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "7adb4c5d7046",
+              "title": "Storage Engine & Compaction",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "61f7ce45116c",
+              "title": "High-Speed Bulk Import",
+              "score": 0.352
+            },
+            {
+              "rank": 3,
+              "doc_id": "a2938c085b0c",
+              "title": "Online Schema Migrations",
+              "score": 0.3493
+            }
+          ]
+        },
+        {
+          "case_id": "ce_bor_03",
+          "category": "distractor",
+          "expected_answer": "150 ms",
+          "prediction": "Borealis v4.2 uses a default heartbeat interval of 150 ms, in contrast to Polaris v2's 500 ms heartbeat interval.",
+          "abstained": false,
+          "is_correct": true,
+          "latency_ms": 1295.31,
+          "top3": [
+            {
+              "rank": 1,
+              "doc_id": "2575d397dec5",
+              "title": "Consensus & Leader Election",
+              "score": 1.0
+            },
+            {
+              "rank": 2,
+              "doc_id": "936b72442eda",
+              "title": "Network QoS & Traffic Shaping",
+              "score": 0.5363
+            },
+            {
+              "rank": 3,
+              "doc_id": "30eb3f9bc0f8",
+              "title": "Borealis DB v4 Overview",
+              "score": 0.4493
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "experiment": "MRE-02",
+  "control_eval_suite": "experiments/mre01/eval_suite.json",
+  "counts": {
+    "documents": 24,
+    "unique_facts": 96,
+    "paraphrases_per_fact": 6,
+    "train_total": 600,
+    "train_answerable": 576,
+    "train_not_in_corpus": 24,
+    "abstention_pct": 4.0,
+    "valid_total": 16,
+    "eval_total": 40
+  },
+  "leakage_check_085": {
+    "has_leakage": false,
+    "leaked_case_ids": []
+  },
+  "leakage_check_065": {
+    "has_leakage": false,
+    "leaked_case_ids": []
+  },
+  "sha256": {
+    "data/train.jsonl": "e3e97e551f24d1353f3c4600aca91e871f0c0ade9c4e90aeba979030e85fb33d",
+    "data/valid.jsonl": "2ef909a066855c6ee48fabc6a82070a3b16c4ccf0617ad1fc1c1f5f1445b3ff0",
+    "eval_suite_mre01": "8ee135e9e91722e10cfe86b1df8217eb6f502d59dd46bcfad335e3881caf36bd"
+  }
+}

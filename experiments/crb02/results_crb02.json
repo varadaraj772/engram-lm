@@ -1,0 +1,1975 @@
+{
+  "corpus": {
+    "fastapi": "0.165.0",
+    "rich": "15.0.0",
+    "uvicorn": "0.55.0",
+    "jinja2": "3.1.6"
+  },
+  "file_count": 217,
+  "chunk_count": 3750,
+  "ast_ms": 2649.63,
+  "peak_tracemalloc_mb": 109.26,
+  "max_rss_mb": 284.58,
+  "variants": [
+    {
+      "name": "bm25_raw",
+      "recall_at_5": 0.6875,
+      "recall_at_8": 0.7188,
+      "mrr": 0.4565,
+      "ndcg_at_8": 0.5142,
+      "mean_query_ms": 3.384,
+      "by_category": {
+        "ambiguous_multi_def": {
+          "count": 12,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.4986
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.8333,
+          "mrr": 0.5417
+        },
+        "import_alias_reexport": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 0.6667,
+          "mrr": 0.5375
+        },
+        "method_and_call": {
+          "count": 12,
+          "recall_at_5": 0.5,
+          "recall_at_8": 0.5833,
+          "mrr": 0.2569
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.45
+        }
+      },
+      "by_pkg": {
+        "fastapi": {
+          "count": 16,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.6687
+        },
+        "jinja2": {
+          "count": 16,
+          "recall_at_5": 0.6875,
+          "recall_at_8": 0.6875,
+          "mrr": 0.5104
+        },
+        "rich": {
+          "count": 16,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.875,
+          "mrr": 0.5042
+        },
+        "uvicorn": {
+          "count": 16,
+          "recall_at_5": 0.4375,
+          "recall_at_8": 0.4375,
+          "mrr": 0.1427
+        }
+      },
+      "failures": [
+        {
+          "id": "es_uv_03",
+          "pkg": "uvicorn",
+          "category": "exact_symbol",
+          "question": "Locate the definition of import_from_string.",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "8377f7de0337",
+              "title": "Style instances and style definitions are often interchangeable",
+              "score": 9.8968
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 9.5152
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 9.129
+            }
+          ]
+        },
+        {
+          "id": "es_ji_03",
+          "pkg": "jinja2",
+          "category": "exact_symbol",
+          "question": "Locate TemplateSyntaxError in jinja2.",
+          "expected_docs": [
+            "4bd5fd9d46d8"
+          ],
+          "top3": [
+            {
+              "doc_id": "8825e651a718",
+              "title": "cache for the lexers. Exists in order to be able to have multiple",
+              "score": 11.2878
+            },
+            {
+              "doc_id": "3161ba1cbeda",
+              "title": "runtime",
+              "score": 7.6184
+            },
+            {
+              "doc_id": "8825e651a718",
+              "title": "cache for the lexers. Exists in order to be able to have multiple",
+              "score": 7.3723
+            }
+          ]
+        },
+        {
+          "id": "nl_fa_04",
+          "pkg": "fastapi",
+          "category": "nl_no_symbol",
+          "question": "How does FastAPI limit incoming HTTP request body size?",
+          "expected_docs": [
+            "a1daba03d0ae"
+          ],
+          "top3": [
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 25.7487
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 25.7487
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 25.7487
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_02",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+          "expected_docs": [
+            "5e3f9c260978"
+          ],
+          "top3": [
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 23.8272
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 21.7377
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 17.7224
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_03",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+          "expected_docs": [
+            "85cdf5819c8f"
+          ],
+          "top3": [
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 26.333
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 25.7474
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 25.1506
+            }
+          ]
+        },
+        {
+          "id": "nl_ji_02",
+          "pkg": "jinja2",
+          "category": "nl_no_symbol",
+          "question": "How does Jinja2 translate parsed AST nodes into Python source code?",
+          "expected_docs": [
+            "e2d06d97d31b"
+          ],
+          "top3": [
+            {
+              "doc_id": "939f2fef0dd2",
+              "title": "nativetypes",
+              "score": 21.1836
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 19.4971
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 19.3854
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_01",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.__init__, where are the re-exported Config and Server classes defined?",
+          "expected_docs": [
+            "6982a5e27087",
+            "716652db9a2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 20.9727
+            },
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 20.5529
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 20.4785
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_02",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.server, where is the imported Config class defined?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 20.5529
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 20.2085
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 19.6468
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_03",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.config, where is import_from_string imported from?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 19.4328
+            },
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 17.0492
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 16.7115
+            }
+          ]
+        },
+        {
+          "id": "ia_ji_03",
+          "pkg": "jinja2",
+          "category": "import_alias_reexport",
+          "question": "In jinja2.environment, where is TemplateSyntaxError imported from?",
+          "expected_docs": [
+            "4bd5fd9d46d8"
+          ],
+          "top3": [
+            {
+              "doc_id": "1e9f2690016a",
+              "title": "__init__",
+              "score": 14.5711
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 13.0141
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 12.2103
+            }
+          ]
+        },
+        {
+          "id": "mc_fa_02",
+          "pkg": "fastapi",
+          "category": "method_and_call",
+          "question": "When fastapi.routing builds OpenAPI schemas or solves dependencies via solve_dependencies, which file defines solve_dependencies?",
+          "expected_docs": [
+            "aef3dac481b6"
+          ],
+          "top3": [
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 21.0675
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 20.9618
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 18.4844
+            }
+          ]
+        },
+        {
+          "id": "mc_ri_03",
+          "pkg": "rich",
+          "category": "method_and_call",
+          "question": "When rich.__main__ renders the showcase using Console.print, which module defines Console?",
+          "expected_docs": [
+            "8f507d88f3d0"
+          ],
+          "top3": [
+            {
+              "doc_id": "a008d33d5743",
+              "title": "segment",
+              "score": 28.7361
+            },
+            {
+              "doc_id": "f33816ec1c9c",
+              "title": "styled",
+              "score": 23.9778
+            },
+            {
+              "doc_id": "08335e01df03",
+              "title": "align",
+              "score": 23.7194
+            }
+          ]
+        },
+        {
+          "id": "mc_uv_01",
+          "pkg": "uvicorn",
+          "category": "method_and_call",
+          "question": "When uvicorn.server runs Server.serve and loads the configured app via config.load(), which module defines Config?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 36.8511
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 36.1848
+            },
+            {
+              "doc_id": "45c514dd9b41",
+              "title": "RFC 9113 section 8.2.2: connection-specific headers MUST NOT appear in",
+              "score": 34.8404
+            }
+          ]
+        },
+        {
+          "id": "mc_uv_03",
+          "pkg": "uvicorn",
+          "category": "method_and_call",
+          "question": "When uvicorn.config calls asyncio_setup for event loops, which module defines asyncio_setup?",
+          "expected_docs": [
+            "04b4f7c701f0"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 19.5795
+            },
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 17.9582
+            },
+            {
+              "doc_id": "5598ae48a731",
+              "title": "on",
+              "score": 16.8063
+            }
+          ]
+        },
+        {
+          "id": "mc_ji_03",
+          "pkg": "jinja2",
+          "category": "method_and_call",
+          "question": "When Jinja2 compiled templates execute Context.resolve at runtime, which module defines Context?",
+          "expected_docs": [
+            "3161ba1cbeda"
+          ],
+          "top3": [
+            {
+              "doc_id": "813f2e25dff7",
+              "title": "debug",
+              "score": 26.0857
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 23.7423
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 23.6715
+            }
+          ]
+        },
+        {
+          "id": "am_ri_01",
+          "pkg": "rich",
+          "category": "ambiguous_multi_def",
+          "question": "In rich.console, where is Console.render implemented?",
+          "expected_docs": [
+            "8f507d88f3d0"
+          ],
+          "top3": [
+            {
+              "doc_id": "a008d33d5743",
+              "title": "segment",
+              "score": 19.9593
+            },
+            {
+              "doc_id": "499ae8242968",
+              "title": "measure",
+              "score": 17.0369
+            },
+            {
+              "doc_id": "a395cfed8752",
+              "title": "Global console used by alternative print",
+              "score": 15.0272
+            }
+          ]
+        },
+        {
+          "id": "am_uv_02",
+          "pkg": "uvicorn",
+          "category": "ambiguous_multi_def",
+          "question": "In uvicorn.config, how does Config validate SSL and bind settings?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "716652db9a2f",
+              "title": "server",
+              "score": 23.7114
+            },
+            {
+              "doc_id": "716652db9a2f",
+              "title": "server",
+              "score": 21.8758
+            },
+            {
+              "doc_id": "716652db9a2f",
+              "title": "server",
+              "score": 21.8311
+            }
+          ]
+        },
+        {
+          "id": "am_ji_03",
+          "pkg": "jinja2",
+          "category": "ambiguous_multi_def",
+          "question": "In jinja2.parser, how does Parser.parse construct the root Template node?",
+          "expected_docs": [
+            "fd7ef141ee2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 29.7449
+            },
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 28.3513
+            },
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 26.2722
+            }
+          ]
+        }
+      ],
+      "index_ms": 7700.24
+    },
+    {
+      "name": "hybrid_raw",
+      "recall_at_5": 0.6562,
+      "recall_at_8": 0.7031,
+      "mrr": 0.456,
+      "ndcg_at_8": 0.511,
+      "mean_query_ms": 5.719,
+      "by_category": {
+        "ambiguous_multi_def": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 0.6667,
+          "mrr": 0.4403
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 0.9167,
+          "recall_at_8": 0.9167,
+          "mrr": 0.5903
+        },
+        "import_alias_reexport": {
+          "count": 12,
+          "recall_at_5": 0.5833,
+          "recall_at_8": 0.75,
+          "mrr": 0.5008
+        },
+        "method_and_call": {
+          "count": 12,
+          "recall_at_5": 0.4167,
+          "recall_at_8": 0.5,
+          "mrr": 0.2272
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.6875,
+          "recall_at_8": 0.6875,
+          "mrr": 0.5052
+        }
+      },
+      "by_pkg": {
+        "fastapi": {
+          "count": 16,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.6583
+        },
+        "jinja2": {
+          "count": 16,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.5281
+        },
+        "rich": {
+          "count": 16,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.8125,
+          "mrr": 0.4606
+        },
+        "uvicorn": {
+          "count": 16,
+          "recall_at_5": 0.375,
+          "recall_at_8": 0.375,
+          "mrr": 0.1771
+        }
+      },
+      "failures": [
+        {
+          "id": "es_ri_02",
+          "pkg": "rich",
+          "category": "exact_symbol",
+          "question": "Where is LogRender implemented?",
+          "expected_docs": [
+            "907ab17e2e99"
+          ],
+          "top3": [
+            {
+              "doc_id": "db173d743c0b",
+              "title": "logging",
+              "score": 0.8442
+            },
+            {
+              "doc_id": "8f507d88f3d0",
+              "title": "console",
+              "score": 0.7033
+            },
+            {
+              "doc_id": "b3a7a86d4f55",
+              "title": "_fileno",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "id": "nl_fa_04",
+          "pkg": "fastapi",
+          "category": "nl_no_symbol",
+          "question": "How does FastAPI limit incoming HTTP request body size?",
+          "expected_docs": [
+            "a1daba03d0ae"
+          ],
+          "top3": [
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9831
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9831
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9831
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_01",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "7c8a9d71c98f",
+              "title": "workers",
+              "score": 0.949
+            },
+            {
+              "doc_id": "553964b46f68",
+              "title": "loaders",
+              "score": 0.9361
+            },
+            {
+              "doc_id": "3f8a3f53fa1d",
+              "title": "filters",
+              "score": 0.8635
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_02",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+          "expected_docs": [
+            "5e3f9c260978"
+          ],
+          "top3": [
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9656
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9562
+            },
+            {
+              "doc_id": "9eac0773b8e6",
+              "title": "basereload",
+              "score": 0.8639
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_03",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+          "expected_docs": [
+            "85cdf5819c8f"
+          ],
+          "top3": [
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9515
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.943
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9229
+            }
+          ]
+        },
+        {
+          "id": "nl_ji_02",
+          "pkg": "jinja2",
+          "category": "nl_no_symbol",
+          "question": "How does Jinja2 translate parsed AST nodes into Python source code?",
+          "expected_docs": [
+            "e2d06d97d31b"
+          ],
+          "top3": [
+            {
+              "doc_id": "939f2fef0dd2",
+              "title": "nativetypes",
+              "score": 0.8787
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 0.873
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 0.8495
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_01",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.__init__, where are the re-exported Config and Server classes defined?",
+          "expected_docs": [
+            "6982a5e27087",
+            "716652db9a2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 0.99
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9427
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.9187
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_02",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.server, where is the imported Config class defined?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 0.9946
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9916
+            },
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 0.9347
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_03",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.config, where is import_from_string imported from?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 1.0
+            },
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 0.8478
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.8419
+            }
+          ]
+        },
+        {
+          "id": "mc_fa_03",
+          "pkg": "fastapi",
+          "category": "method_and_call",
+          "question": "When fastapi.applications calls get_openapi, which module implements get_openapi?",
+          "expected_docs": [
+            "0412b2399faf"
+          ],
+          "top3": [
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 0.7494
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.7178
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.7013
+            }
+          ]
+        },
+        {
+          "id": "mc_ri_03",
+          "pkg": "rich",
+          "category": "method_and_call",
+          "question": "When rich.__main__ renders the showcase using Console.print, which module defines Console?",
+          "expected_docs": [
+            "8f507d88f3d0"
+          ],
+          "top3": [
+            {
+              "doc_id": "a008d33d5743",
+              "title": "segment",
+              "score": 1.0
+            },
+            {
+              "doc_id": "2a2e2bee2f3d",
+              "title": "rule",
+              "score": 0.7855
+            },
+            {
+              "doc_id": "7a096cf75b01",
+              "title": "__main__",
+              "score": 0.7824
+            }
+          ]
+        },
+        {
+          "id": "mc_uv_01",
+          "pkg": "uvicorn",
+          "category": "method_and_call",
+          "question": "When uvicorn.server runs Server.serve and loads the configured app via config.load(), which module defines Config?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 1.0
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.942
+            },
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 0.875
+            }
+          ]
+        },
+        {
+          "id": "mc_uv_03",
+          "pkg": "uvicorn",
+          "category": "method_and_call",
+          "question": "When uvicorn.config calls asyncio_setup for event loops, which module defines asyncio_setup?",
+          "expected_docs": [
+            "04b4f7c701f0"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.9593
+            },
+            {
+              "doc_id": "7c8a9d71c98f",
+              "title": "workers",
+              "score": 0.8887
+            },
+            {
+              "doc_id": "c93420ffcc3d",
+              "title": "auto",
+              "score": 0.8334
+            }
+          ]
+        },
+        {
+          "id": "mc_ji_01",
+          "pkg": "jinja2",
+          "category": "method_and_call",
+          "question": "When Environment._compile invokes generate() in the compiler, which module defines CodeGenerator?",
+          "expected_docs": [
+            "e2d06d97d31b"
+          ],
+          "top3": [
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 1.0
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 0.7959
+            },
+            {
+              "doc_id": "939f2fef0dd2",
+              "title": "nativetypes",
+              "score": 0.7175
+            }
+          ]
+        },
+        {
+          "id": "mc_ji_03",
+          "pkg": "jinja2",
+          "category": "method_and_call",
+          "question": "When Jinja2 compiled templates execute Context.resolve at runtime, which module defines Context?",
+          "expected_docs": [
+            "3161ba1cbeda"
+          ],
+          "top3": [
+            {
+              "doc_id": "813f2e25dff7",
+              "title": "debug",
+              "score": 0.9878
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 0.9347
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 0.8915
+            }
+          ]
+        },
+        {
+          "id": "am_ri_01",
+          "pkg": "rich",
+          "category": "ambiguous_multi_def",
+          "question": "In rich.console, where is Console.render implemented?",
+          "expected_docs": [
+            "8f507d88f3d0"
+          ],
+          "top3": [
+            {
+              "doc_id": "a008d33d5743",
+              "title": "segment",
+              "score": 0.9621
+            },
+            {
+              "doc_id": "a395cfed8752",
+              "title": "Global console used by alternative print",
+              "score": 0.8717
+            },
+            {
+              "doc_id": "a82c4fe0c2a0",
+              "title": "spinner",
+              "score": 0.8622
+            }
+          ]
+        },
+        {
+          "id": "am_uv_02",
+          "pkg": "uvicorn",
+          "category": "ambiguous_multi_def",
+          "question": "In uvicorn.config, how does Config validate SSL and bind settings?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 0.9545
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9185
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.9174
+            }
+          ]
+        },
+        {
+          "id": "am_uv_03",
+          "pkg": "uvicorn",
+          "category": "ambiguous_multi_def",
+          "question": "In uvicorn.protocols.http.h11_impl, how does H11Protocol handle data_received?",
+          "expected_docs": [
+            "028c16eb0e6a"
+          ],
+          "top3": [
+            {
+              "doc_id": "4c2f8f6e1f45",
+              "title": "auto",
+              "score": 1.0
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.9075
+            },
+            {
+              "doc_id": "716652db9a2f",
+              "title": "server",
+              "score": 0.8903
+            }
+          ]
+        },
+        {
+          "id": "am_ji_03",
+          "pkg": "jinja2",
+          "category": "ambiguous_multi_def",
+          "question": "In jinja2.parser, how does Parser.parse construct the root Template node?",
+          "expected_docs": [
+            "fd7ef141ee2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 1.0
+            },
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 0.8877
+            },
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 0.8603
+            }
+          ]
+        }
+      ],
+      "index_ms": 7700.24
+    },
+    {
+      "name": "hybrid_dual_unweighted",
+      "recall_at_5": 0.6406,
+      "recall_at_8": 0.7344,
+      "mrr": 0.4672,
+      "ndcg_at_8": 0.5269,
+      "mean_query_ms": 6.895,
+      "by_category": {
+        "ambiguous_multi_def": {
+          "count": 12,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.8333,
+          "mrr": 0.4194
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 0.9167,
+          "recall_at_8": 0.9167,
+          "mrr": 0.7153
+        },
+        "import_alias_reexport": {
+          "count": 12,
+          "recall_at_5": 0.5833,
+          "recall_at_8": 0.75,
+          "mrr": 0.4286
+        },
+        "method_and_call": {
+          "count": 12,
+          "recall_at_5": 0.3333,
+          "recall_at_8": 0.5,
+          "mrr": 0.2083
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.6875,
+          "mrr": 0.5402
+        }
+      },
+      "by_pkg": {
+        "fastapi": {
+          "count": 16,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.7083
+        },
+        "jinja2": {
+          "count": 16,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.8125,
+          "mrr": 0.5818
+        },
+        "rich": {
+          "count": 16,
+          "recall_at_5": 0.5625,
+          "recall_at_8": 0.75,
+          "mrr": 0.4152
+        },
+        "uvicorn": {
+          "count": 16,
+          "recall_at_5": 0.375,
+          "recall_at_8": 0.5,
+          "mrr": 0.1635
+        }
+      },
+      "failures": [
+        {
+          "id": "es_ri_02",
+          "pkg": "rich",
+          "category": "exact_symbol",
+          "question": "Where is LogRender implemented?",
+          "expected_docs": [
+            "907ab17e2e99"
+          ],
+          "top3": [
+            {
+              "doc_id": "db173d743c0b",
+              "title": "logging",
+              "score": 1.0
+            },
+            {
+              "doc_id": "8f507d88f3d0",
+              "title": "console",
+              "score": 0.7911
+            },
+            {
+              "doc_id": "8f507d88f3d0",
+              "title": "console",
+              "score": 0.7708
+            }
+          ]
+        },
+        {
+          "id": "nl_fa_04",
+          "pkg": "fastapi",
+          "category": "nl_no_symbol",
+          "question": "How does FastAPI limit incoming HTTP request body size?",
+          "expected_docs": [
+            "a1daba03d0ae"
+          ],
+          "top3": [
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9842
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9842
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9842
+            }
+          ]
+        },
+        {
+          "id": "nl_ri_03",
+          "pkg": "rich",
+          "category": "nl_no_symbol",
+          "question": "How does Rich replace colon-delimited emoji shortcodes with Unicode characters?",
+          "expected_docs": [
+            "a56c481c0533"
+          ],
+          "top3": [
+            {
+              "doc_id": "4dd1f47c6d57",
+              "title": "emoji",
+              "score": 1.0
+            },
+            {
+              "doc_id": "f62001e805a7",
+              "title": "Ranges of unicode ordinals that produce a 1-cell wide character",
+              "score": 0.7819
+            },
+            {
+              "doc_id": "4dd1f47c6d57",
+              "title": "emoji",
+              "score": 0.7047
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_01",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.956
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.9538
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.9255
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_02",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+          "expected_docs": [
+            "5e3f9c260978"
+          ],
+          "top3": [
+            {
+              "doc_id": "b05583f76145",
+              "title": "watchfilesreload",
+              "score": 1.0
+            },
+            {
+              "doc_id": "9eac0773b8e6",
+              "title": "basereload",
+              "score": 0.94
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9142
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_03",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+          "expected_docs": [
+            "85cdf5819c8f"
+          ],
+          "top3": [
+            {
+              "doc_id": "5598ae48a731",
+              "title": "on",
+              "score": 1.0
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.8911
+            },
+            {
+              "doc_id": "99e9befa0464",
+              "title": "_types",
+              "score": 0.8461
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_01",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.__init__, where are the re-exported Config and Server classes defined?",
+          "expected_docs": [
+            "6982a5e27087",
+            "716652db9a2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9278
+            },
+            {
+              "doc_id": "7c8a9d71c98f",
+              "title": "workers",
+              "score": 0.9075
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.8711
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_02",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.server, where is the imported Config class defined?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 1.0
+            },
+            {
+              "doc_id": "6d56170ae39c",
+              "title": "__init__",
+              "score": 0.9377
+            },
+            {
+              "doc_id": "7c8a9d71c98f",
+              "title": "workers",
+              "score": 0.8997
+            }
+          ]
+        },
+        {
+          "id": "ia_uv_03",
+          "pkg": "uvicorn",
+          "category": "import_alias_reexport",
+          "question": "In uvicorn.config, where is import_from_string imported from?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 1.0
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.8328
+            },
+            {
+              "doc_id": "5f163724db1e",
+              "title": "wsproto_impl",
+              "score": 0.8081
+            }
+          ]
+        },
+        {
+          "id": "mc_fa_03",
+          "pkg": "fastapi",
+          "category": "method_and_call",
+          "question": "When fastapi.applications calls get_openapi, which module implements get_openapi?",
+          "expected_docs": [
+            "0412b2399faf"
+          ],
+          "top3": [
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9198
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9046
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9046
+            }
+          ]
+        },
+        {
+          "id": "mc_ri_02",
+          "pkg": "rich",
+          "category": "method_and_call",
+          "question": "When rich.progress updates tasks via Progress.add_task and draws bars, which module defines ProgressBar?",
+          "expected_docs": [
+            "6a65bb8f5888"
+          ],
+          "top3": [
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 1.0
+            },
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 0.8592
+            },
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 0.8576
+            }
+          ]
+        },
+        {
+          "id": "mc_ri_03",
+          "pkg": "rich",
+          "category": "method_and_call",
+          "question": "When rich.__main__ renders the showcase using Console.print, which module defines Console?",
+          "expected_docs": [
+            "8f507d88f3d0"
+          ],
+          "top3": [
+            {
+              "doc_id": "a008d33d5743",
+              "title": "segment",
+              "score": 1.0
+            },
+            {
+              "doc_id": "bdbf3e8a6865",
+              "title": "repr",
+              "score": 0.8181
+            },
+            {
+              "doc_id": "2a2e2bee2f3d",
+              "title": "rule",
+              "score": 0.8164
+            }
+          ]
+        },
+        {
+          "id": "mc_uv_01",
+          "pkg": "uvicorn",
+          "category": "method_and_call",
+          "question": "When uvicorn.server runs Server.serve and loads the configured app via config.load(), which module defines Config?",
+          "expected_docs": [
+            "6982a5e27087"
+          ],
+          "top3": [
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.965
+            },
+            {
+              "doc_id": "5f163724db1e",
+              "title": "wsproto_impl",
+              "score": 0.924
+            },
+            {
+              "doc_id": "e075efb04801",
+              "title": "websockets_sansio_impl",
+              "score": 0.9146
+            }
+          ]
+        },
+        {
+          "id": "mc_ji_01",
+          "pkg": "jinja2",
+          "category": "method_and_call",
+          "question": "When Environment._compile invokes generate() in the compiler, which module defines CodeGenerator?",
+          "expected_docs": [
+            "e2d06d97d31b"
+          ],
+          "top3": [
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 1.0
+            },
+            {
+              "doc_id": "7f29ecef583c",
+              "title": "meta",
+              "score": 0.7939
+            },
+            {
+              "doc_id": "939f2fef0dd2",
+              "title": "nativetypes",
+              "score": 0.6857
+            }
+          ]
+        },
+        {
+          "id": "mc_ji_03",
+          "pkg": "jinja2",
+          "category": "method_and_call",
+          "question": "When Jinja2 compiled templates execute Context.resolve at runtime, which module defines Context?",
+          "expected_docs": [
+            "3161ba1cbeda"
+          ],
+          "top3": [
+            {
+              "doc_id": "553964b46f68",
+              "title": "loaders",
+              "score": 1.0
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 0.7893
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 0.789
+            }
+          ]
+        },
+        {
+          "id": "am_uv_01",
+          "pkg": "uvicorn",
+          "category": "ambiguous_multi_def",
+          "question": "In uvicorn.server, how does Server.run start the event loop and serve?",
+          "expected_docs": [
+            "716652db9a2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "7c8a9d71c98f",
+              "title": "workers",
+              "score": 0.9259
+            },
+            {
+              "doc_id": "74255e578d2c",
+              "title": "websockets_impl",
+              "score": 0.7995
+            },
+            {
+              "doc_id": "ab3f29e794a7",
+              "title": "main",
+              "score": 0.7507
+            }
+          ]
+        },
+        {
+          "id": "am_ji_03",
+          "pkg": "jinja2",
+          "category": "ambiguous_multi_def",
+          "question": "In jinja2.parser, how does Parser.parse construct the root Template node?",
+          "expected_docs": [
+            "fd7ef141ee2f"
+          ],
+          "top3": [
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 1.0
+            },
+            {
+              "doc_id": "87cd18d41221",
+              "title": "environment",
+              "score": 0.92
+            },
+            {
+              "doc_id": "b172bf04c4b9",
+              "title": "ext",
+              "score": 0.8986
+            }
+          ]
+        }
+      ],
+      "index_ms": 11390.2
+    },
+    {
+      "name": "hybrid_dual_symbol_ast",
+      "recall_at_5": 0.7031,
+      "recall_at_8": 0.9062,
+      "mrr": 0.4958,
+      "ndcg_at_8": 0.5892,
+      "mean_query_ms": 7.424,
+      "by_category": {
+        "ambiguous_multi_def": {
+          "count": 12,
+          "recall_at_5": 0.75,
+          "recall_at_8": 1.0,
+          "mrr": 0.4375
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7319
+        },
+        "import_alias_reexport": {
+          "count": 12,
+          "recall_at_5": 0.5833,
+          "recall_at_8": 1.0,
+          "mrr": 0.4613
+        },
+        "method_and_call": {
+          "count": 12,
+          "recall_at_5": 0.5833,
+          "recall_at_8": 0.9167,
+          "mrr": 0.2932
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.6875,
+          "mrr": 0.5402
+        }
+      },
+      "by_pkg": {
+        "fastapi": {
+          "count": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_8": 0.9375,
+          "mrr": 0.724
+        },
+        "jinja2": {
+          "count": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_8": 1.0,
+          "mrr": 0.6235
+        },
+        "rich": {
+          "count": 16,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.875,
+          "mrr": 0.4314
+        },
+        "uvicorn": {
+          "count": 16,
+          "recall_at_5": 0.3125,
+          "recall_at_8": 0.8125,
+          "mrr": 0.2042
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_fa_04",
+          "pkg": "fastapi",
+          "category": "nl_no_symbol",
+          "question": "How does FastAPI limit incoming HTTP request body size?",
+          "expected_docs": [
+            "a1daba03d0ae"
+          ],
+          "top3": [
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9842
+            },
+            {
+              "doc_id": "2acad16c8816",
+              "title": "applications",
+              "score": 0.9842
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.9842
+            }
+          ]
+        },
+        {
+          "id": "nl_ri_03",
+          "pkg": "rich",
+          "category": "nl_no_symbol",
+          "question": "How does Rich replace colon-delimited emoji shortcodes with Unicode characters?",
+          "expected_docs": [
+            "a56c481c0533"
+          ],
+          "top3": [
+            {
+              "doc_id": "4dd1f47c6d57",
+              "title": "emoji",
+              "score": 1.0
+            },
+            {
+              "doc_id": "f62001e805a7",
+              "title": "Ranges of unicode ordinals that produce a 1-cell wide character",
+              "score": 0.7819
+            },
+            {
+              "doc_id": "4dd1f47c6d57",
+              "title": "emoji",
+              "score": 0.7047
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_01",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+          "expected_docs": [
+            "1f68fbc23b19"
+          ],
+          "top3": [
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.956
+            },
+            {
+              "doc_id": "6982a5e27087",
+              "title": "config",
+              "score": 0.9538
+            },
+            {
+              "doc_id": "4e53037bde38",
+              "title": "zttp_impl",
+              "score": 0.9255
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_02",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+          "expected_docs": [
+            "5e3f9c260978"
+          ],
+          "top3": [
+            {
+              "doc_id": "b05583f76145",
+              "title": "watchfilesreload",
+              "score": 1.0
+            },
+            {
+              "doc_id": "9eac0773b8e6",
+              "title": "basereload",
+              "score": 0.94
+            },
+            {
+              "doc_id": "2382e6c67a6c",
+              "title": "multiprocess",
+              "score": 0.9142
+            }
+          ]
+        },
+        {
+          "id": "nl_uv_03",
+          "pkg": "uvicorn",
+          "category": "nl_no_symbol",
+          "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+          "expected_docs": [
+            "85cdf5819c8f"
+          ],
+          "top3": [
+            {
+              "doc_id": "5598ae48a731",
+              "title": "on",
+              "score": 1.0
+            },
+            {
+              "doc_id": "4d573079004a",
+              "title": "routing",
+              "score": 0.8911
+            },
+            {
+              "doc_id": "99e9befa0464",
+              "title": "_types",
+              "score": 0.8461
+            }
+          ]
+        },
+        {
+          "id": "mc_ri_02",
+          "pkg": "rich",
+          "category": "method_and_call",
+          "question": "When rich.progress updates tasks via Progress.add_task and draws bars, which module defines ProgressBar?",
+          "expected_docs": [
+            "6a65bb8f5888"
+          ],
+          "top3": [
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 1.0
+            },
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 0.8592
+            },
+            {
+              "doc_id": "77d13adf0fa7",
+              "title": "progress",
+              "score": 0.8576
+            }
+          ]
+        }
+      ],
+      "index_ms": 14039.83
+    }
+  ],
+  "no_gold_calibration": {
+    "bm25_raw": {
+      "cal_auroc": 1.0,
+      "cal_best_f1": 1.0,
+      "frozen_threshold": 9.8968,
+      "test_auroc": 0.9972,
+      "test_pr_auc": 1.0,
+      "test_precision": 1.0,
+      "test_recall_tpr": 0.9773,
+      "test_f1": 0.9885,
+      "test_fpr": 0.0,
+      "test_false_accepts": []
+    },
+    "dual_bm25_raw": {
+      "cal_auroc": 0.955,
+      "cal_best_f1": 0.9756,
+      "frozen_threshold": 21.0082,
+      "test_auroc": 0.9872,
+      "test_pr_auc": 0.9955,
+      "test_precision": 0.9535,
+      "test_recall_tpr": 0.9318,
+      "test_f1": 0.9425,
+      "test_fpr": 0.125,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_04",
+          "question": "Which file defines Jinja2SQLAlchemyAsyncLoader?",
+          "score": 21.9212
+        },
+        {
+          "id": "ng_tst_05",
+          "question": "Where is FastAPIOpenTelemetryJaegerExporter implemented?",
+          "score": 23.7039
+        }
+      ]
+    },
+    "dual_vector_raw": {
+      "cal_auroc": 0.89,
+      "cal_best_f1": 0.8837,
+      "frozen_threshold": 0.2768,
+      "test_auroc": 0.8466,
+      "test_pr_auc": 0.8925,
+      "test_precision": 0.875,
+      "test_recall_tpr": 0.9545,
+      "test_f1": 0.913,
+      "test_fpr": 0.375,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_01",
+          "question": "Where is FastAPIRedisRateLimiterMiddleware defined?",
+          "score": 0.4258
+        },
+        {
+          "id": "ng_tst_03",
+          "question": "Where is UvicornKubernetesLeaderElector implemented?",
+          "score": 0.2836
+        },
+        {
+          "id": "ng_tst_05",
+          "question": "Where is FastAPIOpenTelemetryJaegerExporter implemented?",
+          "score": 0.4333
+        },
+        {
+          "id": "ng_tst_08",
+          "question": "Which file implements Jinja2TypeScriptCompilerBackend?",
+          "score": 0.2831
+        },
+        {
+          "id": "ng_tst_09",
+          "question": "Where is FastAPISAML2IdentityProvider defined?",
+          "score": 0.335
+        },
+        {
+          "id": "ng_tst_15",
+          "question": "Where is UvicornPrometheusPushGatewayClient implemented?",
+          "score": 0.3001
+        }
+      ]
+    },
+    "unnorm_dual_bm25_plus_vec": {
+      "cal_auroc": 0.975,
+      "cal_best_f1": 0.9756,
+      "frozen_threshold": 28.8705,
+      "test_auroc": 0.9759,
+      "test_pr_auc": 0.9912,
+      "test_precision": 0.9767,
+      "test_recall_tpr": 0.9545,
+      "test_f1": 0.9655,
+      "test_fpr": 0.0625,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_05",
+          "question": "Where is FastAPIOpenTelemetryJaegerExporter implemented?",
+          "score": 34.5358
+        }
+      ]
+    },
+    "hybrid_normalized": {
+      "cal_auroc": 0.945,
+      "cal_best_f1": 0.9231,
+      "frozen_threshold": 0.9701,
+      "test_auroc": 0.7869,
+      "test_pr_auc": 0.9177,
+      "test_precision": 0.9231,
+      "test_recall_tpr": 0.5455,
+      "test_f1": 0.6857,
+      "test_fpr": 0.125,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_04",
+          "question": "Which file defines Jinja2SQLAlchemyAsyncLoader?",
+          "score": 1.0
+        },
+        {
+          "id": "ng_tst_10",
+          "question": "Which module implements RichX11WindowCompositor?",
+          "score": 0.99
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "ast_index_ms": 1243.66,
+  "ast_symbols_indexed": 1652,
+  "ast_import_bindings": 1012,
+  "peak_tracemalloc_mb": 34.05,
+  "max_rss_mb": 150.67,
+  "variants": [
+    {
+      "name": "hybrid_dual_unweighted",
+      "recall_at_5": 0.6875,
+      "recall_at_8": 0.7083,
+      "mrr": 0.4818,
+      "ndcg_at_8": 0.538,
+      "mean_query_ms": 3.957,
+      "no_gold_max_score": 1.0,
+      "no_gold_mean_top1_score": 0.9284,
+      "by_category": {
+        "call_edge": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 0.6667,
+          "mrr": 0.4653
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7917
+        },
+        "import_edge": {
+          "count": 12,
+          "recall_at_5": 0.4167,
+          "recall_at_8": 0.5,
+          "mrr": 0.1786
+        },
+        "nl_to_code": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 0.6667,
+          "mrr": 0.4917
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_03",
+          "category": "nl_to_code",
+          "question": "How does the web framework enforce a maximum payload size on incoming HTTP requests?",
+          "expected_docs": [
+            "a91aa67ffdbd"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "7bb6f72ba572",
+              "title": "endpoints",
+              "score": 0.974
+            },
+            {
+              "doc_id": "7d5cdd0c41ac",
+              "title": "requests",
+              "score": 0.7848
+            },
+            {
+              "doc_id": "3eb07c0eea72",
+              "title": "applications",
+              "score": 0.7794
+            }
+          ]
+        },
+        {
+          "id": "nl_04",
+          "category": "nl_to_code",
+          "question": "How are boolean environment flags like TYPER_USE_RICH parsed from environment variables?",
+          "expected_docs": [
+            "b42aa24f8346"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "f64afa0f0902",
+              "title": "core",
+              "score": 0.9804
+            },
+            {
+              "doc_id": "f64afa0f0902",
+              "title": "core",
+              "score": 0.9324
+            },
+            {
+              "doc_id": "175cb3017340",
+              "title": "base",
+              "score": 0.9004
+            }
+          ]
+        },
+        {
+          "id": "nl_05",
+          "category": "nl_to_code",
+          "question": "How does the ASGI app run synchronous callables inside a worker threadpool?",
+          "expected_docs": [
+            "84a35048a18a"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "f974056c1286",
+              "title": "routing",
+              "score": 0.8484
+            },
+            {
+              "doc_id": "7bb6f72ba572",
+              "title": "endpoints",
+              "score": 0.8245
+            },
+            {
+              "doc_id": "d6b3b9e867bf",
+              "title": "main",
+              "score": 0.8127
+            }
+          ]
+        },
+        {
+          "id": "nl_11",
+          "category": "nl_to_code",
+          "question": "How are numeric range constraints formatted for CLI parameter display?",
+          "expected_docs": [
+            "9c4a513be8c9"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "917524fc91f9",
+              "title": "_adapters",
+              "score": 0.9559
+            },
+            {
+              "doc_id": "b9c80dcff927",
+              "title": "core",
+              "score": 0.8041
+            },
+            {
+              "doc_id": "ad9c5281aa37",
+              "title": "params",
+              "score": 0.7706
+            }
+          ]
+        },
+        {
+          "id": "ie_04",
+          "category": "import_edge",
+          "question": "In starlette._exception_handler, where is the imported run_in_threadpool defined?",
+          "expected_docs": [
+            "84a35048a18a"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "8aae1dc738e9",
+              "title": "_exception_handler",
+              "score": 1.0
+            },
+            {
+              "doc_id": "f974056c1286",
+              "title": "routing",
+              "score": 0.9145
+            },
+            {
+              "doc_id": "87bccafe494b",
+              "title": "exceptions",
+              "score": 0.8591
+            }
+          ]
+        },
+        {
+          "id": "ie_08",
+          "category": "import_edge",
+          "question": "In pydantic_settings.sources.providers.gcp, where is the imported SettingsError defined?",
+          "expected_docs": [
+            "714c4259c497"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 1.0
+            },
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 0.7712
+            },
+            {
+              "doc_id": "d6b3b9e867bf",
+              "title": "main",
+              "score": 0.7226
+            }
+          ]
+        },
+        {
+          "id": "ie_09",
+          "category": "import_edge",
+          "question": "In pydantic_settings.sources.providers.dotenv, where is the imported _resolve_config_file helper defined?",
+          "expected_docs": [
+            "b51b28f19894"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 1.0
+            },
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 0.9186
+            },
+            {
+              "doc_id": "66dfd0ee2d8b",
+              "title": "dotenv",
+              "score": 0.8601
+            }
+          ]
+        },
+        {
+          "id": "ie_10",
+          "category": "import_edge",
+          "question": "In httpx._api, where is DEFAULT_TIMEOUT_CONFIG imported from?",
+          "expected_docs": [
+            "c73be11bcd15"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "52ea133fd8a9",
+              "title": "_api",
+              "score": 0.847
+            },
+            {
+              "doc_id": "aca25e5f16c4",
+              "title": "testclient",
+              "score": 0.8017
+            },
+            {
+              "doc_id": "905594f34b3a",
+              "title": "_client",
+              "score": 0.7606
+            }
+          ]
+        },
+        {
+          "id": "ie_11",
+          "category": "import_edge",
+          "question": "In typer._click.formatting, where is the imported TextWrapper class defined?",
+          "expected_docs": [
+            "a68635b0f4fc"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "9ec3f6304766",
+              "title": "Can force a width.  This is used by the test system",
+              "score": 0.9262
+            },
+            {
+              "doc_id": "4153c4a00c21",
+              "title": "models",
+              "score": 0.9201
+            },
+            {
+              "doc_id": "9ec3f6304766",
+              "title": "Can force a width.  This is used by the test system",
+              "score": 0.8825
+            }
+          ]
+        },
+        {
+          "id": "ie_12",
+          "category": "import_edge",
+          "question": "In starlette.applications, where are State and URLPath imported from?",
+          "expected_docs": [
+            "e939ae940ce3"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "3eb07c0eea72",
+              "title": "applications",
+              "score": 0.9958
+            },
+            {
+              "doc_id": "f974056c1286",
+              "title": "routing",
+              "score": 0.904
+            },
+            {
+              "doc_id": "57625c84cda8",
+              "title": "staticfiles",
+              "score": 0.7331
+            }
+          ]
+        },
+        {
+          "id": "ce_03",
+          "category": "call_edge",
+          "question": "When httpx._auth builds DigestAuth headers using to_bytes and unquote, which module implements those string/byte helpers?",
+          "expected_docs": [
+            "200644913163"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "f2496d257175",
+              "title": "_auth",
+              "score": 0.8074
+            },
+            {
+              "doc_id": "f2496d257175",
+              "title": "_auth",
+              "score": 0.7884
+            },
+            {
+              "doc_id": "f2496d257175",
+              "title": "_auth",
+              "score": 0.756
+            }
+          ]
+        },
+        {
+          "id": "ce_05",
+          "category": "call_edge",
+          "question": "When starlette.authentication dispatches RedirectResponse on auth failure, which module defines RedirectResponse?",
+          "expected_docs": [
+            "4f65e674a6fd"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "edb28f008be9",
+              "title": "authentication",
+              "score": 0.9763
+            },
+            {
+              "doc_id": "45523cf6519c",
+              "title": "httpsredirect",
+              "score": 0.9335
+            },
+            {
+              "doc_id": "44db7dbf84f5",
+              "title": "authentication",
+              "score": 0.9195
+            }
+          ]
+        },
+        {
+          "id": "ce_08",
+          "category": "call_edge",
+          "question": "When pydantic_settings.sources.providers.dotenv calls parse_env_vars, which module implements parse_env_vars?",
+          "expected_docs": [
+            "b51b28f19894"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 1.0
+            },
+            {
+              "doc_id": "d12ba043c3a5",
+              "title": "__init__",
+              "score": 0.887
+            },
+            {
+              "doc_id": "66dfd0ee2d8b",
+              "title": "dotenv",
+              "score": 0.8768
+            }
+          ]
+        },
+        {
+          "id": "ce_09",
+          "category": "call_edge",
+          "question": "When typer._click._termui_impl calls term_len to render progress bars, which module defines term_len?",
+          "expected_docs": [
+            "65c7653fbb27"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "19a70e1414fa",
+              "title": "_termui_impl",
+              "score": 0.8525
+            },
+            {
+              "doc_id": "9ec3f6304766",
+              "title": "Can force a width.  This is used by the test system",
+              "score": 0.814
+            },
+            {
+              "doc_id": "54db23f10fe7",
+              "title": "The prompt functions to use.  The doc tools currently override these",
+              "score": 0.7766
+            }
+          ]
+        }
+      ],
+      "index_ms": 5776.95
+    },
+    {
+      "name": "hybrid_dual_symbol_ast",
+      "recall_at_5": 0.7917,
+      "recall_at_8": 0.9167,
+      "mrr": 0.5289,
+      "ndcg_at_8": 0.6227,
+      "mean_query_ms": 4.147,
+      "no_gold_max_score": 1.0,
+      "no_gold_mean_top1_score": 0.9284,
+      "by_category": {
+        "call_edge": {
+          "count": 12,
+          "recall_at_5": 0.8333,
+          "recall_at_8": 1.0,
+          "mrr": 0.5556
+        },
+        "exact_symbol": {
+          "count": 12,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7917
+        },
+        "import_edge": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 1.0,
+          "mrr": 0.2724
+        },
+        "nl_to_code": {
+          "count": 12,
+          "recall_at_5": 0.6667,
+          "recall_at_8": 0.6667,
+          "mrr": 0.4958
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_03",
+          "category": "nl_to_code",
+          "question": "How does the web framework enforce a maximum payload size on incoming HTTP requests?",
+          "expected_docs": [
+            "a91aa67ffdbd"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "7bb6f72ba572",
+              "title": "endpoints",
+              "score": 0.974
+            },
+            {
+              "doc_id": "3eb07c0eea72",
+              "title": "applications",
+              "score": 0.8548
+            },
+            {
+              "doc_id": "7d5cdd0c41ac",
+              "title": "requests",
+              "score": 0.7848
+            }
+          ]
+        },
+        {
+          "id": "nl_04",
+          "category": "nl_to_code",
+          "question": "How are boolean environment flags like TYPER_USE_RICH parsed from environment variables?",
+          "expected_docs": [
+            "b42aa24f8346"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "f64afa0f0902",
+              "title": "core",
+              "score": 0.9804
+            },
+            {
+              "doc_id": "f64afa0f0902",
+              "title": "core",
+              "score": 0.9324
+            },
+            {
+              "doc_id": "175cb3017340",
+              "title": "base",
+              "score": 0.9004
+            }
+          ]
+        },
+        {
+          "id": "nl_05",
+          "category": "nl_to_code",
+          "question": "How does the ASGI app run synchronous callables inside a worker threadpool?",
+          "expected_docs": [
+            "84a35048a18a"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "d6b3b9e867bf",
+              "title": "main",
+              "score": 0.8782
+            },
+            {
+              "doc_id": "3eb07c0eea72",
+              "title": "applications",
+              "score": 0.8596
+            },
+            {
+              "doc_id": "f974056c1286",
+              "title": "routing",
+              "score": 0.8484
+            }
+          ]
+        },
+        {
+          "id": "nl_11",
+          "category": "nl_to_code",
+          "question": "How are numeric range constraints formatted for CLI parameter display?",
+          "expected_docs": [
+            "9c4a513be8c9"
+          ],
+          "top3_retrieved": [
+            {
+              "doc_id": "917524fc91f9",
+              "title": "_adapters",
+              "score": 0.9559
+            },
+            {
+              "doc_id": "b9c80dcff927",
+              "title": "core",
+              "score": 0.8041
+            },
+            {
+              "doc_id": "ad9c5281aa37",
+              "title": "params",
+              "score": 0.7706
+            }
+          ]
+        }
+      ],
+      "index_ms": 7020.61
+    }
+  ],
+  "no_gold_calibration": {
+    "hybrid_normalized": {
+      "auroc": 0.6476,
+      "pos_mean": 0.96,
+      "pos_min": 0.8074,
+      "neg_mean": 0.9284,
+      "neg_max": 1.0,
+      "best_f1": 0.8889,
+      "best_threshold": 0.8074,
+      "tpr_at_best_f1": 1.0,
+      "fpr_at_best_f1": 1.0
+    },
+    "dual_bm25_raw": {
+      "auroc": 0.967,
+      "pos_mean": 36.2668,
+      "pos_min": 19.7914,
+      "neg_mean": 19.2712,
+      "neg_max": 27.6261,
+      "best_f1": 0.9691,
+      "best_threshold": 20.7682,
+      "tpr_at_best_f1": 0.9792,
+      "fpr_at_best_f1": 0.1667
+    },
+    "dual_vector_raw": {
+      "auroc": 0.6927,
+      "pos_mean": 0.3689,
+      "pos_min": 0.2504,
+      "neg_mean": 0.3243,
+      "neg_max": 0.4909,
+      "best_f1": 0.9057,
+      "best_threshold": 0.2504,
+      "tpr_at_best_f1": 1.0,
+      "fpr_at_best_f1": 0.8333
+    }
+  }
+}

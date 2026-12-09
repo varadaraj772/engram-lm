@@ -1,0 +1,817 @@
+{
+  "packages": {
+    "httpx": "0.29.0",
+    "typer": "0.29.3",
+    "starlette": "1.10.0",
+    "pydantic_settings": "2.16.3"
+  },
+  "file_count": 115,
+  "note": "Site-packages wheels do not ship tests/; test-to-source is excluded.",
+  "files": [
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/__init__.py",
+      "doc_id": "af9c02a399b9",
+      "bytes": 2191,
+      "sha256": "ee97edea66c8b6e7fa76ac30847e4189dfe114069e86827719e23a7c2e110f40"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/__version__.py",
+      "doc_id": "f6da6ec7d9de",
+      "bytes": 108,
+      "sha256": "80702166465f0d87546ce435fd373a7b63ecb962937e22d1d5537f021d59ebd8"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_api.py",
+      "doc_id": "52ea133fd8a9",
+      "bytes": 11743,
+      "sha256": "aff660b388c8a5c3c92ea2b975b6d26b2aa8fe254c2856b164277ea0e1f12c4b"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_auth.py",
+      "doc_id": "f2496d257175",
+      "bytes": 11907,
+      "sha256": "60f0aac5d3c7b9b60c0f5a2bc284636e284a4b1e0f65c0028567dc98841f580b"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_client.py",
+      "doc_id": "905594f34b3a",
+      "bytes": 65713,
+      "sha256": "ed717b3ac00debb48d089daeb4dd7fbaf47cb5642ebc4a6e76f3a2fc6cfc0f70"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_config.py",
+      "doc_id": "c73be11bcd15",
+      "bytes": 8547,
+      "sha256": "a4fa7653ec2271f70ab05f8a6111352d876dddee84446788a1767c1a3a372d67"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_content.py",
+      "doc_id": "361c5daf6e54",
+      "bytes": 8161,
+      "sha256": "2c61b3ac94d1dcebcde0c6f519554d2d7917247fbaa0a97002db4ef69e70ff28"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_decoders.py",
+      "doc_id": "69aaa3fb375b",
+      "bytes": 12041,
+      "sha256": "a74757f08d0d1077b1b37506a784ac66eb62321b17aeb5a5ebe1a7a956f488a3"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_exceptions.py",
+      "doc_id": "a57405d59da5",
+      "bytes": 8500,
+      "sha256": "494a7dec969198444f988c6ab8dc480273a6f2aa11ae523a094e0cbc90f1b7d7"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_main.py",
+      "doc_id": "fab8e8763442",
+      "bytes": 15626,
+      "sha256": "0a0f4631a6e24d3fecc1a0df5202118ad4b0c4b44c4b05033a6ecb7521aa940e"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_models.py",
+      "doc_id": "c9a78eb3b5f5",
+      "bytes": 44697,
+      "sha256": "af118b075a5bcece608acbc989b221703935cbea128a4a98ca21a23ff3e860ac"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_multipart.py",
+      "doc_id": "c862907c5436",
+      "bytes": 9843,
+      "sha256": "28e1c465997aa28860f663da2b2caedf8e6aab5ac92e0df94d41b7600cd70776"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_status_codes.py",
+      "doc_id": "d8b6dbac1952",
+      "bytes": 5639,
+      "sha256": "0d89fedae7c180c797cb9b3cc77fd307bc2302e00031ec136a43eb9b9ad712c7"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/__init__.py",
+      "doc_id": "7eb1a8f87c60",
+      "bytes": 275,
+      "sha256": "19b52805200ea7bcfe97ef63e5884c851dc3308727e8554b863d3bd8edcd9e7a"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/asgi.py",
+      "doc_id": "0d0cbe9ebcd0",
+      "bytes": 5501,
+      "sha256": "1d17e20d830fb78c101f6805807660e1cfa2dec6e5a3a6cbe464ea7044fec73f"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/base.py",
+      "doc_id": "cf4952330542",
+      "bytes": 2523,
+      "sha256": "9194bf54c6d58987c5e7bd29a205022756ee973fb26df2f9d4faacf7292d79b5"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/default.py",
+      "doc_id": "f7cafd3bb44d",
+      "bytes": 13984,
+      "sha256": "bfb106716ce33f4c29583cc1e43803109a9dba532613ec4f6fe2cd09e7c022e3"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/mock.py",
+      "doc_id": "8d3fcb6f4484",
+      "bytes": 1232,
+      "sha256": "3d3a34779ebb4484d7c46ae48ba90deffebbc300317f088c0dcb972626428c4a"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_transports/wsgi.py",
+      "doc_id": "6e69e15424af",
+      "bytes": 4825,
+      "sha256": "35c3d7dd76a9fc4c0215958efce692c9036e227098c7540c35b3bc1807a2ea36"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_types.py",
+      "doc_id": "777579e13e90",
+      "bytes": 2965,
+      "sha256": "272878d4642aec039ebfc20e58a0c083bcc26ef1c07ee7e65b983f3e24ed12b6"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_urlparse.py",
+      "doc_id": "78d8d93b5dd4",
+      "bytes": 18546,
+      "sha256": "640987e3b38d7e4c6bae3f8f3d88467a21e36fa0232824be00d58837838bfca6"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_urls.py",
+      "doc_id": "f1eb4e8fbdbc",
+      "bytes": 21550,
+      "sha256": "a9ef05964015f9499a66e55cd0c4e1e0ae7a51f93cd9a1fe9e007d793edb7981"
+    },
+    {
+      "pkg": "httpx",
+      "rel_path": "httpx/_utils.py",
+      "doc_id": "200644913163",
+      "bytes": 8285,
+      "sha256": "fd355ea802afc4990a1ddcfb74579be2cd0b66a41781e1645d281f88704aff5a"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/__init__.py",
+      "doc_id": "ee87e489dcc9",
+      "bytes": 1399,
+      "sha256": "c052c8099b51eb88b7203c358feeacf143e6a6275893670f598c15b635446962"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/__main__.py",
+      "doc_id": "242828d8324a",
+      "bytes": 30,
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_adapters.py",
+      "doc_id": "917524fc91f9",
+      "bytes": 9018,
+      "sha256": "2a7cc7900438404295d3df9e671c5830687dfc66a9965e15c72a6faa19d5de58"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/__init__.py",
+      "doc_id": "2aa8b6271ac3",
+      "bytes": 392,
+      "sha256": "c66dd5371f0758617ac87858b913cf980eb755834978f1c2bd42521454027ce9"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/_compat.py",
+      "doc_id": "65c7653fbb27",
+      "bytes": 16901,
+      "sha256": "3800fd07f40df3ae9f65049c45b1ab6fbfe9bb329c45a63022e7a0234459d2c8"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/_termui_impl.py",
+      "doc_id": "19a70e1414fa",
+      "bytes": 16681,
+      "sha256": "586f51cbc2b2b804d7d20c28236293c7a9c2e7bc6074f1485d40cb12e47a4116"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/_textwrap.py",
+      "doc_id": "a68635b0f4fc",
+      "bytes": 1235,
+      "sha256": "34a2fc21e05ba228a7682a341c8dc817d0040e8f1bd3acd0fa5c2855549545fb"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/_winconsole.py",
+      "doc_id": "cc5e2bcee6fd",
+      "bytes": 8305,
+      "sha256": "e62844e2328f70494e9de97fad22b9cce967738b112196628cfdebf4d8e5d519"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/core.py",
+      "doc_id": "f64afa0f0902",
+      "bytes": 35729,
+      "sha256": "63975bc8725ffd570364ac6de0584fd0be6c4b0bc2f0ecac00a0a478a55b9c48"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/decorators.py",
+      "doc_id": "b43c0cf130fe",
+      "bytes": 1700,
+      "sha256": "c87eb984693ee9e9fd59c54857701c5e1011ca34e9fca25b39bcdb88e40a7dc1"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/exceptions.py",
+      "doc_id": "5881613ff160",
+      "bytes": 7376,
+      "sha256": "cac64a7acbddfbb2a8a027f54144757f1060633d0858d68ff78513496bdffb21"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/formatting.py",
+      "doc_id": "9ec3f6304766",
+      "bytes": 8485,
+      "sha256": "a26c88a5ab444b5491af2bf0c6fc717883dfcc636eefeeec1474903acb868666"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/globals.py",
+      "doc_id": "f051b01a6d0a",
+      "bytes": 1761,
+      "sha256": "d017a9812d99f4515d1c9d7ec676087596d8229d9340a280463cddc278c4f6a9"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/parser.py",
+      "doc_id": "96828c44ed2b",
+      "bytes": 16645,
+      "sha256": "56b0a674ea4a36fd2013a0b61e73e3fda5a18c9d5183d502cb2e7cd98ce1f89e"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/shell_completion.py",
+      "doc_id": "7844014ae759",
+      "bytes": 9939,
+      "sha256": "ea15fcc01a84902bc782b9ae3efd0c8ce3edbd01bd98576e23c9b5801610ffb2"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/termui.py",
+      "doc_id": "54db23f10fe7",
+      "bytes": 14075,
+      "sha256": "8edbe188a14267bd706622726e8fbc01bab7d555d50691d9cde7c5a42f57d5ae"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_click/utils.py",
+      "doc_id": "33b6962f1722",
+      "bytes": 14812,
+      "sha256": "84f7593e2f0473ceb72ace12cbda1ddd87c12f4cd21c10d2c503d11f9516ebf0"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_coercion.py",
+      "doc_id": "5ea64e4a1c14",
+      "bytes": 9338,
+      "sha256": "ab1fe5af55b70e6bddbac75ee5fde6225a87f862919e9116e18efce6fd0c8cbf"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_completion_classes.py",
+      "doc_id": "f33fc7ade748",
+      "bytes": 7836,
+      "sha256": "8a047a8c83a3cab6e6875c8a20016ed114a64e6592cd43af3473f0b3c42f8b9a"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_completion_shared.py",
+      "doc_id": "7d3b22826dee",
+      "bytes": 9146,
+      "sha256": "33bde5c44390ba72e40b850f9d2347e0721110b55fca83465e35d44d9b5bde4c"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_display.py",
+      "doc_id": "9c4a513be8c9",
+      "bytes": 654,
+      "sha256": "e65313bd559b0c7b6bbb5be13640bb6a3d01c0ca81a6a30bf6689f9f886b87e7"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_param_types.py",
+      "doc_id": "224b32b73d08",
+      "bytes": 11781,
+      "sha256": "0d0bd442b13c193e332c7ce9b7569570f26b3092fcf5c67fec3f8568879056d4"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/_typing.py",
+      "doc_id": "366cd3245c29",
+      "bytes": 1781,
+      "sha256": "98f4a05b4d3a29677c2c1bc9547f1a2c0fa6afe635ec49a1f6aba604271685f3"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/cli.py",
+      "doc_id": "107b86b62a11",
+      "bytes": 10259,
+      "sha256": "669d616bb3854f200d83691517f0b4ac2631838414a8b698d101703d591fb448"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/colors.py",
+      "doc_id": "a6aab28b5792",
+      "bytes": 430,
+      "sha256": "7b8da3f2e079db484ba57e42ff47e247738ea0814c6e13b700366fbfa865015f"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/completion.py",
+      "doc_id": "c2392e6eb1a5",
+      "bytes": 4799,
+      "sha256": "a2b45068f57e01e1b15e5d07e26d200276f6552dd2e1384d60f99a2a9ba20c4a"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/core.py",
+      "doc_id": "b9c80dcff927",
+      "bytes": 46585,
+      "sha256": "3ae2cf3b57184fb2d0f011ed1efcf1b6e5b1c0182a3b9f1610e7be33c4ac6169"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/exceptions.py",
+      "doc_id": "6985dcb4847a",
+      "bytes": 693,
+      "sha256": "5cf0fbc56c141c24e1c33f9dae2d9579f858d6134fac704a1ed70063cb66c923"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/main.py",
+      "doc_id": "2771537b1b8e",
+      "bytes": 60982,
+      "sha256": "f264935bd8903c667cb65eade2ff01a0343b77e07e296f48a2990ff21f145ee2"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/models.py",
+      "doc_id": "4153c4a00c21",
+      "bytes": 18842,
+      "sha256": "99b88c61b65bdf32bc778575f5b4277020385cb6bde82303d09f3ffee2697ed7"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/params.py",
+      "doc_id": "ad9c5281aa37",
+      "bytes": 50290,
+      "sha256": "0a5deb667b3a6db0325386e8a46944054ed60d364a1cececa162b1a8d49a346e"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/rich_utils.py",
+      "doc_id": "146796270248",
+      "bytes": 25521,
+      "sha256": "c50f88dcdb562e93e77fdc1fa5a34aad72f0e7c345a0f8f370ce05f936cff74b"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/testing.py",
+      "doc_id": "3843548e05ff",
+      "bytes": 11086,
+      "sha256": "5aac6eb971182c3a641697785bde2e6e08d1e3f5199ff9f6b66242d13982251f"
+    },
+    {
+      "pkg": "typer",
+      "rel_path": "typer/utils.py",
+      "doc_id": "b42aa24f8346",
+      "bytes": 7599,
+      "sha256": "c272750d65c114c9f12c768c37f1c3627b712d16f2d0afabbb1eb76a89072272"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/__init__.py",
+      "doc_id": "8d92d6b88fbb",
+      "bytes": 23,
+      "sha256": "90b35d8dbf2ad4f17e9b6557068f989ab2b478c1547d8372b3493f4d5bcd987c"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/_exception_handler.py",
+      "doc_id": "8aae1dc738e9",
+      "bytes": 2374,
+      "sha256": "098778c3e19778a1dc9d270b2742022b06e4af7e34aab5bbbf990c2957061d48"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/_utils.py",
+      "doc_id": "6f7f8374bff1",
+      "bytes": 4109,
+      "sha256": "413355d540af9e719cefaa92c1ed70af338e263c375cb336644309b1d242a6f4"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/applications.py",
+      "doc_id": "3eb07c0eea72",
+      "bytes": 5763,
+      "sha256": "81887e0baf7dda5811ba4b7a67e49cbbab7ae97b321ba72e475c797f989690e9"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/authentication.py",
+      "doc_id": "44db7dbf84f5",
+      "bytes": 5341,
+      "sha256": "ac9c74c2f935c6c5627cbb3288757a3ff6f7a0085eac14575ba4245cac3700f3"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/background.py",
+      "doc_id": "00af66d27e8f",
+      "bytes": 1122,
+      "sha256": "0fe5e952915181406765e035b4783330e82e6dee8809564594e03830bd2ad53f"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/concurrency.py",
+      "doc_id": "84a35048a18a",
+      "bytes": 1701,
+      "sha256": "3e9e245d060ef39716c58ed754db7995c62f8581d4aaec8b82e09e73b84a2a83"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/config.py",
+      "doc_id": "3a9c01c97ed4",
+      "bytes": 4545,
+      "sha256": "42d5f430d22e13578d2781aeadcb9b0c422ec0c9afd8fbd19155e244fa25dcb9"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/convertors.py",
+      "doc_id": "bf131bf64751",
+      "bytes": 2304,
+      "sha256": "791b6d17f8e01c7ea93021a9eb844074d594ad39834b94e3a07aab907c12ad73"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/datastructures.py",
+      "doc_id": "e939ae940ce3",
+      "bytes": 23886,
+      "sha256": "7df0564ee8944c485ca18453f57a59b678181ce4c603ce2b537bce1cc6fd2898"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/endpoints.py",
+      "doc_id": "7bb6f72ba572",
+      "bytes": 5332,
+      "sha256": "34aea6a53dc929483e2ea70f73b15a122711cd2ef3a11261adb0b0b9c5e5b751"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/exceptions.py",
+      "doc_id": "ab4fd366ea48",
+      "bytes": 1492,
+      "sha256": "fb4b0d98d34b6b8ea0f55eb1a6ca8eaaa3f00d124ca1ee2f12a0c06c25502535"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/formparsers.py",
+      "doc_id": "59eaf7e36ef8",
+      "bytes": 11732,
+      "sha256": "6fe3b95bd253788f4001a9a462607a841d591f4001639b58994ba69468c9d0e2"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/__init__.py",
+      "doc_id": "861f6098c0ed",
+      "bytes": 1349,
+      "sha256": "04e4673a3d27d262f5396514b353cb4eed520129af4fc90410303a71bba1b8fa"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/authentication.py",
+      "doc_id": "edb28f008be9",
+      "bytes": 1800,
+      "sha256": "f914b0c09d29224accd2ffb6229f075d5076e31b52a7b39bcd1dce7d30bcc120"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/base.py",
+      "doc_id": "931c53548e89",
+      "bytes": 10734,
+      "sha256": "d054b70ac0cff44bb83b08a39c48542f25be8305c2e547a91635498c4ffc44d0"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/body_limit.py",
+      "doc_id": "a91aa67ffdbd",
+      "bytes": 4609,
+      "sha256": "2f5d84bc50bef6bc8efc0ff69e0743a6de96695930840b6a8ae24f87286ac80f"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/cors.py",
+      "doc_id": "4b0d3203afb5",
+      "bytes": 7688,
+      "sha256": "fce9d679b52dd9670f38216daacdcab159c6995cdb5256ee5162dc58d25a5c4f"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/errors.py",
+      "doc_id": "ee4ab299728e",
+      "bytes": 8126,
+      "sha256": "135e006618f26dc7d11fbd81ca2690ecc76dd00c27619aa2bfacc6b42d05d313"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/exceptions.py",
+      "doc_id": "87bccafe494b",
+      "bytes": 2784,
+      "sha256": "ece812522060c074b854c9a9696970db5b8328d0e638cccb559ad60cb0d4a96a"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/gzip.py",
+      "doc_id": "0457610aa5a3",
+      "bytes": 9319,
+      "sha256": "d8396f87b8dbb514bddc885f30f40fc094c31ec7648c7ed14fe0814180fb1159"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/httpsredirect.py",
+      "doc_id": "45523cf6519c",
+      "bytes": 1023,
+      "sha256": "7e88112b2a4cc7780ace81e026928f2084c674ac4575408402ab244479dd6414"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/opentelemetry.py",
+      "doc_id": "09a54c981d4c",
+      "bytes": 5719,
+      "sha256": "9403f7058bce8ee9ef9cf04af4671069947b305eb056660b6e973be7ee788702"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/sessions.py",
+      "doc_id": "63a71ea66d3e",
+      "bytes": 5241,
+      "sha256": "1eb1ccea4379d8f469fba034316a5ae923bf30cdc9e1a6229eff48062bc909a3"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/trustedhost.py",
+      "doc_id": "12fc69c61331",
+      "bytes": 2491,
+      "sha256": "c10f831a36a50dfa7119e50cc36022cd9d39b3cf825ba61e63903562ebad5475"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/middleware/wsgi.py",
+      "doc_id": "4c6dc2e039f7",
+      "bytes": 5582,
+      "sha256": "570be287b4fcef49172240bd7b82a2614eb91c38f5cdf87537c1597b6d35904d"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/requests.py",
+      "doc_id": "7d5cdd0c41ac",
+      "bytes": 13313,
+      "sha256": "86da15ffa9b425831728bde97a8d56f5f80156dfa701ff1aff891e0882820454"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/responses.py",
+      "doc_id": "4f65e674a6fd",
+      "bytes": 23780,
+      "sha256": "bdc555b820c2f4c433c06895c00fbf915ddc3fdd20f3388e99996b0c1d08e228"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/routing.py",
+      "doc_id": "f974056c1286",
+      "bytes": 30777,
+      "sha256": "d188bff888d4e96c9197b00daba35d50c9b0422d06a734fff436a5ae91d69753"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/schemas.py",
+      "doc_id": "505918174ce1",
+      "bytes": 5494,
+      "sha256": "7bd2a708737528157d17c325e78c02e7922d1c4e4b112e565972d5118520a2dd"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/staticfiles.py",
+      "doc_id": "57625c84cda8",
+      "bytes": 9103,
+      "sha256": "50f5551817d2f21097859e3918d88829ebf93b62a59647b3be76157fd3141624"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/status.py",
+      "doc_id": "966c562bff3b",
+      "bytes": 6430,
+      "sha256": "5d87159fe694e76d93609f012719745949dfe89ff7c814d0cfb4ea8327bc28ee"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/templating.py",
+      "doc_id": "e36747b146f2",
+      "bytes": 5447,
+      "sha256": "cbe013950acd0e82cc66ce61ac7cd00536a9102043afdc0097e6ecf01964e63c"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/testclient.py",
+      "doc_id": "aca25e5f16c4",
+      "bytes": 24035,
+      "sha256": "869a53e6511c25707432d7c91ca8cc22ea32775ac20c0fc8959ac609ad8a4d56"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/types.py",
+      "doc_id": "8607a9f7e243",
+      "bytes": 1041,
+      "sha256": "f3bc13bb0175d37e90c51b1ede62f9a8eb92f62e1af7168864ca938d8fa5befa"
+    },
+    {
+      "pkg": "starlette",
+      "rel_path": "starlette/websockets.py",
+      "doc_id": "c918a0c2439a",
+      "bytes": 8518,
+      "sha256": "99f948f4b53095ff77feeba323cc3eb58fa7a12fb375111bcda52678e5433fd7"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/__init__.py",
+      "doc_id": "02bff638708e",
+      "bytes": 1899,
+      "sha256": "b5388d6a1b097756282e567fefef4309ab94ab364a048e74535935a4a9e5f22a"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/exceptions.py",
+      "doc_id": "714c4259c497",
+      "bytes": 426,
+      "sha256": "a3d580a6957d9bff37df81cfd8bab1cdbad57cce161d5e7a0aa8ade7bb602f80"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/main.py",
+      "doc_id": "d6b3b9e867bf",
+      "bytes": 54792,
+      "sha256": "34eceb2915314cf251a3716e1ad8828f600bd77f74b927a3ba770deb5a918f67"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/__init__.py",
+      "doc_id": "d12ba043c3a5",
+      "bytes": 2518,
+      "sha256": "aa0c93d672a769f5eb2777006bae22c9bcdc18e96e1adac352305899d139c671"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/base.py",
+      "doc_id": "175cb3017340",
+      "bytes": 34133,
+      "sha256": "750cd1a4b010a930f705336f36378fff3963c7889791aa0d89b1e566ba6ccd1c"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/__init__.py",
+      "doc_id": "daded1841b2e",
+      "bytes": 1395,
+      "sha256": "03d96e9ebd20cd9a1d84956699bd60c4eb8bc81043541f2310c18d0c3d12c629"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/aws.py",
+      "doc_id": "b088bb03d8af",
+      "bytes": 5328,
+      "sha256": "6d23e9b172729b36a4437309f885943c12c48f3ba2bd083c2c278c411da19d68"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/azure.py",
+      "doc_id": "b9fcbb2c7c20",
+      "bytes": 9847,
+      "sha256": "de754e882b82a734e4e9cdfbcbae265f7e8c4d9e2200faaa82f74fe915bd0130"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/cli.py",
+      "doc_id": "2a3ef48750ac",
+      "bytes": 92254,
+      "sha256": "5026f5553d5fe8fe50cd9927958c1780d07aa578193f91b62300eb23a0e6dc41"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/dotenv.py",
+      "doc_id": "66dfd0ee2d8b",
+      "bytes": 9235,
+      "sha256": "d23065c51ec1e9c64cd8d6458c3c1b0b1c6cd2574ad8120a8d7a80c477a8f7c7"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/env.py",
+      "doc_id": "361413017147",
+      "bytes": 18474,
+      "sha256": "0c5bc7cb890c4c2ab1b1a798d3dde7bacf095547f8af312d4950861cb4acf788"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/gcp.py",
+      "doc_id": "2225fdeeabf7",
+      "bytes": 15997,
+      "sha256": "31701ec7038c2e440d81b8e9700aa05dd9656144013b943e0efdbe82b8f703ba"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/json.py",
+      "doc_id": "e741d683bccc",
+      "bytes": 2357,
+      "sha256": "b0ee4d6968086b6676c1c4762878f79986f1b51bce43de63d5e94fdda248e6ab"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/nested_secrets.py",
+      "doc_id": "f0d54ccc3db3",
+      "bytes": 10897,
+      "sha256": "cc2f9b9dde77893afe56bcc9b9d606a888326a6cdd7f09db4013537333986606"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/pyproject.py",
+      "doc_id": "c81a2e71b95d",
+      "bytes": 2154,
+      "sha256": "05c5b9e3bfb621e18ddce6fb3f137f6c89b460a1472e1c65007f996d1a952441"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/secrets.py",
+      "doc_id": "67a773c56ce8",
+      "bytes": 6443,
+      "sha256": "153665db9d8f0f0ffb12c8c13df23eb17ae96ca99b3372aa637facdaf9c19c32"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/toml.py",
+      "doc_id": "f65e23d28ae9",
+      "bytes": 2358,
+      "sha256": "d207fa16efca360fe7a0e063ebd05cf59c761ab91c92fb645b3ad5c7fcc01718"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/providers/yaml.py",
+      "doc_id": "3bc12a6409b4",
+      "bytes": 5963,
+      "sha256": "75a5569b2af8f78867fd8e0f39251133e2b6ff1c1125d2e54550b68874603488"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/types.py",
+      "doc_id": "c1e03cac78dc",
+      "bytes": 2552,
+      "sha256": "074b5c42acc64bd4a0bcf99f4cc1eb2d95c20599cfa02d97700569a74cdb194b"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/sources/utils.py",
+      "doc_id": "b51b28f19894",
+      "bytes": 20894,
+      "sha256": "212e13b3c59c93f2199b7b538db1f49bbc9dbcc2fd60ae3ad91b69459b621be6"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/utils.py",
+      "doc_id": "e0fd650be4a8",
+      "bytes": 1347,
+      "sha256": "a40850eb5740c531c66c9a83d09d318cfd8048e686af498aa88edc36c2c23291"
+    },
+    {
+      "pkg": "pydantic_settings",
+      "rel_path": "pydantic_settings/version.py",
+      "doc_id": "4642465120e5",
+      "bytes": 19,
+      "sha256": "9f1c53eaa3f10ada1ce07df096ee78602225a089b19e7bbf847afde2a55a3956"
+    }
+  ]
+}

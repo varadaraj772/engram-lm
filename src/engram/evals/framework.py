@@ -39,6 +39,7 @@ class EvalCase(BaseModel):
     id: str
     question: str
     expected_answer: str
+    expected_answers: list[str] = Field(default_factory=list)
     category: EvalCategory = "direct"
     expected_abstention: bool = False
     provenance: Literal["automatic", "manual_verified"] = "manual_verified"
@@ -255,12 +256,20 @@ class IndexedChunk:
     text: str
 
 
-def build_chunks_from_corpus(corpus_dir: Path) -> list[IndexedChunk]:
+def build_chunks_from_corpus(
+    corpus_dir: Path,
+    chunk_size_chars: int = 3200,
+    overlap_chars: int = 320,
+) -> list[IndexedChunk]:
     """Load and chunk all supported files from `corpus_dir`."""
     docs: list[CorpusDocument] = load_corpus(corpus_dir)
     out: list[IndexedChunk] = []
     for doc in docs:
-        for ch in chunk_document(doc):
+        for ch in chunk_document(
+            doc,
+            chunk_size_chars=chunk_size_chars,
+            overlap_chars=overlap_chars,
+        ):
             out.append(IndexedChunk(doc_id=doc.doc_id, title=doc.title, text=ch.content))
     return out
 
@@ -513,6 +522,25 @@ def safe_answer_grader(
         if not negated_or_hedged:
             return True
     return False
+
+
+def grade_case_facts(
+    case: EvalCase,
+    pred_text: str,
+    abstained: bool,
+) -> tuple[bool, int, int]:
+    """Grade multi-fact cases per sub-fact, returning (all_matched, matched_count, total_facts)."""
+    if case.expected_abstention or not case.expected_answers:
+        ok = safe_answer_grader(case, pred_text, abstained)
+        return ok, (1 if ok else 0), 1
+
+    matched = 0
+    for sub_ans in case.expected_answers:
+        sub_case = case.model_copy(update={"expected_answer": sub_ans})
+        if safe_answer_grader(sub_case, pred_text, abstained):
+            matched += 1
+    total = len(case.expected_answers)
+    return matched == total, matched, total
 
 
 def default_answer_grader(

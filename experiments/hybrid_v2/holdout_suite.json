@@ -1,0 +1,166 @@
+{
+  "name": "borealis_holdout_20q",
+  "corpus_dir": "examples/eval_corpus_v2",
+  "cases": [
+    {
+      "id": "h_mh_01",
+      "question": "What NVMe storage capacity per node is installed in the cluster led by Lukas Weber?",
+      "expected_answer": "42 TB",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_mh_02",
+      "question": "Which workload runs on the cluster where Haruto Sato's team applied hotfix v4.2.4?",
+      "expected_answer": "Real-Time Bidding",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_mh_03",
+      "question": "What ingestion rate in rows per second is handled by the cluster Maya Patel leads?",
+      "expected_answer": "1.8 million rows per second",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_mh_04",
+      "question": "Which session flag is required for cross-border queries on tables pinned to Lukas Weber's cluster?",
+      "expected_answer": "ALLOW_CROSS_REGION_READ",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_mh_05",
+      "question": "What background compaction thread cap was set in the patch applied for INC-2024-114?",
+      "expected_answer": "4 threads per node",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_mh_06",
+      "question": "In which city did the VP of Infrastructure's distributed SQL engine launch in 2024?",
+      "expected_answer": "Frankfurt",
+      "category": "multi_hop",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_01",
+      "question": "Which consensus protocol does Borealis v4.2 use (unlike Polaris v2's Paxos)?",
+      "expected_answer": "Multi-Raft",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_02",
+      "question": "What default heartbeat interval does Borealis v4.2 use, as opposed to Polaris v2's 500 ms?",
+      "expected_answer": "150 ms",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_03",
+      "question": "Which TCP port terminates Borealis v4.2 client SQL connections rather than Polaris v2's port 5432?",
+      "expected_answer": "26257",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_04",
+      "question": "For production tenants rather than 14-day staging environments, how many days are archival snapshots retained?",
+      "expected_answer": "90 days",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_05",
+      "question": "What is the internal Raft replication TCP port on Borealis v4.2 (distinct from client SQL port 26257 and Polaris 5432)?",
+      "expected_answer": "26258",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_dis_06",
+      "question": "Which compression checksum algorithm pairs with Zstandard on Borealis SSTable blocks (unlike retired Polaris v2)?",
+      "expected_answer": "xxHash64",
+      "category": "distractor",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_cf_01",
+      "question": "What is the work_mem_limit for Borealis hash joins, and what is the linear memory bound for Wasm UDFs?",
+      "expected_answer": "512 MB and 16 MB",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_cf_02",
+      "question": "What HTTP port exposes Borealis Prometheus metrics, and what is the JWT TTL for enterprise OIDC SSO?",
+      "expected_answer": "8080 and 15-minute",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_cf_03",
+      "question": "What is the default MVCC TTL in seconds, and what is the mixed-version rolling upgrade window cap in hours?",
+      "expected_answer": "14,400 seconds and 72 hours",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_cf_04",
+      "question": "What is the backfill rate limit for online schema migrations, and what is the bulk SSTable transfer throttle during peak hours?",
+      "expected_answer": "64 MB/s and 400 MB/s",
+      "category": "cross_file",
+      "expected_abstention": false,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_un_01",
+      "question": "What is the maximum number of Raft voters allowed per Borealis tablet range?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_un_02",
+      "question": "Which Linux kernel version is required on eu-central-1 bare-metal nodes?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_un_03",
+      "question": "What is the exact annual AWS bill for GlacierVault archival storage?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified"
+    },
+    {
+      "id": "h_un_04",
+      "question": "Which programming language is PgCat-Borealis written in?",
+      "expected_answer": "NOT_IN_CORPUS",
+      "category": "unanswerable",
+      "expected_abstention": true,
+      "provenance": "manual_verified"
+    }
+  ]
+}

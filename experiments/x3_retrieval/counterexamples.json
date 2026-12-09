@@ -1,0 +1,54 @@
+{
+  "name": "polaris_borealis_counterexamples_6q",
+  "corpus_dir": "examples/eval_corpus_v2",
+  "cases": [
+    {
+      "id": "ce_pol_01",
+      "question": "Which compression codec did retired Polaris v2 use (unlike Borealis v4.2's Zstandard)?",
+      "expected_answer": "LZ4",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["403dd1bfe5f2"]
+    },
+    {
+      "id": "ce_pol_02",
+      "question": "In which city was retired Polaris v2 deployed before its 2023 retirement?",
+      "expected_answer": "Dublin",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["403dd1bfe5f2"]
+    },
+    {
+      "id": "ce_pol_03",
+      "question": "Which TCP port did Polaris v2 use (as opposed to Borealis v4.2's port 26257)?",
+      "expected_answer": "5432",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["403dd1bfe5f2"]
+    },
+    {
+      "id": "ce_bor_01",
+      "question": "Which TCP port terminates Borealis v4.2 client SQL connections (distinct from Polaris v2's port 5432)?",
+      "expected_answer": "26257",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["53f502f85a98"]
+    },
+    {
+      "id": "ce_bor_02",
+      "question": "Which storage checksum algorithm does Borealis v4.2 use on SSTable blocks (rather than Polaris v2's B-Trees)?",
+      "expected_answer": "xxHash64",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["7adb4c5d7046"]
+    },
+    {
+      "id": "ce_bor_03",
+      "question": "Which heartbeat interval does Borealis v4.2 Multi-Raft use instead of Polaris v2's 500 ms?",
+      "expected_answer": "150 ms",
+      "category": "distractor",
+      "expected_abstention": false,
+      "relevant_doc_ids": ["f0f813f20bd3"]
+    }
+  ]
+}
