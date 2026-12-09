@@ -1,0 +1,306 @@
+{
+  "corpus": {
+    "anyio": "4.16.0",
+    "pypdf": "7.2.0"
+  },
+  "file_count": 102,
+  "chunk_count": 3003,
+  "timing_ms": {
+    "ast": 1076.78,
+    "lex_index": 2282.85,
+    "dense_cold_index": 39399.06
+  },
+  "rss_mb": {
+    "before": 97.67,
+    "peak_loaded": 1045.38,
+    "post_unload": 1046.17
+  },
+  "lifecycle_test": {
+    "cold_3files_ms": 5.32,
+    "incremental_4ops_ms": 3.3,
+    "reused_via_hash": 1,
+    "re_encoded": 2,
+    "final_keys": [
+      "alpha.py",
+      "delta.py",
+      "gamma_renamed.py"
+    ]
+  },
+  "variants": [
+    {
+      "name": "dual_ast",
+      "recall_at_5": 0.925,
+      "recall_at_8": 0.975,
+      "mrr": 0.6417,
+      "ndcg_at_8": 0.7259,
+      "mean_query_ms": 3.672,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.6875
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.625
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.5417
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_8": 0.9375,
+          "mrr": 0.6771
+        }
+      },
+      "by_pkg": {
+        "anyio": {
+          "count": 20,
+          "recall_at_5": 0.85,
+          "recall_at_8": 0.95,
+          "mrr": 0.55
+        },
+        "pypdf": {
+          "count": 20,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7333
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_an_01",
+          "pkg": "anyio",
+          "category": "nl_no_symbol",
+          "question": "How does anyio run synchronous blocking functions in a worker thread pool without blocking the event loop?",
+          "expected_docs": [
+            "4e1cd5e7e4cb"
+          ],
+          "top3": [
+            {
+              "doc_id": "04820bc7b3b7",
+              "title": "_exceptions",
+              "score": 0.9848
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.9564
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.8919
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three_way_rrf_ast",
+      "recall_at_5": 0.95,
+      "recall_at_8": 0.975,
+      "mrr": 0.7008,
+      "ndcg_at_8": 0.7702,
+      "mean_query_ms": 7.121,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.775
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.6979
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.5521
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_8": 0.9375,
+          "mrr": 0.7396
+        }
+      },
+      "by_pkg": {
+        "anyio": {
+          "count": 20,
+          "recall_at_5": 0.9,
+          "recall_at_8": 0.95,
+          "mrr": 0.6725
+        },
+        "pypdf": {
+          "count": 20,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7292
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_an_01",
+          "pkg": "anyio",
+          "category": "nl_no_symbol",
+          "question": "How does anyio run synchronous blocking functions in a worker thread pool without blocking the event loop?",
+          "expected_docs": [
+            "4e1cd5e7e4cb"
+          ],
+          "top3": [
+            {
+              "doc_id": "04820bc7b3b7",
+              "title": "_exceptions",
+              "score": 0.0394
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.0371
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.0365
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "semantic_fallback_ast",
+      "recall_at_5": 0.925,
+      "recall_at_8": 0.975,
+      "mrr": 0.6417,
+      "ndcg_at_8": 0.7259,
+      "mean_query_ms": 6.321,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.6875
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.625
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.5417
+        },
+        "nl_no_symbol": {
+          "count": 16,
+          "recall_at_5": 0.9375,
+          "recall_at_8": 0.9375,
+          "mrr": 0.6771
+        }
+      },
+      "by_pkg": {
+        "anyio": {
+          "count": 20,
+          "recall_at_5": 0.85,
+          "recall_at_8": 0.95,
+          "mrr": 0.55
+        },
+        "pypdf": {
+          "count": 20,
+          "recall_at_5": 1.0,
+          "recall_at_8": 1.0,
+          "mrr": 0.7333
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_an_01",
+          "pkg": "anyio",
+          "category": "nl_no_symbol",
+          "question": "How does anyio run synchronous blocking functions in a worker thread pool without blocking the event loop?",
+          "expected_docs": [
+            "4e1cd5e7e4cb"
+          ],
+          "top3": [
+            {
+              "doc_id": "04820bc7b3b7",
+              "title": "_exceptions",
+              "score": 0.9848
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.9564
+            },
+            {
+              "doc_id": "5a88d5cf18ce",
+              "title": "from_thread",
+              "score": 0.8919
+            }
+          ]
+        }
+      ],
+      "fallback_triggers": 0
+    }
+  ],
+  "diff_3way_vs_base": {
+    "gains": [],
+    "regressions": []
+  },
+  "diff_fallback_vs_base": {
+    "gains": [],
+    "regressions": []
+  },
+  "no_gold_calibration": {
+    "bm25_raw": {
+      "cal_auroc": 1.0,
+      "cal_best_f1": 1.0,
+      "frozen_threshold": 9.8725,
+      "test_auroc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_precision": 1.0,
+      "test_recall_tpr": 1.0,
+      "test_f1": 1.0,
+      "test_fpr": 0.0,
+      "test_false_accepts": []
+    },
+    "dual_bm25_raw": {
+      "cal_auroc": 1.0,
+      "cal_best_f1": 1.0,
+      "frozen_threshold": 24.4069,
+      "test_auroc": 1.0,
+      "test_pr_auc": 1.0,
+      "test_precision": 1.0,
+      "test_recall_tpr": 0.9667,
+      "test_f1": 0.9831,
+      "test_fpr": 0.0,
+      "test_false_accepts": []
+    },
+    "dense_bge_cosine": {
+      "cal_auroc": 0.9625,
+      "cal_best_f1": 0.9474,
+      "frozen_threshold": 0.7448,
+      "test_auroc": 0.9417,
+      "test_pr_auc": 0.9806,
+      "test_precision": 1.0,
+      "test_recall_tpr": 0.8333,
+      "test_f1": 0.9091,
+      "test_fpr": 0.0,
+      "test_false_accepts": []
+    }
+  }
+}

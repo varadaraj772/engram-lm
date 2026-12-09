@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import shutil
 from collections.abc import Coroutine
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Literal, TypeVar
 
 import httpx
 import typer
 import uvicorn
-from openai import APIConnectionError, AsyncOpenAI
+from openai import APIConnectionError, APIError, AsyncOpenAI
 from rich.console import Console
 from rich.panel import Panel
+from rich.table import Table
 from rich.tree import Tree
 
 from engram.config import EngramSettings, get_settings
@@ -29,6 +32,16 @@ from engram.protocol.engine import InterrogationEngine, InterrogationResult, QAP
 from engram.protocol.memory_client import LocalMemoryClient, MemoryModelClient
 from engram.protocol.router import CartridgeRouter
 from engram.resources import ResourceGuardError, preflight_check
+from engram.retrieval import (
+    CodeRetriever,
+    GroundedAnswer,
+    IndexStore,
+    MalformedLLMResponseError,
+    OnnxBgeEncoder,
+    SearchOutput,
+    SemanticUnavailableError,
+    answer_grounded_query,
+)
 from engram.server.app import create_app
 from engram.shared_mlx import SharedMLXHandle, get_shared_mlx_handle
 from engram.synth.pipeline import ReflectionSynthesizer
@@ -320,31 +333,202 @@ def train(
     )
 
 
+def _unload_encoder(encoder: OnnxBgeEncoder | None) -> None:
+    if encoder is not None:
+        encoder.unload()
+
+
+def _exit_with_error(title: str, message: str, json_out: bool = False) -> None:
+    if json_out:
+        typer.echo(json.dumps({"error": title, "detail": message}, indent=2))
+    else:
+        console.print(Panel(message, title=title, border_style="red"))
+    raise typer.Exit(code=1)
+
+
+@app.command()
+def index(
+    corpus_dir: Path = typer.Argument(..., help="Directory containing code or document files to index"),
+    out: Path | None = typer.Option(
+        None,
+        "--out",
+        help="Destination persistent index directory (defaults to ENGRAM_INDEX_DIR / artifacts/index)",
+    ),
+    semantic: bool = typer.Option(
+        False,
+        "--semantic",
+        help="Also compute and cache BGE-small ONNX semantic embeddings",
+    ),
+    json_out: bool = typer.Option(False, "--json", help="Emit machine-readable JSON output"),
+) -> None:
+    """Build a crash-safe persistent retrieval index without requiring an LLM."""
+    settings = get_settings()
+    index_dir = out or settings.index_dir
+    encoder = OnnxBgeEncoder() if semantic else None
+    try:
+        store = IndexStore(index_dir)
+        loaded, summary = store.build_or_sync(corpus_dir, semantic_encoder=encoder)
+    except (FileNotFoundError, SemanticUnavailableError, ValueError) as exc:
+        _exit_with_error("Index Error", str(exc), json_out=json_out)
+    finally:
+        _unload_encoder(encoder)
+
+    if json_out:
+        payload = {
+            "index_dir": str(index_dir),
+            "generation_id": loaded.generation_id,
+            "semantic_enabled": semantic,
+            "summary": asdict(summary),
+        }
+        typer.echo(json.dumps(payload, indent=2))
+        return
+
+    console.print(
+        Panel(
+            f"Index directory: [bold]{index_dir}[/bold]\n"
+            f"Generation: [bold]{loaded.generation_id}[/bold]\n"
+            f"Files: [bold]{summary.total_files}[/bold] | Chunks: [bold]{summary.total_chunks}[/bold]\n"
+            f"Added: {summary.added} | Modified: {summary.modified} | "
+            f"Renamed: {summary.renamed} | Deleted: {summary.deleted}\n"
+            f"Semantic cache: {'enabled' if semantic else 'disabled'}",
+            title="Index Complete",
+            border_style="green",
+        )
+    )
+
+
+@app.command()
+def search(
+    query: str = typer.Argument(..., help="Query string to search against the persistent index"),
+    index_dir: Path | None = typer.Option(
+        None,
+        "--index",
+        help="Persistent index directory (defaults to ENGRAM_INDEX_DIR / artifacts/index)",
+    ),
+    top_k: int = typer.Option(8, "--top-k", min=1, help="Maximum number of ranked chunks to return"),
+    semantic: bool = typer.Option(
+        False,
+        "--semantic",
+        help="Enable optional BGE-small ONNX three-way RRF retrieval",
+    ),
+    json_out: bool = typer.Option(False, "--json", help="Emit machine-readable JSON output"),
+) -> None:
+    """Search a persistent retrieval index without an LLM or MLX."""
+    settings = get_settings()
+    target_index = index_dir or settings.index_dir
+    store = IndexStore(target_index)
+    try:
+        loaded = store.load()
+    except (FileNotFoundError, ValueError) as exc:
+        _exit_with_error("Index Load Error", str(exc), json_out=json_out)
+
+    encoder = OnnxBgeEncoder() if semantic and loaded.chunks else None
+    try:
+        retriever = CodeRetriever.from_loaded_index(
+            loaded,
+            semantic_encoder=encoder,
+            store=store if semantic else None,
+        )
+        res = retriever.search(query, top_k=top_k)
+    except (SemanticUnavailableError, ValueError) as exc:
+        _exit_with_error("Search Error", str(exc), json_out=json_out)
+    finally:
+        _unload_encoder(encoder)
+
+    output = SearchOutput(
+        query=res.query,
+        index_dir=str(target_index),
+        generation_id=loaded.generation_id,
+        semantic_enabled=semantic,
+        bm25_raw_top1=res.bm25_raw_top1,
+        abstention_recommended=res.abstention_recommended,
+        hits=res.hits,
+    )
+    if json_out:
+        typer.echo(output.model_dump_json(indent=2))
+        return
+
+    if not output.hits:
+        console.print(
+            Panel(
+                f"No results found in {target_index} (bm25_raw_top1={output.bm25_raw_top1}, "
+                f"abstention_recommended={output.abstention_recommended}).",
+                title="Search Results",
+                border_style="yellow",
+            )
+        )
+        return
+
+    table = Table(title=f"Search Results (bm25_raw_top1={output.bm25_raw_top1:.2f}, abstain={output.abstention_recommended})")
+    table.add_column("#", justify="right")
+    table.add_column("Title")
+    table.add_column("Doc ID")
+    table.add_column("Score", justify="right")
+    table.add_column("AST")
+    table.add_column("Snippet")
+    for rank, hit in enumerate(output.hits, start=1):
+        snippet = " ".join(hit.text.split())[:100]
+        table.add_row(
+            str(rank),
+            hit.title,
+            hit.doc_id,
+            f"{hit.score:.4f}",
+            "yes" if hit.ast_injected else "",
+            snippet,
+        )
+    console.print(table)
+
+
 @app.command()
 def ask(
-    question: str = typer.Argument(..., help="Multi-hop question to ask MEM via frozen EM"),
+    question: str = typer.Argument(..., help="Question to answer via grounded index retrieval or legacy MEM adapter"),
+    index_dir: Path | None = typer.Option(
+        None,
+        "--index",
+        help="Persistent retrieval index directory for grounded one-shot QA",
+    ),
+    top_k: int = typer.Option(8, "--top-k", min=1, help="Number of retrieved chunks for grounded QA"),
+    semantic: bool = typer.Option(
+        False,
+        "--semantic",
+        help="Enable optional BGE-small ONNX three-way RRF retrieval",
+    ),
+    json_out: bool = typer.Option(False, "--json", help="Emit machine-readable JSON output"),
     adapter: Path = typer.Option(
-        Path("artifacts/adapters/demo"), "--adapter", help="Path to MEM adapter directory"
+        Path("artifacts/adapters/demo"), "--adapter", help="[Legacy] Path to MEM adapter directory"
     ),
     adapters_dir: Path | None = typer.Option(
-        None, "--adapters-dir", help="Directory of multiple MEM cartridges for auto-routing"
+        None, "--adapters-dir", help="[Legacy] Directory of multiple MEM cartridges for auto-routing"
     ),
-    trace: bool = typer.Option(False, "--trace", help="Display 3-stage interrogation trace"),
+    trace: bool = typer.Option(False, "--trace", help="[Legacy] Display 3-stage interrogation trace"),
     adversarial: bool = typer.Option(
-        False, "--adversarial", help="Run adversarial corroboration trap probes"
+        False, "--adversarial", help="[Legacy] Run adversarial corroboration trap probes"
     ),
     depth: Literal["fast", "standard", "deep"] = typer.Option(
-        "standard", "--depth", help="Interrogation depth: fast, standard, or deep"
+        "standard", "--depth", help="[Legacy] Interrogation depth: fast, standard, or deep"
     ),
     local: bool = typer.Option(
-        False, "--local", help="Use local Apple Silicon MLX/Torch model for EM"
+        False, "--local", help="Use local Apple Silicon MLX/Torch model for synthesis / EM"
     ),
     force_memory: bool = typer.Option(
         False, "--force-memory", help="Bypass preflight unified-memory guardrail"
     ),
 ) -> None:
-    """Interrogate MEM through the frozen Executive Model over the 3-stage protocol."""
+    """Answer a question using grounded retrieval (`--index`) or legacy MEM interrogation (`--adapter`)."""
     settings = get_settings()
+    if index_dir is not None:
+        _ask_indexed(
+            question=question,
+            index_dir=index_dir,
+            top_k=top_k,
+            semantic=semantic,
+            json_out=json_out,
+            local=local,
+            force_memory=force_memory,
+            settings=settings,
+        )
+        return
+
     base_url, _, _ = _effective_em_config(settings, local=local)
     if base_url.strip().lower() == "local":
         _guard_memory("ask --local", estimated_gb=5.0, force_memory=force_memory)
@@ -358,13 +542,147 @@ def ask(
     console.print(Panel(result.answer, title="Engram Answer", border_style="green"))
 
 
+def _ask_indexed(
+    *,
+    question: str,
+    index_dir: Path,
+    top_k: int,
+    semantic: bool,
+    json_out: bool,
+    local: bool,
+    force_memory: bool,
+    settings: EngramSettings,
+) -> None:
+    store = IndexStore(index_dir)
+    try:
+        loaded = store.load()
+    except (FileNotFoundError, ValueError) as exc:
+        _exit_with_error("Index Load Error", str(exc), json_out=json_out)
+
+    encoder = OnnxBgeEncoder() if semantic and loaded.chunks else None
+    try:
+        retriever = CodeRetriever.from_loaded_index(
+            loaded,
+            semantic_encoder=encoder,
+            store=store if semantic else None,
+        )
+        retrieval_res = retriever.search(question, top_k=top_k)
+    except (SemanticUnavailableError, ValueError) as exc:
+        _exit_with_error("Retrieval Error", str(exc), json_out=json_out)
+    finally:
+        _unload_encoder(encoder)
+
+    base_url, api_key, model = _effective_em_config(settings, local=local)
+    if not loaded.chunks or retrieval_res.abstention_recommended or not retrieval_res.hits:
+        grounded = GroundedAnswer(
+            query=question,
+            answer="NOT_IN_CORPUS",
+            abstained=True,
+            bm25_raw_top1=retrieval_res.bm25_raw_top1,
+            semantic_enabled=semantic,
+            generation_id=loaded.generation_id,
+            model=model,
+            citations=[],
+            hits=retrieval_res.hits,
+        )
+        _emit_grounded_answer(grounded, json_out=json_out)
+        return
+
+    is_local = base_url.strip().lower() == "local"
+    if is_local:
+        _guard_memory("ask --index --local", estimated_gb=4.0, force_memory=force_memory)
+        chat_client: Any = LocalChatClient(model=model, max_tokens=512)
+    else:
+        chat_client = AsyncOpenAI(base_url=base_url, api_key=api_key)
+
+    # Reuse already-retrieved `retrieval_res` when semantic=True so ONNX is not reloaded.
+    async def _run_with_precomputed() -> GroundedAnswer:
+        if not semantic:
+            return await answer_grounded_query(
+                query=question,
+                loaded=loaded,
+                retriever=retriever,
+                chat_client=chat_client,
+                model=model,
+                top_k=top_k,
+            )
+        from engram.retrieval.qa import build_grounded_messages, parse_grounded_llm_response
+
+        messages = build_grounded_messages(question, retrieval_res.hits)
+        response = await chat_client.chat.completions.create(
+            model=model,
+            messages=messages,
+            temperature=0.0,
+            max_tokens=512,
+        )
+        choices = getattr(response, "choices", None)
+        if not choices:
+            raise MalformedLLMResponseError("LLM returned no completion choices.")
+        message = getattr(choices[0], "message", None)
+        content = getattr(message, "content", None)
+        if not isinstance(content, str):
+            raise MalformedLLMResponseError("LLM completion message content is missing or non-text.")
+        answer, citations, abstained = parse_grounded_llm_response(content, retrieval_res.hits)
+        return GroundedAnswer(
+            query=question,
+            answer=answer,
+            abstained=abstained,
+            bm25_raw_top1=retrieval_res.bm25_raw_top1,
+            semantic_enabled=True,
+            generation_id=loaded.generation_id,
+            model=model,
+            citations=citations,
+            hits=retrieval_res.hits,
+        )
+
+    try:
+        if is_local:
+            grounded = asyncio.run(_run_with_precomputed())
+        else:
+            grounded = _run_with_connection_hint(_run_with_precomputed(), base_url=base_url)
+    except (ImportError, FileNotFoundError, OSError) as exc:
+        _exit_with_error("Local Model Error", str(exc), json_out=json_out)
+    except (APIError, MalformedLLMResponseError) as exc:
+        _exit_with_error("Synthesis Error", str(exc), json_out=json_out)
+
+    _emit_grounded_answer(grounded, json_out=json_out)
+
+
+def _emit_grounded_answer(grounded: GroundedAnswer, json_out: bool) -> None:
+    if json_out:
+        typer.echo(grounded.model_dump_json(indent=2))
+        return
+
+    if grounded.abstained:
+        console.print(
+            Panel(
+                f"NOT_IN_CORPUS (bm25_raw_top1={grounded.bm25_raw_top1:.2f})",
+                title="Engram Answer (Abstained)",
+                border_style="yellow",
+            )
+        )
+        return
+
+    cite_lines = "\n".join(
+        f"  [{c.ref}] {c.title} (doc_id={c.doc_id}, chunk={c.chunk_index}, score={c.score:.4f})"
+        for c in grounded.citations
+    )
+    body = grounded.answer
+    if cite_lines:
+        body = f"{body}\n\n[bold]Sources:[/bold]\n{cite_lines}"
+    console.print(Panel(body, title="Engram Grounded Answer", border_style="green"))
+
+
 @app.command()
 def serve(
-    adapter: Path = typer.Option(
-        Path("artifacts/adapters/demo"), "--adapter", help="Path to MEM adapter directory"
+    index_dir: Path | None = typer.Option(
+        None, "--index", help="Default persistent retrieval index directory for /v1/search and /v1/ask"
+    ),
+    adapter: Path | None = typer.Option(
+        None, "--adapter", help="[Legacy] Path to MEM adapter directory"
     ),
     adapters_dir: Path | None = typer.Option(
-        None, "--adapters-dir", help="Directory of multiple MEM cartridges for hot-swappable routing"
+        None, "--adapters-dir", help="[Legacy] Directory of multiple MEM cartridges for hot-swappable routing"
     ),
     host: str = typer.Option("127.0.0.1", "--host", help="Bind host"),
     port: int = typer.Option(8000, "--port", help="Bind port"),
@@ -372,9 +690,19 @@ def serve(
         False, "--local", help="Use local Apple Silicon MLX/Torch model for EM"
     ),
 ) -> None:
-    """Start the OpenAI-compatible FastAPI server for engram-lm."""
-    engine = _build_engine(adapter, local=local, adapters_dir=adapters_dir)
-    fastapi_app = create_app(engine)
+    """Start the FastAPI server for retrieval-first QA and optional legacy MEM interrogation."""
+    engine: InterrogationEngine | None = None
+    if adapter is not None or adapters_dir is not None:
+        engine = _build_engine(
+            adapter or Path("artifacts/adapters/demo"),
+            local=local,
+            adapters_dir=adapters_dir,
+        )
+    elif index_dir is None:
+        default_adapter = Path("artifacts/adapters/demo")
+        if (default_adapter / "manifest.json").exists():
+            engine = _build_engine(default_adapter, local=local)
+    fastapi_app = create_app(engine=engine, default_index_dir=index_dir)
     uvicorn.run(fastapi_app, host=host, port=port)
 
 
@@ -523,21 +851,61 @@ def inspect(
 @app.command()
 def sync(
     corpus_dir: Path = typer.Argument(..., help="Corpus directory to incrementally sync"),
+    index_dir: Path | None = typer.Option(
+        None, "--index", help="Persistent retrieval index directory to incrementally sync"
+    ),
+    semantic: bool = typer.Option(
+        False, "--semantic", help="Update optional BGE-small ONNX semantic cache during index sync"
+    ),
+    json_out: bool = typer.Option(False, "--json", help="Emit machine-readable JSON output"),
     adapter: Path = typer.Option(
-        Path("artifacts/adapters/demo"), "--adapter", help="Existing MEM adapter directory"
+        Path("artifacts/adapters/demo"), "--adapter", help="[Legacy] Existing MEM adapter directory"
     ),
     local: bool = typer.Option(
-        False, "--local", help="Use local Apple Silicon MLX/Torch model for synthesis"
+        False, "--local", help="[Legacy] Use local Apple Silicon MLX/Torch model for synthesis"
     ),
-    delta_iters: int = typer.Option(80, "--iters", help="MLX delta training iterations"),
+    delta_iters: int = typer.Option(80, "--iters", help="[Legacy] MLX delta training iterations"),
     alpha: float | None = typer.Option(
-        None, "--alpha", help="Optional SLERP merge weight (defaults to sample-proportional alpha)"
+        None, "--alpha", help="[Legacy] Optional SLERP merge weight"
     ),
     force_memory: bool = typer.Option(
-        False, "--force-memory", help="Bypass preflight unified-memory guardrail"
+        False, "--force-memory", help="[Legacy] Bypass preflight unified-memory guardrail"
     ),
 ) -> None:
-    """Incrementally update an existing MEM adapter from newly added or modified files."""
+    """Incrementally sync a persistent retrieval index (`--index`) or legacy MEM adapter (`--adapter`)."""
+    if index_dir is not None:
+        encoder = OnnxBgeEncoder() if semantic else None
+        try:
+            store = IndexStore(index_dir)
+            loaded, summary = store.build_or_sync(corpus_dir, semantic_encoder=encoder)
+        except (FileNotFoundError, SemanticUnavailableError, ValueError) as exc:
+            _exit_with_error("Sync Error", str(exc), json_out=json_out)
+        finally:
+            _unload_encoder(encoder)
+
+        if json_out:
+            payload = {
+                "index_dir": str(index_dir),
+                "generation_id": loaded.generation_id,
+                "semantic_enabled": semantic,
+                "summary": asdict(summary),
+            }
+            typer.echo(json.dumps(payload, indent=2))
+            return
+
+        console.print(
+            Panel(
+                f"Index directory: [bold]{index_dir}[/bold]\n"
+                f"Generation: [bold]{loaded.generation_id}[/bold]\n"
+                f"Unchanged: {summary.unchanged} | Added: {summary.added} | "
+                f"Modified: {summary.modified} | Renamed: {summary.renamed} | Deleted: {summary.deleted}\n"
+                f"Totals: {summary.total_files} files, {summary.total_chunks} chunks",
+                title="Index Sync Complete",
+                border_style="green",
+            )
+        )
+        return
+
     manifest_path = adapter / "manifest.json"
     if not manifest_path.exists():
         console.print(f"[red]Adapter manifest not found:[/red] {manifest_path}")

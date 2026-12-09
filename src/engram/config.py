@@ -28,6 +28,9 @@ class EngramSettings(BaseSettings):
     synth_api_key: str = Field(default="", alias="SYNTH_API_KEY")
     synth_model: str = Field(default="", alias="SYNTH_MODEL")
 
+    # Retrieval index directory
+    index_dir: Path = Field(default=Path("artifacts/index"), alias="ENGRAM_INDEX_DIR")
+
     # Memory Model (MEM) — local parametric LoRA model
     mem_base_model: str = Field(default="Qwen/Qwen2.5-1.5B-Instruct", alias="MEM_BASE_MODEL")
     mem_backend: Literal["mlx", "torch"] = Field(default="mlx", alias="MEM_BACKEND")

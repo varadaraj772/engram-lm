@@ -4,13 +4,28 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any, Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
+from openai import APIConnectionError, APIError, AsyncOpenAI
 from pydantic import BaseModel, Field
 
+from engram.config import get_settings
+from engram.local_llm import LocalChatClient
 from engram.protocol.engine import InterrogationEngine, InterrogationResult
+from engram.retrieval import (
+    GroundedAnswer,
+    MalformedLLMResponseError,
+    SearchOutput,
+    SemanticUnavailableError,
+    run_index_ask,
+    run_index_search,
+)
 
 PLAYGROUND_HTML = """<!DOCTYPE html>
 <html lang="en">
@@ -116,10 +131,23 @@ PLAYGROUND_HTML = """<!DOCTYPE html>
 <body>
   <main>
     <header>
-      <h1>engram-lm - Detective Trace Playground</h1>
-      <p class="subtitle">Inspect Stage 1 (Grounding), Stage 2 (Entity Convergence), and Stage 3 (Answer Synthesis) over local parametric memory.</p>
+      <h1>engram-lm - Detective Trace Playground &amp; Grounded Retrieval</h1>
+      <p class="subtitle">Search &amp; ask over persistent Dual-BM25 + Dual-Vector + Symbol-Targeted AST indexes, or inspect legacy MeMo interrogation traces.</p>
     </header>
     <section class="card">
+      <div class="stage-title">Grounded Retrieval &amp; One-Shot QA</div>
+      <form id="retrieval-form" style="flex-wrap:wrap;">
+        <input id="ret-query" type="text" placeholder="Search code/docs or ask a grounded question..." required />
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;color:var(--muted);">
+          <input id="ret-semantic" type="checkbox" /> Semantic (BGE)
+        </label>
+        <button id="ret-search-btn" type="button">Search</button>
+        <button id="ret-ask-btn" type="submit">Ask</button>
+      </form>
+      <div id="ret-output" class="hidden" style="margin-top:12px;"></div>
+    </section>
+    <section class="card">
+      <div class="stage-title">Legacy MeMo Interrogation</div>
       <form id="query-form">
         <input id="query-input" type="text" placeholder="Ask a multi-hop question..." required />
         <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;color:var(--muted);">
@@ -231,6 +259,49 @@ PLAYGROUND_HTML = """<!DOCTYPE html>
         btn.textContent = "Interrogate";
       }
     });
+
+    const retForm = document.getElementById("retrieval-form");
+    const retInput = document.getElementById("ret-query");
+    const retSemantic = document.getElementById("ret-semantic");
+    const retSearchBtn = document.getElementById("ret-search-btn");
+    const retAskBtn = document.getElementById("ret-ask-btn");
+    const retOutput = document.getElementById("ret-output");
+
+    async function runRetrieval(mode) {
+      const query = retInput.value.trim();
+      if (!query) return;
+      const semantic = retSemantic.checked;
+      retSearchBtn.disabled = true;
+      retAskBtn.disabled = true;
+      retOutput.classList.remove("hidden");
+      retOutput.innerHTML = `<p class="subtitle">Running ${mode}...</p>`;
+      try {
+        const res = await fetch(mode === "search" ? "/v1/search" : "/v1/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, semantic }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
+        if (mode === "search") {
+          const hitsHtml = (data.hits || []).map((h, i) =>
+            `<div class="probe"><div class="probe-q">[${i + 1}] ${esc(h.title)} <span class="badge badge-info">score=${Number(h.score).toFixed(4)}</span></div><div class="probe-a">${esc((h.text || "").slice(0, 220))}</div></div>`
+          ).join("");
+          retOutput.innerHTML = `<p class="subtitle">bm25_raw_top1=${Number(data.bm25_raw_top1).toFixed(2)} | abstain=${Boolean(data.abstention_recommended)}</p>${hitsHtml || "<p class='subtitle'>No hits.</p>"}`;
+        } else {
+          const badge = data.abstained ? `<span class="badge badge-warn">ABSTAINED</span>` : `<span class="badge badge-ok">GROUNDED</span>`;
+          const cites = (data.citations || []).map((c) => `<li>[${c.ref}] ${esc(c.title)} (${esc(c.doc_id)})</li>`).join("");
+          retOutput.innerHTML = `<p class="answer-box">${badge} ${esc(data.answer)}</p>${cites ? `<ul>${cites}</ul>` : ""}`;
+        }
+      } catch (err) {
+        retOutput.innerHTML = `<p class="subtitle" style="color:var(--err);">Error: ${esc(err.message)}</p>`;
+      } finally {
+        retSearchBtn.disabled = false;
+        retAskBtn.disabled = false;
+      }
+    }
+    retSearchBtn.addEventListener("click", () => runRetrieval("search"));
+    retForm.addEventListener("submit", (e) => { e.preventDefault(); runRetrieval("ask"); });
   </script>
 </body>
 </html>
@@ -260,12 +331,101 @@ class ChatCompletionsRequest(BaseModel):
     max_tokens: int | None = None
 
 
-def create_app(engine: InterrogationEngine, model_name: str = "engram-memo") -> FastAPI:
-    """Create a FastAPI app wired to the given `InterrogationEngine`."""
+class SearchRequest(BaseModel):
+    """Request body for `/v1/search`."""
+
+    query: str = Field(..., min_length=1)
+    index_dir: str | None = None
+    top_k: int = Field(default=8, ge=1, le=50)
+    semantic: bool = False
+
+
+class AskRequest(BaseModel):
+    """Request body for `/v1/ask`."""
+
+    query: str = Field(..., min_length=1)
+    index_dir: str | None = None
+    top_k: int = Field(default=8, ge=1, le=50)
+    semantic: bool = False
+    local: bool | None = None
+    max_tokens: int = Field(default=512, ge=1, le=4096)
+
+
+class QAClientManager:
+    """Thread-safe cache for reusing LocalChatClient and AsyncOpenAI clients cleanly."""
+
+    def __init__(
+        self,
+        injected_client: Any = None,
+        injected_model: str | None = None,
+    ) -> None:
+        self._injected_client = injected_client
+        self._injected_model = injected_model
+        self._clients: dict[tuple[str, str, str, str], Any] = {}
+        self._openai_clients: list[AsyncOpenAI] = []
+
+    def resolve(self, local_override: bool | None) -> tuple[Any, str]:
+        if self._injected_client is not None:
+            return self._injected_client, self._injected_model or "engram-qa"
+        settings = get_settings()
+        base_url = "local" if local_override is True else settings.em_base_url
+        if local_override is False and base_url.strip().lower() == "local":
+            raise ValueError("Cannot disable local mode when EM_BASE_URL is set to 'local'.")
+        if base_url.strip().lower() == "local":
+            model = (
+                settings.em_model
+                if "/" in settings.em_model and ":" not in settings.em_model
+                else "Qwen/Qwen2.5-3B-Instruct"
+            )
+            key = ("local", "local", "", model)
+            if key not in self._clients:
+                self._clients[key] = LocalChatClient(model=model, max_tokens=512)
+            return self._clients[key], model
+
+        key = ("openai", base_url, settings.em_api_key, settings.em_model)
+        if key not in self._clients:
+            client = AsyncOpenAI(base_url=base_url, api_key=settings.em_api_key)
+            self._clients[key] = client
+            self._openai_clients.append(client)
+        return self._clients[key], settings.em_model
+
+    async def aclose(self) -> None:
+        for client in self._openai_clients:
+            await client.close()
+        self._openai_clients.clear()
+        self._clients.clear()
+
+
+def _resolve_qa_client(
+    local_override: bool | None,
+    injected_client: Any,
+    injected_model: str | None,
+) -> tuple[Any, str]:
+    return QAClientManager(injected_client, injected_model).resolve(local_override)
+
+
+def create_app(
+    engine: InterrogationEngine | None = None,
+    model_name: str = "engram-memo",
+    default_index_dir: Path | None = None,
+    chat_client: Any = None,
+    qa_model: str | None = None,
+) -> FastAPI:
+    """Create a FastAPI app wired to retrieval-first QA and optional legacy `InterrogationEngine`."""
+    client_manager = QAClientManager(injected_client=chat_client, injected_model=qa_model)
+
+    @asynccontextmanager
+    async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            await client_manager.aclose()
+
     app = FastAPI(
         title="engram-lm",
-        version="0.1.0",
-        description="Local parametric memory server implementing MeMo (arXiv:2605.15156)",
+        version="1.0.0",
+        description="Local-first code retrieval and grounded QA server.",
+        lifespan=_lifespan,
     )
 
     @app.get("/", response_class=HTMLResponse)
@@ -276,12 +436,76 @@ def create_app(engine: InterrogationEngine, model_name: str = "engram-memo") -> 
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    @app.post("/v1/search", response_model=SearchOutput)
+    async def search(req: SearchRequest) -> SearchOutput:
+        target_index = (
+            Path(req.index_dir)
+            if req.index_dir
+            else (default_index_dir or get_settings().index_dir)
+        )
+        try:
+            return run_index_search(
+                query=req.query,
+                index_dir=target_index,
+                top_k=req.top_k,
+                semantic=req.semantic,
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except SemanticUnavailableError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/v1/ask", response_model=GroundedAnswer)
+    async def ask(req: AskRequest) -> GroundedAnswer:
+        target_index = (
+            Path(req.index_dir)
+            if req.index_dir
+            else (default_index_dir or get_settings().index_dir)
+        )
+        try:
+            return await run_index_ask(
+                query=req.query,
+                index_dir=target_index,
+                top_k=req.top_k,
+                semantic=req.semantic,
+                max_tokens=req.max_tokens,
+                client_factory=lambda: client_manager.resolve(req.local),
+            )
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except MalformedLLMResponseError as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+        except (
+            SemanticUnavailableError,
+            ImportError,
+            OSError,
+            APIConnectionError,
+            httpx.ConnectError,
+            ConnectionError,
+            APIError,
+        ) as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
     @app.post("/v1/interrogate", response_model=InterrogationResult)
     async def interrogate(req: InterrogateRequest) -> InterrogationResult:
+        if engine is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Legacy InterrogationEngine is not configured; use /v1/search or /v1/ask.",
+            )
         return await engine.interrogate(req.query, adversarial=req.adversarial)
 
     @app.post("/v1/chat/completions")
     async def chat_completions(req: ChatCompletionsRequest) -> dict[str, Any]:
+        if engine is None:
+            raise HTTPException(
+                status_code=503,
+                detail="Legacy InterrogationEngine is not configured; use /v1/search or /v1/ask.",
+            )
         user_messages = [m.content for m in req.messages if m.role == "user"]
         if not user_messages:
             raise HTTPException(status_code=400, detail="At least one user message is required.")

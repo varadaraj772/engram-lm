@@ -1,0 +1,1151 @@
+{
+  "crb01": {
+    "variants": [
+      {
+        "name": "dual_ast",
+        "recall_at_5": 0.7917,
+        "recall_at_8": 0.9167,
+        "mrr": 0.5289,
+        "ndcg_at_8": 0.6227,
+        "mean_query_ms": 1.916,
+        "no_gold_max_score": 1.0,
+        "no_gold_mean_top1_score": 0.9284,
+        "by_category": {
+          "call_edge": {
+            "count": 12,
+            "recall_at_5": 0.8333,
+            "recall_at_8": 1.0,
+            "mrr": 0.5556
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 1.0,
+            "recall_at_8": 1.0,
+            "mrr": 0.7917
+          },
+          "import_edge": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 1.0,
+            "mrr": 0.2724
+          },
+          "nl_to_code": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 0.6667,
+            "mrr": 0.4958
+          }
+        },
+        "failures": [
+          {
+            "id": "nl_03",
+            "category": "nl_to_code",
+            "question": "How does the web framework enforce a maximum payload size on incoming HTTP requests?",
+            "expected_docs": [
+              "a91aa67ffdbd"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "7bb6f72ba572",
+                "title": "endpoints",
+                "score": 0.974
+              },
+              {
+                "doc_id": "3eb07c0eea72",
+                "title": "applications",
+                "score": 0.8548
+              },
+              {
+                "doc_id": "7d5cdd0c41ac",
+                "title": "requests",
+                "score": 0.7848
+              }
+            ]
+          },
+          {
+            "id": "nl_04",
+            "category": "nl_to_code",
+            "question": "How are boolean environment flags like TYPER_USE_RICH parsed from environment variables?",
+            "expected_docs": [
+              "b42aa24f8346"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "f64afa0f0902",
+                "title": "core",
+                "score": 0.9804
+              },
+              {
+                "doc_id": "f64afa0f0902",
+                "title": "core",
+                "score": 0.9324
+              },
+              {
+                "doc_id": "175cb3017340",
+                "title": "base",
+                "score": 0.9004
+              }
+            ]
+          },
+          {
+            "id": "nl_05",
+            "category": "nl_to_code",
+            "question": "How does the ASGI app run synchronous callables inside a worker threadpool?",
+            "expected_docs": [
+              "84a35048a18a"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "d6b3b9e867bf",
+                "title": "main",
+                "score": 0.8782
+              },
+              {
+                "doc_id": "3eb07c0eea72",
+                "title": "applications",
+                "score": 0.8596
+              },
+              {
+                "doc_id": "f974056c1286",
+                "title": "routing",
+                "score": 0.8484
+              }
+            ]
+          },
+          {
+            "id": "nl_11",
+            "category": "nl_to_code",
+            "question": "How are numeric range constraints formatted for CLI parameter display?",
+            "expected_docs": [
+              "9c4a513be8c9"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "917524fc91f9",
+                "title": "_adapters",
+                "score": 0.9559
+              },
+              {
+                "doc_id": "b9c80dcff927",
+                "title": "core",
+                "score": 0.8041
+              },
+              {
+                "doc_id": "ad9c5281aa37",
+                "title": "params",
+                "score": 0.7706
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "three_way_rrf_ast",
+        "recall_at_5": 0.8125,
+        "recall_at_8": 0.9167,
+        "mrr": 0.5431,
+        "ndcg_at_8": 0.6341,
+        "mean_query_ms": 4.924,
+        "no_gold_max_score": 0.041,
+        "no_gold_mean_top1_score": 0.0394,
+        "by_category": {
+          "call_edge": {
+            "count": 12,
+            "recall_at_5": 0.9167,
+            "recall_at_8": 1.0,
+            "mrr": 0.5105
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 1.0,
+            "recall_at_8": 1.0,
+            "mrr": 0.8194
+          },
+          "import_edge": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 1.0,
+            "mrr": 0.2938
+          },
+          "nl_to_code": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 0.6667,
+            "mrr": 0.5486
+          }
+        },
+        "failures": [
+          {
+            "id": "nl_03",
+            "category": "nl_to_code",
+            "question": "How does the web framework enforce a maximum payload size on incoming HTTP requests?",
+            "expected_docs": [
+              "a91aa67ffdbd"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "7d5cdd0c41ac",
+                "title": "requests",
+                "score": 0.0382
+              },
+              {
+                "doc_id": "3eb07c0eea72",
+                "title": "applications",
+                "score": 0.0371
+              },
+              {
+                "doc_id": "3eb07c0eea72",
+                "title": "applications",
+                "score": 0.0342
+              }
+            ]
+          },
+          {
+            "id": "nl_04",
+            "category": "nl_to_code",
+            "question": "How are boolean environment flags like TYPER_USE_RICH parsed from environment variables?",
+            "expected_docs": [
+              "b42aa24f8346"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "f64afa0f0902",
+                "title": "core",
+                "score": 0.0384
+              },
+              {
+                "doc_id": "175cb3017340",
+                "title": "base",
+                "score": 0.0372
+              },
+              {
+                "doc_id": "ad9c5281aa37",
+                "title": "params",
+                "score": 0.0366
+              }
+            ]
+          },
+          {
+            "id": "nl_05",
+            "category": "nl_to_code",
+            "question": "How does the ASGI app run synchronous callables inside a worker threadpool?",
+            "expected_docs": [
+              "84a35048a18a"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "f2496d257175",
+                "title": "_auth",
+                "score": 0.0374
+              },
+              {
+                "doc_id": "f974056c1286",
+                "title": "routing",
+                "score": 0.0373
+              },
+              {
+                "doc_id": "7bb6f72ba572",
+                "title": "endpoints",
+                "score": 0.0352
+              }
+            ]
+          },
+          {
+            "id": "nl_11",
+            "category": "nl_to_code",
+            "question": "How are numeric range constraints formatted for CLI parameter display?",
+            "expected_docs": [
+              "9c4a513be8c9"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "b9c80dcff927",
+                "title": "core",
+                "score": 0.0354
+              },
+              {
+                "doc_id": "ad9c5281aa37",
+                "title": "params",
+                "score": 0.0349
+              },
+              {
+                "doc_id": "ad9c5281aa37",
+                "title": "params",
+                "score": 0.0349
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "semantic_fallback_ast",
+        "recall_at_5": 0.7917,
+        "recall_at_8": 0.9375,
+        "mrr": 0.5318,
+        "ndcg_at_8": 0.6297,
+        "mean_query_ms": 3.882,
+        "no_gold_max_score": 1.0,
+        "no_gold_mean_top1_score": 0.9284,
+        "by_category": {
+          "call_edge": {
+            "count": 12,
+            "recall_at_5": 0.8333,
+            "recall_at_8": 1.0,
+            "mrr": 0.5556
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 1.0,
+            "recall_at_8": 1.0,
+            "mrr": 0.7917
+          },
+          "import_edge": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 1.0,
+            "mrr": 0.2724
+          },
+          "nl_to_code": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 0.75,
+            "mrr": 0.5077
+          }
+        },
+        "failures": [
+          {
+            "id": "nl_03",
+            "category": "nl_to_code",
+            "question": "How does the web framework enforce a maximum payload size on incoming HTTP requests?",
+            "expected_docs": [
+              "a91aa67ffdbd"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "7bb6f72ba572",
+                "title": "endpoints",
+                "score": 0.974
+              },
+              {
+                "doc_id": "3eb07c0eea72",
+                "title": "applications",
+                "score": 0.8548
+              },
+              {
+                "doc_id": "7d5cdd0c41ac",
+                "title": "requests",
+                "score": 0.7848
+              }
+            ]
+          },
+          {
+            "id": "nl_04",
+            "category": "nl_to_code",
+            "question": "How are boolean environment flags like TYPER_USE_RICH parsed from environment variables?",
+            "expected_docs": [
+              "b42aa24f8346"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "f64afa0f0902",
+                "title": "core",
+                "score": 0.9804
+              },
+              {
+                "doc_id": "f64afa0f0902",
+                "title": "core",
+                "score": 0.9324
+              },
+              {
+                "doc_id": "175cb3017340",
+                "title": "base",
+                "score": 0.9004
+              }
+            ]
+          },
+          {
+            "id": "nl_11",
+            "category": "nl_to_code",
+            "question": "How are numeric range constraints formatted for CLI parameter display?",
+            "expected_docs": [
+              "9c4a513be8c9"
+            ],
+            "top3_retrieved": [
+              {
+                "doc_id": "917524fc91f9",
+                "title": "_adapters",
+                "score": 0.9559
+              },
+              {
+                "doc_id": "b9c80dcff927",
+                "title": "core",
+                "score": 0.8041
+              },
+              {
+                "doc_id": "ad9c5281aa37",
+                "title": "params",
+                "score": 0.7706
+              }
+            ]
+          }
+        ],
+        "fallback_triggers": 13
+      }
+    ],
+    "diff_3way_vs_base": {
+      "gains": [],
+      "regressions": []
+    },
+    "diff_fallback_vs_base": {
+      "gains": [
+        "nl_05"
+      ],
+      "regressions": []
+    }
+  },
+  "crb02": {
+    "variants": [
+      {
+        "name": "dual_ast",
+        "recall_at_5": 0.7031,
+        "recall_at_8": 0.9062,
+        "mrr": 0.4958,
+        "ndcg_at_8": 0.5892,
+        "mean_query_ms": 4.046,
+        "by_category": {
+          "ambiguous_multi_def": {
+            "count": 12,
+            "recall_at_5": 0.75,
+            "recall_at_8": 1.0,
+            "mrr": 0.4375
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 1.0,
+            "recall_at_8": 1.0,
+            "mrr": 0.7319
+          },
+          "import_alias_reexport": {
+            "count": 12,
+            "recall_at_5": 0.5833,
+            "recall_at_8": 1.0,
+            "mrr": 0.4613
+          },
+          "method_and_call": {
+            "count": 12,
+            "recall_at_5": 0.5833,
+            "recall_at_8": 0.9167,
+            "mrr": 0.2932
+          },
+          "nl_no_symbol": {
+            "count": 16,
+            "recall_at_5": 0.625,
+            "recall_at_8": 0.6875,
+            "mrr": 0.5402
+          }
+        },
+        "by_pkg": {
+          "fastapi": {
+            "count": 16,
+            "recall_at_5": 0.9375,
+            "recall_at_8": 0.9375,
+            "mrr": 0.724
+          },
+          "jinja2": {
+            "count": 16,
+            "recall_at_5": 0.9375,
+            "recall_at_8": 1.0,
+            "mrr": 0.6235
+          },
+          "rich": {
+            "count": 16,
+            "recall_at_5": 0.625,
+            "recall_at_8": 0.875,
+            "mrr": 0.4314
+          },
+          "uvicorn": {
+            "count": 16,
+            "recall_at_5": 0.3125,
+            "recall_at_8": 0.8125,
+            "mrr": 0.2042
+          }
+        },
+        "failures": [
+          {
+            "id": "nl_fa_04",
+            "pkg": "fastapi",
+            "category": "nl_no_symbol",
+            "question": "How does FastAPI limit incoming HTTP request body size?",
+            "expected_docs": [
+              "a1daba03d0ae"
+            ],
+            "top3": [
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.9842
+              },
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.9842
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.9842
+              }
+            ]
+          },
+          {
+            "id": "nl_ri_03",
+            "pkg": "rich",
+            "category": "nl_no_symbol",
+            "question": "How does Rich replace colon-delimited emoji shortcodes with Unicode characters?",
+            "expected_docs": [
+              "a56c481c0533"
+            ],
+            "top3": [
+              {
+                "doc_id": "4dd1f47c6d57",
+                "title": "emoji",
+                "score": 1.0
+              },
+              {
+                "doc_id": "f62001e805a7",
+                "title": "Ranges of unicode ordinals that produce a 1-cell wide character",
+                "score": 0.7819
+              },
+              {
+                "doc_id": "4dd1f47c6d57",
+                "title": "emoji",
+                "score": 0.7047
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_01",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+            "expected_docs": [
+              "1f68fbc23b19"
+            ],
+            "top3": [
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.956
+              },
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.9538
+              },
+              {
+                "doc_id": "4e53037bde38",
+                "title": "zttp_impl",
+                "score": 0.9255
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_02",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+            "expected_docs": [
+              "5e3f9c260978"
+            ],
+            "top3": [
+              {
+                "doc_id": "b05583f76145",
+                "title": "watchfilesreload",
+                "score": 1.0
+              },
+              {
+                "doc_id": "9eac0773b8e6",
+                "title": "basereload",
+                "score": 0.94
+              },
+              {
+                "doc_id": "2382e6c67a6c",
+                "title": "multiprocess",
+                "score": 0.9142
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_03",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+            "expected_docs": [
+              "85cdf5819c8f"
+            ],
+            "top3": [
+              {
+                "doc_id": "5598ae48a731",
+                "title": "on",
+                "score": 1.0
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.8911
+              },
+              {
+                "doc_id": "99e9befa0464",
+                "title": "_types",
+                "score": 0.8461
+              }
+            ]
+          },
+          {
+            "id": "mc_ri_02",
+            "pkg": "rich",
+            "category": "method_and_call",
+            "question": "When rich.progress updates tasks via Progress.add_task and draws bars, which module defines ProgressBar?",
+            "expected_docs": [
+              "6a65bb8f5888"
+            ],
+            "top3": [
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 1.0
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.8592
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.8576
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "three_way_rrf_ast",
+        "recall_at_5": 0.7812,
+        "recall_at_8": 0.8906,
+        "mrr": 0.502,
+        "ndcg_at_8": 0.5935,
+        "mean_query_ms": 7.838,
+        "by_category": {
+          "ambiguous_multi_def": {
+            "count": 12,
+            "recall_at_5": 0.9167,
+            "recall_at_8": 1.0,
+            "mrr": 0.4049
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 1.0,
+            "recall_at_8": 1.0,
+            "mrr": 0.8056
+          },
+          "import_alias_reexport": {
+            "count": 12,
+            "recall_at_5": 0.6667,
+            "recall_at_8": 1.0,
+            "mrr": 0.5203
+          },
+          "method_and_call": {
+            "count": 12,
+            "recall_at_5": 0.75,
+            "recall_at_8": 0.8333,
+            "mrr": 0.3466
+          },
+          "nl_no_symbol": {
+            "count": 16,
+            "recall_at_5": 0.625,
+            "recall_at_8": 0.6875,
+            "mrr": 0.45
+          }
+        },
+        "by_pkg": {
+          "fastapi": {
+            "count": 16,
+            "recall_at_5": 0.875,
+            "recall_at_8": 0.875,
+            "mrr": 0.6323
+          },
+          "jinja2": {
+            "count": 16,
+            "recall_at_5": 0.875,
+            "recall_at_8": 0.9375,
+            "mrr": 0.5667
+          },
+          "rich": {
+            "count": 16,
+            "recall_at_5": 0.875,
+            "recall_at_8": 0.9375,
+            "mrr": 0.5125
+          },
+          "uvicorn": {
+            "count": 16,
+            "recall_at_5": 0.5,
+            "recall_at_8": 0.8125,
+            "mrr": 0.2966
+          }
+        },
+        "failures": [
+          {
+            "id": "nl_fa_01",
+            "pkg": "fastapi",
+            "category": "nl_no_symbol",
+            "question": "How does FastAPI enforce maximum multipart form field limits?",
+            "expected_docs": [
+              "9de64d42fd4c"
+            ],
+            "top3": [
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.038
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.0379
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.0375
+              }
+            ]
+          },
+          {
+            "id": "nl_fa_04",
+            "pkg": "fastapi",
+            "category": "nl_no_symbol",
+            "question": "How does FastAPI limit incoming HTTP request body size?",
+            "expected_docs": [
+              "a1daba03d0ae"
+            ],
+            "top3": [
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.0355
+              },
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.035
+              },
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.0346
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_01",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+            "expected_docs": [
+              "1f68fbc23b19"
+            ],
+            "top3": [
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.0383
+              },
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.0367
+              },
+              {
+                "doc_id": "4e53037bde38",
+                "title": "zttp_impl",
+                "score": 0.0367
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_02",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+            "expected_docs": [
+              "5e3f9c260978"
+            ],
+            "top3": [
+              {
+                "doc_id": "b05583f76145",
+                "title": "watchfilesreload",
+                "score": 0.0398
+              },
+              {
+                "doc_id": "9eac0773b8e6",
+                "title": "basereload",
+                "score": 0.0392
+              },
+              {
+                "doc_id": "2382e6c67a6c",
+                "title": "multiprocess",
+                "score": 0.0382
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_03",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+            "expected_docs": [
+              "85cdf5819c8f"
+            ],
+            "top3": [
+              {
+                "doc_id": "5598ae48a731",
+                "title": "on",
+                "score": 0.0406
+              },
+              {
+                "doc_id": "5598ae48a731",
+                "title": "on",
+                "score": 0.0371
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.0368
+              }
+            ]
+          },
+          {
+            "id": "mc_ri_02",
+            "pkg": "rich",
+            "category": "method_and_call",
+            "question": "When rich.progress updates tasks via Progress.add_task and draws bars, which module defines ProgressBar?",
+            "expected_docs": [
+              "6a65bb8f5888"
+            ],
+            "top3": [
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.0404
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.0398
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.0385
+              }
+            ]
+          },
+          {
+            "id": "mc_ji_01",
+            "pkg": "jinja2",
+            "category": "method_and_call",
+            "question": "When Environment._compile invokes generate() in the compiler, which module defines CodeGenerator?",
+            "expected_docs": [
+              "e2d06d97d31b"
+            ],
+            "top3": [
+              {
+                "doc_id": "87cd18d41221",
+                "title": "environment",
+                "score": 0.0396
+              },
+              {
+                "doc_id": "7f29ecef583c",
+                "title": "meta",
+                "score": 0.0392
+              },
+              {
+                "doc_id": "939f2fef0dd2",
+                "title": "nativetypes",
+                "score": 0.0333
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "semantic_fallback_ast",
+        "recall_at_5": 0.6875,
+        "recall_at_8": 0.8906,
+        "mrr": 0.4927,
+        "ndcg_at_8": 0.5831,
+        "mean_query_ms": 7.214,
+        "by_category": {
+          "ambiguous_multi_def": {
+            "count": 12,
+            "recall_at_5": 0.75,
+            "recall_at_8": 1.0,
+            "mrr": 0.4375
+          },
+          "exact_symbol": {
+            "count": 12,
+            "recall_at_5": 0.9167,
+            "recall_at_8": 0.9167,
+            "mrr": 0.7153
+          },
+          "import_alias_reexport": {
+            "count": 12,
+            "recall_at_5": 0.5833,
+            "recall_at_8": 1.0,
+            "mrr": 0.4613
+          },
+          "method_and_call": {
+            "count": 12,
+            "recall_at_5": 0.5833,
+            "recall_at_8": 0.9167,
+            "mrr": 0.2932
+          },
+          "nl_no_symbol": {
+            "count": 16,
+            "recall_at_5": 0.625,
+            "recall_at_8": 0.6875,
+            "mrr": 0.5402
+          }
+        },
+        "by_pkg": {
+          "fastapi": {
+            "count": 16,
+            "recall_at_5": 0.9375,
+            "recall_at_8": 0.9375,
+            "mrr": 0.724
+          },
+          "jinja2": {
+            "count": 16,
+            "recall_at_5": 0.9375,
+            "recall_at_8": 1.0,
+            "mrr": 0.6235
+          },
+          "rich": {
+            "count": 16,
+            "recall_at_5": 0.5625,
+            "recall_at_8": 0.8125,
+            "mrr": 0.4189
+          },
+          "uvicorn": {
+            "count": 16,
+            "recall_at_5": 0.3125,
+            "recall_at_8": 0.8125,
+            "mrr": 0.2042
+          }
+        },
+        "failures": [
+          {
+            "id": "es_ri_02",
+            "pkg": "rich",
+            "category": "exact_symbol",
+            "question": "Where is LogRender implemented?",
+            "expected_docs": [
+              "907ab17e2e99"
+            ],
+            "top3": [
+              {
+                "doc_id": "db173d743c0b",
+                "title": "logging",
+                "score": 1.0
+              },
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.8255
+              },
+              {
+                "doc_id": "8f507d88f3d0",
+                "title": "console",
+                "score": 0.7911
+              }
+            ]
+          },
+          {
+            "id": "nl_fa_04",
+            "pkg": "fastapi",
+            "category": "nl_no_symbol",
+            "question": "How does FastAPI limit incoming HTTP request body size?",
+            "expected_docs": [
+              "a1daba03d0ae"
+            ],
+            "top3": [
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.9842
+              },
+              {
+                "doc_id": "2acad16c8816",
+                "title": "applications",
+                "score": 0.9842
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.9842
+              }
+            ]
+          },
+          {
+            "id": "nl_ri_03",
+            "pkg": "rich",
+            "category": "nl_no_symbol",
+            "question": "How does Rich replace colon-delimited emoji shortcodes with Unicode characters?",
+            "expected_docs": [
+              "a56c481c0533"
+            ],
+            "top3": [
+              {
+                "doc_id": "4dd1f47c6d57",
+                "title": "emoji",
+                "score": 1.0
+              },
+              {
+                "doc_id": "f62001e805a7",
+                "title": "Ranges of unicode ordinals that produce a 1-cell wide character",
+                "score": 0.7819
+              },
+              {
+                "doc_id": "4dd1f47c6d57",
+                "title": "emoji",
+                "score": 0.7047
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_01",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn dynamically load an application factory from a module:attribute string?",
+            "expected_docs": [
+              "1f68fbc23b19"
+            ],
+            "top3": [
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.956
+              },
+              {
+                "doc_id": "6982a5e27087",
+                "title": "config",
+                "score": 0.9538
+              },
+              {
+                "doc_id": "4e53037bde38",
+                "title": "zttp_impl",
+                "score": 0.9255
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_02",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn watch filesystem changes and restart worker processes on save?",
+            "expected_docs": [
+              "5e3f9c260978"
+            ],
+            "top3": [
+              {
+                "doc_id": "b05583f76145",
+                "title": "watchfilesreload",
+                "score": 1.0
+              },
+              {
+                "doc_id": "9eac0773b8e6",
+                "title": "basereload",
+                "score": 0.94
+              },
+              {
+                "doc_id": "2382e6c67a6c",
+                "title": "multiprocess",
+                "score": 0.9142
+              }
+            ]
+          },
+          {
+            "id": "nl_uv_03",
+            "pkg": "uvicorn",
+            "category": "nl_no_symbol",
+            "question": "How does Uvicorn disable ASGI lifespan startup and shutdown events?",
+            "expected_docs": [
+              "85cdf5819c8f"
+            ],
+            "top3": [
+              {
+                "doc_id": "5598ae48a731",
+                "title": "on",
+                "score": 1.0
+              },
+              {
+                "doc_id": "4d573079004a",
+                "title": "routing",
+                "score": 0.8911
+              },
+              {
+                "doc_id": "99e9befa0464",
+                "title": "_types",
+                "score": 0.8461
+              }
+            ]
+          },
+          {
+            "id": "mc_ri_02",
+            "pkg": "rich",
+            "category": "method_and_call",
+            "question": "When rich.progress updates tasks via Progress.add_task and draws bars, which module defines ProgressBar?",
+            "expected_docs": [
+              "6a65bb8f5888"
+            ],
+            "top3": [
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 1.0
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.8592
+              },
+              {
+                "doc_id": "77d13adf0fa7",
+                "title": "progress",
+                "score": 0.8576
+              }
+            ]
+          }
+        ],
+        "fallback_triggers": 4
+      }
+    ],
+    "diff_3way_vs_base": {
+      "gains": [
+        "nl_ri_03"
+      ],
+      "regressions": [
+        "mc_ji_01",
+        "nl_fa_01"
+      ]
+    },
+    "diff_fallback_vs_base": {
+      "gains": [],
+      "regressions": [
+        "es_ri_02"
+      ]
+    }
+  },
+  "wall_s": 78.52
+}

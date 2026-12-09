@@ -27,10 +27,11 @@ def _write_split(path: Path, n: int, prefix: str = "Q") -> None:
 
 
 def _load_cached_qwen_tokenizer() -> Any:
-    from transformers import AutoTokenizer
-
+    transformers = pytest.importorskip("transformers")
     try:
-        return AutoTokenizer.from_pretrained("Qwen/Qwen2.5-1.5B-Instruct", local_files_only=True)
+        return transformers.AutoTokenizer.from_pretrained(
+            "Qwen/Qwen2.5-1.5B-Instruct", local_files_only=True
+        )
     except OSError:
         pytest.skip("Qwen/Qwen2.5-1.5B-Instruct tokenizer not cached locally")
 
@@ -111,12 +112,12 @@ def test_mlx_trainer_uses_full_validation_and_post_epoch_promotion(
             training_callback.on_val_loss_report({"iteration": 124, "val_loss": 0.95})
             training_callback.on_val_loss_report({"iteration": 149, "val_loss": 1.10})
 
-    import mlx_lm
-    import mlx_lm.tuner
+    mlx_lm = pytest.importorskip("mlx_lm")
+    mlx_lm_tuner = pytest.importorskip("mlx_lm.tuner")
 
     monkeypatch.setattr(mlx_lm, "load", lambda *_a, **_kw: (_FakeModel(), _FakeTokenizer()))
-    monkeypatch.setattr(mlx_lm.tuner, "linear_to_lora_layers", lambda *_a, **_kw: None)
-    monkeypatch.setattr(mlx_lm.tuner, "train", _fake_train)
+    monkeypatch.setattr(mlx_lm_tuner, "linear_to_lora_layers", lambda *_a, **_kw: None)
+    monkeypatch.setattr(mlx_lm_tuner, "train", _fake_train)
 
     manifest = train_mlx_lora(
         data_path=data_dir,
@@ -175,12 +176,12 @@ def test_mlx_trainer_targets_all_model_layers(
         out = Path(kwargs["args"].adapter_file)
         out.write_bytes(b"final")
 
-    import mlx_lm
-    import mlx_lm.tuner
+    mlx_lm = pytest.importorskip("mlx_lm")
+    mlx_lm_tuner = pytest.importorskip("mlx_lm.tuner")
 
     monkeypatch.setattr(mlx_lm, "load", lambda *_a, **_kw: (_FakeModel(), _FakeTokenizer()))
-    monkeypatch.setattr(mlx_lm.tuner, "linear_to_lora_layers", _fake_lora)
-    monkeypatch.setattr(mlx_lm.tuner, "train", _fake_train)
+    monkeypatch.setattr(mlx_lm_tuner, "linear_to_lora_layers", _fake_lora)
+    monkeypatch.setattr(mlx_lm_tuner, "train", _fake_train)
 
     manifest = train_mlx_lora(
         data_path=data_dir,
@@ -198,7 +199,8 @@ def test_mlx_trainer_targets_all_model_layers(
 
 
 def test_chat_dataset_loss_mask_boundaries() -> None:
-    from mlx_lm.tuner.datasets import ChatDataset
+    datasets = pytest.importorskip("mlx_lm.tuner.datasets")
+    ChatDataset = datasets.ChatDataset
 
     tok = _load_cached_qwen_tokenizer()
     examples: list[dict[str, Any]] = [
@@ -238,7 +240,8 @@ def test_chat_dataset_loss_mask_boundaries() -> None:
 
 
 def test_train_inference_prompt_parity() -> None:
-    from mlx_lm.tuner.datasets import ChatDataset
+    datasets = pytest.importorskip("mlx_lm.tuner.datasets")
+    ChatDataset = datasets.ChatDataset
 
     tok = _load_cached_qwen_tokenizer()
     question = "  Provide the verification code belonging to Kestrel-South.  "

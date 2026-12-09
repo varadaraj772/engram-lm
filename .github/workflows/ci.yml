@@ -21,8 +21,13 @@ jobs:
       - name: Set up Python 3.11
         run: uv python install 3.11
 
-      - name: Install dependencies
-        run: uv sync --extra dev
+      - name: Install base dependencies and verify zero-ONNX isolation
+        run: |
+          uv sync --extra dev
+          uv run pytest -v tests/test_retrieval.py tests/test_cli_retrieval.py tests/test_server_retrieval.py
+
+      - name: Install optional semantic dependencies
+        run: uv sync --extra dev --extra semantic
 
       - name: Run ruff
         run: uv run ruff check src tests
@@ -30,5 +35,5 @@ jobs:
       - name: Run mypy
         run: uv run mypy src tests
 
-      - name: Run pytest
+      - name: Run full pytest suite
         run: uv run pytest -v

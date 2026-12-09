@@ -1,0 +1,723 @@
+{
+  "packages": {
+    "anyio": "4.16.0",
+    "pypdf": "7.2.0"
+  },
+  "file_count": 102,
+  "files": [
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/__init__.py",
+      "doc_id": "8479e4406ec3",
+      "bytes": 7602,
+      "sha256": "39fae86118c8530fc9163d19c21d4901a6a331083856ab6802dd17a0e1c34701"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_backends/_asyncio.py",
+      "doc_id": "b9b19099822a",
+      "bytes": 112180,
+      "sha256": "b8a895e8b5f53777ab174c8ec6faec328fd56a278b7ce78cee2fdf27727a9bb7"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_backends/_trio.py",
+      "doc_id": "c458a118ccad",
+      "bytes": 46332,
+      "sha256": "ed8535afe6a425301a7e2e1e99e431dea5064108fafd9d989e7c9d9d2b4f0e1f"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_asyncio_selector_thread.py",
+      "doc_id": "035395fb0713",
+      "bytes": 5626,
+      "sha256": "d8f77114cddcb34d8aa7a052a696ef9914fbabb6acade4d6e45801c44b1f941a"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_concurrency_utils.py",
+      "doc_id": "2319655d879b",
+      "bytes": 4522,
+      "sha256": "92f45732b9c3aa041306465cf9fdbbf7e9419d933861b493a17aa19c05027d27"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_contextmanagers.py",
+      "doc_id": "047e3631832c",
+      "bytes": 7215,
+      "sha256": "6089c109a6e211e4be51a3ff25dc5ad426850bbd444cf5bc1d94c720cf11b1cf"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_eventloop.py",
+      "doc_id": "e122ff230afa",
+      "bytes": 6823,
+      "sha256": "b3c11dc612313000717fed560dd16697101de1e795517314e1c090bb2d48165f"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_exceptions.py",
+      "doc_id": "04820bc7b3b7",
+      "bytes": 5618,
+      "sha256": "0786612e40504f8b48eaf4a1bf8f8626e8b8f76209b282034f0d454091249802"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_fileio.py",
+      "doc_id": "1cc8ec25f593",
+      "bytes": 34231,
+      "sha256": "1df4f9221a3e3ad5e47f16ebfb3804e842a09933de8ff041d9e06858e7f30401"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_futures.py",
+      "doc_id": "23debf99cc42",
+      "bytes": 6177,
+      "sha256": "610ab9ba19c29ca40c403eb6b4e2dfcc49bb7545d8dc6428ac9747ea085f8084"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_resources.py",
+      "doc_id": "7de4bcd5fb9c",
+      "bytes": 450,
+      "sha256": "2dde5db827bd37080f7c8ec420e87708c201610eebaba65011aec2152d2ef447"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_signals.py",
+      "doc_id": "fde35d8dfb92",
+      "bytes": 1016,
+      "sha256": "9a34c107685328d3d1954d088678a379079da563861110e23234a5250b05aee8"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_sockets.py",
+      "doc_id": "6c7a6e0ab253",
+      "bytes": 36032,
+      "sha256": "2553705a54d05b793693a3401d62639c0adaedc4aa2489ec6d76baea7b495d50"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_streams.py",
+      "doc_id": "2268345ee440",
+      "bytes": 1806,
+      "sha256": "15ccc5c08803a6790ad1b3835895cca6c50961dbc00f4e24694686cc953c0cad"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_subprocesses.py",
+      "doc_id": "156a2c39b885",
+      "bytes": 7938,
+      "sha256": "4cc06e18d20bcfee3bc39b7dbdac89d46a42a434fa2f1b0ca212431427b02117"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_synchronization.py",
+      "doc_id": "c2068cc99939",
+      "bytes": 21656,
+      "sha256": "814b478ed64c7ff4c13f23767e5f3b3977e676b31f6b1f0ae31ab36b06c9fb4e"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_tasks.py",
+      "doc_id": "7ea1ca73b421",
+      "bytes": 15391,
+      "sha256": "27676133f26adc6aec7e0fde9cd5a9473d92c5f335e6e2edfa911fbe842adee0"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_tempfile.py",
+      "doc_id": "717aed686816",
+      "bytes": 20059,
+      "sha256": "58462dc060a8900255006fa2972731830ea75d51c9a431edf6f4143c3cd1a9ee"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_testing.py",
+      "doc_id": "3d80f8692dd8",
+      "bytes": 2340,
+      "sha256": "651b9c2e1e64aa188558024c31b77cc99eae22fcf4aeadd6c0bef695da2cc405"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_core/_typedattr.py",
+      "doc_id": "d8c2bdae98b1",
+      "bytes": 2818,
+      "sha256": "a14072d8d186d3ca8c4e2dc6aef3e0dcda80e0743b53f37a589d358ccc88d603"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/_lazyimport.py",
+      "doc_id": "ddc28428e3d7",
+      "bytes": 6095,
+      "sha256": "3bda498fc4ab3abd3bbe6e1b01ea22603388e9a65997cb90db9e2165f1c95189"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/__init__.py",
+      "doc_id": "598de3a0604b",
+      "bytes": 3050,
+      "sha256": "5c856f088d9cea8c9a39ca977bde24dabcd4e7fb3bf99367971193937e07e13d"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_eventloop.py",
+      "doc_id": "16d21dc23f87",
+      "bytes": 11520,
+      "sha256": "7081869cd4ff9838218f790529635be60ea69489afa713b32c0194e26539e97b"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_resources.py",
+      "doc_id": "cf8dabc54e88",
+      "bytes": 900,
+      "sha256": "86b6f42d75201d2a778bc1ba5bc249721773297820d66d13f8beee7579afdb2d"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_sockets.py",
+      "doc_id": "35b8940caae3",
+      "bytes": 13162,
+      "sha256": "8d05a73d7ee20c80f2bf2bd591bb858637b3c38a08d96820cdb5ba565dbe7aab"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_streams.py",
+      "doc_id": "dc7a91b10f6a",
+      "bytes": 7620,
+      "sha256": "20c78e3cfbad15745bc9e02eb715751c97bb154419629daa2ab249a4fd430afd"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_subprocesses.py",
+      "doc_id": "c742e180abd1",
+      "bytes": 2123,
+      "sha256": "083a94d69d07b814b4a57533056fe16df86285325133aee7fffeea666a0f53ce"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_tasks.py",
+      "doc_id": "d6118f676a54",
+      "bytes": 7070,
+      "sha256": "1c13e94fbd9a3b2d1bc0c0310422a69d7b11df6f30098463626de2695c367d0a"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/abc/_testing.py",
+      "doc_id": "e88271a2e67d",
+      "bytes": 2145,
+      "sha256": "03d63c4400a520f9f503468d1c137c628691cbf30a3a96c51846d31c05e007a5"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/from_thread.py",
+      "doc_id": "5a88d5cf18ce",
+      "bytes": 23082,
+      "sha256": "7e13bb147e59d5604c8667be31266a0a70261835592bbb5b1eff82b7573657d4"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/functools.py",
+      "doc_id": "3de07b4f8f02",
+      "bytes": 11797,
+      "sha256": "4f8252f085eafb1d52d0b6e8da8c05f25f5fcdad8aca93b5e3b40b7b2cf8723b"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/itertools.py",
+      "doc_id": "4683b2b17cdc",
+      "bytes": 16363,
+      "sha256": "902bde51444e81ed472d45f9aedddbe4193ccc60014a53802ddb5027357deec7"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/lowlevel.py",
+      "doc_id": "7df93ad550b3",
+      "bytes": 6280,
+      "sha256": "4325a4bdf7ad6c21f498792abf5cb11b039a899edfcb18696641d63973d5e495"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/pytest_plugin.py",
+      "doc_id": "6d123042df65",
+      "bytes": 14712,
+      "sha256": "05dc0e6e7e581a5730a88087b4e79e1a26320a5c0134620e779c8c5485fa6727"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/buffered.py",
+      "doc_id": "0e896f9329f4",
+      "bytes": 7106,
+      "sha256": "062fefe4513be32c1495f9f0196ab60757f7e1faf608289a217bb53333a506cd"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/file.py",
+      "doc_id": "e8db545b4b38",
+      "bytes": 4672,
+      "sha256": "442479d2c973be44619789026be38bec3737400094e76bff66f7bf90f50a42db"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/memory.py",
+      "doc_id": "d667295966d5",
+      "bytes": 12312,
+      "sha256": "72bcc3866f77129cf895810b7ee79b408b919f4af5c66da5ece270b4af8efdf4"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/stapled.py",
+      "doc_id": "20b760ce993e",
+      "bytes": 4845,
+      "sha256": "509d9182dd0d526335568bd134ea19a2273deb495c6c38dbdef85f660ddbfd9d"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/text.py",
+      "doc_id": "c2782c60df34",
+      "bytes": 6153,
+      "sha256": "021d4cb4223fea915982eac91d98fde6c130c1c20e7d14117253110f64674671"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/streams/tls.py",
+      "doc_id": "d1b5599c3faa",
+      "bytes": 16296,
+      "sha256": "5ede06cc427d23a5de7e86a16a63ef8e5414fb1d76ec0c4ba12f890f77e189d8"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/to_interpreter.py",
+      "doc_id": "d58b48646aad",
+      "bytes": 7100,
+      "sha256": "0139e84fa91e8bdc0399066d5d30374ac63808aed72abf136b8ff1e62ea96d3c"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/to_process.py",
+      "doc_id": "73bcb995b029",
+      "bytes": 9850,
+      "sha256": "a7a9fc8f49eb789525d4312447ff4f2fa291a0ab4da85c4e4539fca9906f9fde"
+    },
+    {
+      "pkg": "anyio",
+      "rel_path": "anyio/to_thread.py",
+      "doc_id": "4e1cd5e7e4cb",
+      "bytes": 2750,
+      "sha256": "f0c3d5aeb42af2db46bd5db571277af2b32da396e1c49d3e8bd0aea576a0e46b"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/__init__.py",
+      "doc_id": "34eb2a7c6d78",
+      "bytes": 1494,
+      "sha256": "d7786f1b3cb2e52e28b1085f0ea150fa7f029baad252b29af7415c790871f7df"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_cmap.py",
+      "doc_id": "92b0af0cd341",
+      "bytes": 23073,
+      "sha256": "9d0f3dfd42b2294fd1aa7295037b6d6b8bddb9ce45e205ec525a499da6f1e1ee"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/__init__.py",
+      "doc_id": "eec2012128fb",
+      "bytes": 1519,
+      "sha256": "574b0332eb98897f512be3fafb06e7724b81618c1f03014ca49823e13683dffe"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/_codecs.py",
+      "doc_id": "a1ae042bb9eb",
+      "bytes": 10980,
+      "sha256": "5744ef86f7ef96e42cc02aa0582d508a8abf04aa020a367a60e12bf4a73bf95c"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/adobe_glyphs.py",
+      "doc_id": "6e7f1117b585",
+      "bytes": 577665,
+      "sha256": "69ac4e46ea50409ee46cb0c76e35a280b67aa60f06f7fe5ea832a2349c72923e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/core_font_metrics.py",
+      "doc_id": "35d4403ca19b",
+      "bytes": 114976,
+      "sha256": "dbb26cac9a39511246215ed90ce09427259f066e8b0567aaeefdce5b3a05f21f"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/pdfdoc.py",
+      "doc_id": "c9c32889b019",
+      "bytes": 4269,
+      "sha256": "c5f4af30562cbf1b9a490d14bbdbd90ca681d16bbce61d6e0a20758bdac07145"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/std.py",
+      "doc_id": "e613158bb350",
+      "bytes": 2630,
+      "sha256": "0f240cb84a40184a52f6ecb58d67f87278fe92a4a13ce0228f9b08ed0d580fc1"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/symbol.py",
+      "doc_id": "b95c8c938f1a",
+      "bytes": 6668,
+      "sha256": "a65c125f9a8d5a4cd750fa4104621dc2ff75238b305f7176566c50f507ef4272"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_codecs/zapfding.py",
+      "doc_id": "0a30ffafcfad",
+      "bytes": 6695,
+      "sha256": "bb42160371dcf65235b4bdbeeadcddd2df733f281bc2ca103915484425b0c0ba"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_configuration.py",
+      "doc_id": "2cf305de090a",
+      "bytes": 12630,
+      "sha256": "55254ded8f405e6440dce9fd1094056126bd73cd3d3d7a746bd479bf15702250"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_crypt_providers/__init__.py",
+      "doc_id": "b453acb6043c",
+      "bytes": 2770,
+      "sha256": "c5441b160310bca31a38e4f7454756ddb4bc7d94a147c3c13b3eab7ac7f05855"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_crypt_providers/_base.py",
+      "doc_id": "b74a03cbf69a",
+      "bytes": 1735,
+      "sha256": "34505711d85bae0f64d353d57cd37f93b94401897606481720e8b9a1f53ff91f"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_crypt_providers/_cryptography.py",
+      "doc_id": "012533b50e5b",
+      "bytes": 8102,
+      "sha256": "fa2dc3a3180416c24f902a06c24f0528eada8423966634b11cfbd9f9cc585e8b"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_crypt_providers/_fallback.py",
+      "doc_id": "f07d07eb42fc",
+      "bytes": 3648,
+      "sha256": "8ea49f2cd05a99bbbaebe38e0ab5067c0632470af4f55caed3bcdb934a456230"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_crypt_providers/_pycryptodome.py",
+      "doc_id": "2fa70e6de66a",
+      "bytes": 4050,
+      "sha256": "bd9102129a13f4ebe9a46ebb74aec456de51e5aa491bd5fce588a3479ed2a6f6"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_doc_common.py",
+      "doc_id": "15bcb8cb5df0",
+      "bytes": 71157,
+      "sha256": "1e7fd1d2b16e7d94eb315699eac457d9e4f67a39e9ea3548bc6975c42a2e5e0e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_encryption.py",
+      "doc_id": "4a23abee0ab7",
+      "bytes": 60201,
+      "sha256": "8c0598a2f4443ab927b38d93fa29a0dd3ef7a02f9bc77af453f66eda81591b6c"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_page.py",
+      "doc_id": "153e5cee71dd",
+      "bytes": 107594,
+      "sha256": "0a4f1cac1524cb5456a499e7281005a878585fa79aa6c322edda26910995ea35"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_page_labels.py",
+      "doc_id": "bbab36a1c9aa",
+      "bytes": 24763,
+      "sha256": "b3e08124f734f3f2faa57dc260ed48f0694b131012f2b02738b5a34f4e132592"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_protocols.py",
+      "doc_id": "b97bb8451f0e",
+      "bytes": 2305,
+      "sha256": "d577878c10086fbda7ffc2a894cf70cd0aa896cb801023c1eb55d4b93a25f508"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_reader.py",
+      "doc_id": "627c8d6653fa",
+      "bytes": 81995,
+      "sha256": "8dd3549d12cfd1fa4351bf7f654c489eecba708b0988c959308fe3ae3143c19e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/__init__.py",
+      "doc_id": "a8da564f3670",
+      "bytes": 15224,
+      "sha256": "0baaa3c81e616e96d859c0a55022cd0b2b5b9bd6588651b401629aec0d0a0f60"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/_layout_mode/__init__.py",
+      "doc_id": "5e3bd9397ba0",
+      "bytes": 348,
+      "sha256": "56adb80f37575f9af91995d319579011c9212ed332099acdf207db4a506efecc"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/_layout_mode/_fixed_width_page.py",
+      "doc_id": "435a6dd04d2a",
+      "bytes": 19932,
+      "sha256": "23e232c98ab0700d7269b88b517e0e3bfeb3e9cc6bf7d04def28b05901e692b6"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/_layout_mode/_text_state_manager.py",
+      "doc_id": "04bc56c21f1e",
+      "bytes": 9651,
+      "sha256": "f1a9e114381df0118eef2d0673c25eff8499a3c44d1dcd26ab8989e81899cfb8"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/_layout_mode/_text_state_params.py",
+      "doc_id": "92205e318600",
+      "bytes": 6587,
+      "sha256": "cc6e956be1c726402d30864df688ec3740c109ee74f64f73babdd94bf465cdab"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_text_extraction/_text_extractor.py",
+      "doc_id": "b1f7361a2f4c",
+      "bytes": 19880,
+      "sha256": "8b29679183597d2935d3853eddde04b41f8b7f8915eba4ffa1aa94bb0a8a5c6e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_utils.py",
+      "doc_id": "8098ba51e19b",
+      "bytes": 27421,
+      "sha256": "f15174ab8e7e62db8d089b95a8fda22351a237ca5bafc7a661c5749caaf353fb"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_version.py",
+      "doc_id": "0fa6155a1154",
+      "bytes": 22,
+      "sha256": "2e5b6029aad1100bc4ba2da7ac43f86697ba08f169aaf4bf1e9d76373f57822e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/_writer.py",
+      "doc_id": "a0fbeffe546f",
+      "bytes": 150356,
+      "sha256": "60a42ec8e69d20dcdd856a7faddf85a89386ad6b78bd9e1d9d97ebb9a6db2d8d"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/actions/__init__.py",
+      "doc_id": "ca94c8f89829",
+      "bytes": 391,
+      "sha256": "d8bdd81ef60846bab097640490991e4b63bd6b521eb0356ed696e24854299518"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/actions/_actions.py",
+      "doc_id": "936af5a65c58",
+      "bytes": 7702,
+      "sha256": "669a3c3f08082d586031c3bd26331bac6a0914e1beb884d8c8d7b7a8da35a67a"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/annotations/__init__.py",
+      "doc_id": "e6a414cb4581",
+      "bytes": 990,
+      "sha256": "7f693ffa3027dfd082076ecac50fdef771a29e7ce40076d49e749e1899758f21"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/annotations/_base.py",
+      "doc_id": "f9c99d72b860",
+      "bytes": 961,
+      "sha256": "608453cd3764aa3f035164939b2d1fae47d3af88e87b91d41b344e5287f8a08a"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/annotations/_markup_annotations.py",
+      "doc_id": "c8d5fc7de659",
+      "bytes": 11730,
+      "sha256": "db21daaa564b2547fddd9be8466cb938ed64412dd762a2a837991ed3f5b04177"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/annotations/_non_markup_annotations.py",
+      "doc_id": "e73144688f24",
+      "bytes": 3654,
+      "sha256": "3c515ef1b6916d0be44272cc928e43cd3ed5c37307f6cd5abd8d241da66c9806"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/constants.py",
+      "doc_id": "59da6caf17ad",
+      "bytes": 24528,
+      "sha256": "1e5caf05a85f11829bc848473aa3ea78793ed684073a3591d341f2ceb2d8d687"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/errors.py",
+      "doc_id": "ba43aa027a8c",
+      "bytes": 1947,
+      "sha256": "070d56f61c4eb03830ab053a628436974f89894c93aba979423542afe5b81850"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/filters.py",
+      "doc_id": "185702ddcfbf",
+      "bytes": 40717,
+      "sha256": "55aeacb764acc80b971454574026c2f7dc5073f7d1edac26df4f9c8db977e6cf"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/__init__.py",
+      "doc_id": "607259b49c56",
+      "bytes": 3525,
+      "sha256": "3bbfbe5ca9a0e6fd1f3f7718960def531794e3c35ceec6b204cb03119eb546b5"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_appearance_stream.py",
+      "doc_id": "62512f011b84",
+      "bytes": 45049,
+      "sha256": "2ac70acb750562c4f2b35d15c40144d4877993b282cfae158459a5ad0a33646a"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_base.py",
+      "doc_id": "6a1f157dbf19",
+      "bytes": 32243,
+      "sha256": "5d35fe57ee1c92f85f069ad1df6eb9be5473a2ff3e21eaba176e42b28e411978"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_color.py",
+      "doc_id": "a05d232ec90b",
+      "bytes": 3175,
+      "sha256": "8477a7e6d03331cc6ab8b1eaeaa31a5192f244e24070de99f039f35d926f7745"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_data_structures.py",
+      "doc_id": "d97ff14b347f",
+      "bytes": 78535,
+      "sha256": "3ff4531972d17f9c32ced8404a41dd6d09cb5f78ed1556365ac7aa1984a457e9"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_files.py",
+      "doc_id": "a4ac01cc1aad",
+      "bytes": 19926,
+      "sha256": "1309289bb8c5ff6812400236207092cee0c00c547a73cf43cba95b12c35c5f62"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_fit.py",
+      "doc_id": "deddf5372386",
+      "bytes": 5490,
+      "sha256": "1bf721b67435d40fdc2b7187ee56eff7b7aa6da2d7d66a2b6c2ff1ebac17d7ae"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_font.py",
+      "doc_id": "79b8f33fd3df",
+      "bytes": 44606,
+      "sha256": "1d77d2318b45392ce15b2c2cf10ab3bdbb5f1ae5da7fa5eb485a7e06d6a84592"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_image_inline.py",
+      "doc_id": "5d8eec3fdd59",
+      "bytes": 21608,
+      "sha256": "513b65fd094e97942791a01d75a297da87152b607962f2655ffd1bc7faa99f1b"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_image_xobject.py",
+      "doc_id": "6a703da697f7",
+      "bytes": 35112,
+      "sha256": "70b038c55ae5fe31f5b22a8e338c5f8da2d0a849164c0fa3d6e1e85be43cbf45"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_link.py",
+      "doc_id": "d4bb5206f13c",
+      "bytes": 6992,
+      "sha256": "9211c1c190aa9a9b8cab95d3ad08d3c27212e73ba90fc5af99e7bd216092701e"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_outline.py",
+      "doc_id": "df252dcc4b93",
+      "bytes": 796,
+      "sha256": "298a30b6ccb2ac056b4590b822d29e3c63132d0927274d239a1a626c39a7034f"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_rectangle.py",
+      "doc_id": "7d0c19de829c",
+      "bytes": 3956,
+      "sha256": "393006cf361f7cd918869193e3184edb15223c9c2cd306f05e609a51a1926824"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_utils.py",
+      "doc_id": "d64a8e75e99e",
+      "bytes": 9379,
+      "sha256": "5ea93f195d58fc4c57407b3dc1971543fcd32af0a3589c9be1434d778957bacb"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/generic/_viewerpref.py",
+      "doc_id": "3b6a5da9baa4",
+      "bytes": 8004,
+      "sha256": "9f80f69a056b97ae6b49fe8333a5950dee860cc767299c3f37187579658081b5"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/pagerange.py",
+      "doc_id": "223354406361",
+      "bytes": 8623,
+      "sha256": "f2e5f3ca7b224a3032bca21b018a458b8ed8dfcf31e067061d22ef8d9562db62"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/papersizes.py",
+      "doc_id": "040e0a24c0f0",
+      "bytes": 1413,
+      "sha256": "e93cf9b1f34dff724e51aa58f3753e95a928867a57600d2148440d98e54b14bf"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/types.py",
+      "doc_id": "97116331c65c",
+      "bytes": 1699,
+      "sha256": "eb283ad86ea4e5206e8ded325cd7e0eaf4f6951b997e68dd72e86a949f4185a1"
+    },
+    {
+      "pkg": "pypdf",
+      "rel_path": "pypdf/xmp.py",
+      "doc_id": "ca6d66ed37fa",
+      "bytes": 32517,
+      "sha256": "6ba9e56b86fc84da9ddbca6daa9c1e999aaf6c939d430d2749e803d5db6fe2bc"
+    }
+  ]
+}

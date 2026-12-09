@@ -1,0 +1,1436 @@
+{
+  "corpus": {
+    "_pytest": "9.2.0",
+    "markdown_it": "4.3.0",
+    "yaml": "6.0.4"
+  },
+  "file_count": 159,
+  "chunk_count": 2489,
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "peak_tracemalloc_mb": 60.69,
+  "max_rss_mb": 1035.86,
+  "variants": [
+    {
+      "name": "bm25_raw",
+      "recall_at_5": 0.5833,
+      "recall_at_8": 0.6458,
+      "mrr": 0.3775,
+      "ndcg_at_8": 0.4431,
+      "mean_query_ms": 2.611,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.625,
+          "mrr": 0.4062
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.6667
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.5,
+          "recall_at_8": 0.5,
+          "mrr": 0.1458
+        },
+        "nl_no_symbol": {
+          "count": 24,
+          "recall_at_5": 0.5,
+          "recall_at_8": 0.625,
+          "mrr": 0.3487
+        }
+      },
+      "by_pkg": {
+        "_pytest": {
+          "count": 17,
+          "recall_at_5": 0.5294,
+          "recall_at_8": 0.5882,
+          "mrr": 0.4202
+        },
+        "markdown_it": {
+          "count": 17,
+          "recall_at_5": 0.5882,
+          "recall_at_8": 0.7059,
+          "mrr": 0.3368
+        },
+        "yaml": {
+          "count": 14,
+          "recall_at_5": 0.6429,
+          "recall_at_8": 0.6429,
+          "mrr": 0.375
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_py_02",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest intercept standard output and standard error streams while tests execute?",
+          "expected_docs": [
+            "2ac6d6b1fc76"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 21.3603
+            },
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 17.8993
+            },
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 17.2469
+            }
+          ]
+        },
+        {
+          "id": "nl_py_08",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest truncate and safely format arbitrary Python objects without crashing on broken __repr__?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "53f827e24c9e",
+              "title": "mypy: allow-untyped-defs",
+              "score": 14.7865
+            },
+            {
+              "doc_id": "2bd7dd2caca2",
+              "title": "findpaths",
+              "score": 13.8436
+            },
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 12.2636
+            }
+          ]
+        },
+        {
+          "id": "nl_md_01",
+          "pkg": "markdown_it",
+          "category": "nl_no_symbol",
+          "question": "How does markdown_it parse fenced code blocks enclosed by backticks or tildes?",
+          "expected_docs": [
+            "aa2c88ced11b"
+          ],
+          "top3": [
+            {
+              "doc_id": "04d1f3625685",
+              "title": "Parse backticks",
+              "score": 13.23
+            },
+            {
+              "doc_id": "31c9ed45ff33",
+              "title": "~~strike through~~ (and optionally ~single tilde~)",
+              "score": 13.1405
+            },
+            {
+              "doc_id": "164d1577482d",
+              "title": "utils",
+              "score": 12.7821
+            }
+          ]
+        },
+        {
+          "id": "nl_md_03",
+          "pkg": "markdown_it",
+          "category": "nl_no_symbol",
+          "question": "How does markdown_it handle backslash-escaped punctuation inside inline text?",
+          "expected_docs": [
+            "09252e9c4dd0"
+          ],
+          "top3": [
+            {
+              "doc_id": "d76b01f2dede",
+              "title": "Default set of characters that terminate a text token and allow inline rules to fire.",
+              "score": 18.685
+            },
+            {
+              "doc_id": "ed4b9dc54927",
+              "title": "parse_link_label",
+              "score": 11.091
+            },
+            {
+              "doc_id": "6f252b86061c",
+              "title": "zero",
+              "score": 10.0742
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_01",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML serialize event streams into indented YAML text with line wrapping?",
+          "expected_docs": [
+            "7b4868e2bcb4"
+          ],
+          "top3": [
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 18.3466
+            },
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 18.2984
+            },
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 17.1313
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_02",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML tokenize raw character streams into YAML lexical tokens?",
+          "expected_docs": [
+            "831b2e0ae41c"
+          ],
+          "top3": [
+            {
+              "doc_id": "d76b01f2dede",
+              "title": "Default set of characters that terminate a text token and allow inline rules to fire.",
+              "score": 15.989
+            },
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 13.6171
+            },
+            {
+              "doc_id": "958bd75822e0",
+              "title": "text_join",
+              "score": 13.4597
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_04",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML infer scalar types like booleans, timestamps, and integers via regex patterns?",
+          "expected_docs": [
+            "d26102b83a3c"
+          ],
+          "top3": [
+            {
+              "doc_id": "0e0e0b7dbc08",
+              "title": "mypy: allow-untyped-defs",
+              "score": 12.0006
+            },
+            {
+              "doc_id": "2bd7dd2caca2",
+              "title": "findpaths",
+              "score": 11.0752
+            },
+            {
+              "doc_id": "59d008374bcc",
+              "title": "raises",
+              "score": 10.9403
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_07",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML convert Python dicts, lists, and scalars into YAML representation nodes?",
+          "expected_docs": [
+            "bbe5a016d60c"
+          ],
+          "top3": [
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 21.7798
+            },
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 16.1141
+            },
+            {
+              "doc_id": "e5dc15bb26db",
+              "title": "mypy: allow-untyped-defs",
+              "score": 15.2896
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_08",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML flatten node trees into serialization events (distinct from text formatting)?",
+          "expected_docs": [
+            "29579ca668b8"
+          ],
+          "top3": [
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 13.613
+            },
+            {
+              "doc_id": "7b4868e2bcb4",
+              "title": "Emitter expects events obeying the following grammar:",
+              "score": 12.986
+            },
+            {
+              "doc_id": "959e08cf38c8",
+              "title": "mypy: allow-untyped-defs",
+              "score": 11.283
+            }
+          ]
+        },
+        {
+          "id": "es_01",
+          "pkg": "_pytest",
+          "category": "exact_symbol",
+          "question": "Where is TerminalWriter defined in _pytest?",
+          "expected_docs": [
+            "569f17cc36ef"
+          ],
+          "top3": [
+            {
+              "doc_id": "e5dc15bb26db",
+              "title": "mypy: allow-untyped-defs",
+              "score": 16.6468
+            },
+            {
+              "doc_id": "53f827e24c9e",
+              "title": "mypy: allow-untyped-defs",
+              "score": 14.1681
+            },
+            {
+              "doc_id": "53f827e24c9e",
+              "title": "mypy: allow-untyped-defs",
+              "score": 13.5386
+            }
+          ]
+        },
+        {
+          "id": "ie_01",
+          "pkg": "_pytest",
+          "category": "import_edge",
+          "question": "In _pytest._code.code, where are Source and findsource imported from?",
+          "expected_docs": [
+            "959e08cf38c8"
+          ],
+          "top3": [
+            {
+              "doc_id": "c8285b56267f",
+              "title": "mypy: allow-untyped-defs",
+              "score": 29.2836
+            },
+            {
+              "doc_id": "984092707ff9",
+              "title": "mypy: allow-untyped-defs",
+              "score": 22.252
+            },
+            {
+              "doc_id": "c8285b56267f",
+              "title": "mypy: allow-untyped-defs",
+              "score": 22.2407
+            }
+          ]
+        },
+        {
+          "id": "ie_02",
+          "pkg": "_pytest",
+          "category": "import_edge",
+          "question": "In _pytest.assertion._compare_sequence, where is PrettyPrinter imported from?",
+          "expected_docs": [
+            "0cb63d660695"
+          ],
+          "top3": [
+            {
+              "doc_id": "60914b17fc44",
+              "title": "_compare_any",
+              "score": 26.4639
+            },
+            {
+              "doc_id": "4c41cef051f0",
+              "title": "_compare_sequence",
+              "score": 19.5354
+            },
+            {
+              "doc_id": "571606009f49",
+              "title": "mypy: allow-untyped-defs",
+              "score": 17.1141
+            }
+          ]
+        },
+        {
+          "id": "ie_03",
+          "pkg": "_pytest",
+          "category": "import_edge",
+          "question": "In _pytest.assertion._compare_mapping, where is saferepr imported from?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "60914b17fc44",
+              "title": "_compare_any",
+              "score": 23.3185
+            },
+            {
+              "doc_id": "9925e0734230",
+              "title": "mypy: allow-untyped-defs",
+              "score": 22.5625
+            },
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 21.1939
+            }
+          ]
+        },
+        {
+          "id": "ie_05",
+          "pkg": "markdown_it",
+          "category": "import_edge",
+          "question": "In markdown_it.helpers.parse_link_destination, where is charCodeAt imported from?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 14.7991
+            },
+            {
+              "doc_id": "0cb63d660695",
+              "title": "mypy: allow-untyped-defs",
+              "score": 13.6943
+            },
+            {
+              "doc_id": "c5af13b64c34",
+              "title": "__init__",
+              "score": 13.6612
+            }
+          ]
+        },
+        {
+          "id": "ce_02",
+          "pkg": "_pytest",
+          "category": "call_edge",
+          "question": "When _pytest.assertion._compare_sequence calls saferepr to format items, which module implements saferepr?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "9925e0734230",
+              "title": "mypy: allow-untyped-defs",
+              "score": 26.8846
+            },
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 26.1957
+            },
+            {
+              "doc_id": "56a7bff8bd02",
+              "title": "compare_text",
+              "score": 24.551
+            }
+          ]
+        },
+        {
+          "id": "ce_04",
+          "pkg": "markdown_it",
+          "category": "call_edge",
+          "question": "When markdown_it.helpers.parse_link_title calls charCodeAt, which module implements charCodeAt?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 19.8474
+            },
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 17.3143
+            },
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 16.6776
+            }
+          ]
+        },
+        {
+          "id": "ce_05",
+          "pkg": "markdown_it",
+          "category": "call_edge",
+          "question": "When markdown_it.main calls validateLink during rendering, which module implements validateLink?",
+          "expected_docs": [
+            "cdbaf938c773"
+          ],
+          "top3": [
+            {
+              "doc_id": "45f11f9a29ce",
+              "title": "Process autolinks '<protocol:...>",
+              "score": 14.6339
+            },
+            {
+              "doc_id": "fa7debb15eb2",
+              "title": "main",
+              "score": 13.8353
+            },
+            {
+              "doc_id": "1828a1c0cce3",
+              "title": "parse",
+              "score": 12.8303
+            }
+          ]
+        }
+      ],
+      "index_ms": 229.99
+    },
+    {
+      "name": "dual_emission_symbol_ast",
+      "recall_at_5": 0.7292,
+      "recall_at_8": 0.8125,
+      "mrr": 0.5282,
+      "ndcg_at_8": 0.5977,
+      "mean_query_ms": 6.126,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.625
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 1.0,
+          "mrr": 0.6845
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.5,
+          "recall_at_8": 0.75,
+          "mrr": 0.3524
+        },
+        "nl_no_symbol": {
+          "count": 24,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.7917,
+          "mrr": 0.5025
+        }
+      },
+      "by_pkg": {
+        "_pytest": {
+          "count": 17,
+          "recall_at_5": 0.6471,
+          "recall_at_8": 0.8235,
+          "mrr": 0.5938
+        },
+        "markdown_it": {
+          "count": 17,
+          "recall_at_5": 0.7647,
+          "recall_at_8": 0.8235,
+          "mrr": 0.4515
+        },
+        "yaml": {
+          "count": 14,
+          "recall_at_5": 0.7857,
+          "recall_at_8": 0.7857,
+          "mrr": 0.5417
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_py_02",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest intercept standard output and standard error streams while tests execute?",
+          "expected_docs": [
+            "2ac6d6b1fc76"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.8777
+            },
+            {
+              "doc_id": "3d11d4277395",
+              "title": "setuponly",
+              "score": 0.7667
+            },
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7654
+            }
+          ]
+        },
+        {
+          "id": "nl_md_08",
+          "pkg": "markdown_it",
+          "category": "nl_no_symbol",
+          "question": "How does markdown_it extract link destination URLs and balanced parentheses?",
+          "expected_docs": [
+            "78376021f6a5"
+          ],
+          "top3": [
+            {
+              "doc_id": "fa7debb15eb2",
+              "title": "main",
+              "score": 0.9042
+            },
+            {
+              "doc_id": "cdbaf938c773",
+              "title": "normalize_url",
+              "score": 0.8734
+            },
+            {
+              "doc_id": "fa7debb15eb2",
+              "title": "main",
+              "score": 0.8555
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_02",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML tokenize raw character streams into YAML lexical tokens?",
+          "expected_docs": [
+            "831b2e0ae41c"
+          ],
+          "top3": [
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 0.9518
+            },
+            {
+              "doc_id": "42425626c202",
+              "title": "The following YAML grammar is LL(1) and is parsed by a recursive descent",
+              "score": 0.9196
+            },
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 0.9098
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_04",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML infer scalar types like booleans, timestamps, and integers via regex patterns?",
+          "expected_docs": [
+            "d26102b83a3c"
+          ],
+          "top3": [
+            {
+              "doc_id": "0d2467ea631c",
+              "title": "Process html tags",
+              "score": 0.9388
+            },
+            {
+              "doc_id": "0e0e0b7dbc08",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.897
+            },
+            {
+              "doc_id": "89690200defb",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.8566
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_08",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML flatten node trees into serialization events (distinct from text formatting)?",
+          "expected_docs": [
+            "29579ca668b8"
+          ],
+          "top3": [
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 0.7081
+            },
+            {
+              "doc_id": "a2a4ba9cf9a9",
+              "title": "tree",
+              "score": 0.6487
+            },
+            {
+              "doc_id": "959e08cf38c8",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.6371
+            }
+          ]
+        },
+        {
+          "id": "ie_03",
+          "pkg": "_pytest",
+          "category": "import_edge",
+          "question": "In _pytest.assertion._compare_mapping, where is saferepr imported from?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "60914b17fc44",
+              "title": "_compare_any",
+              "score": 0.9767
+            },
+            {
+              "doc_id": "9925e0734230",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.9214
+            },
+            {
+              "doc_id": "7832677f0ede",
+              "title": "_compare_mapping",
+              "score": 0.7817
+            }
+          ]
+        },
+        {
+          "id": "ie_05",
+          "pkg": "markdown_it",
+          "category": "import_edge",
+          "question": "In markdown_it.helpers.parse_link_destination, where is charCodeAt imported from?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "c5af13b64c34",
+              "title": "__init__",
+              "score": 0.9545
+            },
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 0.8558
+            },
+            {
+              "doc_id": "78376021f6a5",
+              "title": "parse_link_destination",
+              "score": 0.8027
+            }
+          ]
+        },
+        {
+          "id": "ce_02",
+          "pkg": "_pytest",
+          "category": "call_edge",
+          "question": "When _pytest.assertion._compare_sequence calls saferepr to format items, which module implements saferepr?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "9925e0734230",
+              "title": "mypy: allow-untyped-defs",
+              "score": 1.0
+            },
+            {
+              "doc_id": "60914b17fc44",
+              "title": "_compare_any",
+              "score": 0.9436
+            },
+            {
+              "doc_id": "56a7bff8bd02",
+              "title": "compare_text",
+              "score": 0.8007
+            }
+          ]
+        },
+        {
+          "id": "ce_04",
+          "pkg": "markdown_it",
+          "category": "call_edge",
+          "question": "When markdown_it.helpers.parse_link_title calls charCodeAt, which module implements charCodeAt?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 0.9511
+            },
+            {
+              "doc_id": "78376021f6a5",
+              "title": "parse_link_destination",
+              "score": 0.8452
+            },
+            {
+              "doc_id": "776b65e62a18",
+              "title": "reference",
+              "score": 0.8432
+            }
+          ]
+        }
+      ],
+      "index_ms": 10468.17
+    },
+    {
+      "name": "dense_bge_small",
+      "recall_at_5": 0.7917,
+      "recall_at_8": 0.8125,
+      "mrr": 0.5717,
+      "ndcg_at_8": 0.6305,
+      "mean_query_ms": 3.741,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.5667
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 0.75,
+          "recall_at_8": 0.75,
+          "mrr": 0.6042
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.3042
+        },
+        "nl_no_symbol": {
+          "count": 24,
+          "recall_at_5": 0.7917,
+          "recall_at_8": 0.8333,
+          "mrr": 0.6518
+        }
+      },
+      "by_pkg": {
+        "_pytest": {
+          "count": 17,
+          "recall_at_5": 0.7059,
+          "recall_at_8": 0.7647,
+          "mrr": 0.4653
+        },
+        "markdown_it": {
+          "count": 17,
+          "recall_at_5": 0.8235,
+          "recall_at_8": 0.8235,
+          "mrr": 0.5853
+        },
+        "yaml": {
+          "count": 14,
+          "recall_at_5": 0.8571,
+          "recall_at_8": 0.8571,
+          "mrr": 0.6845
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_py_02",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest intercept standard output and standard error streams while tests execute?",
+          "expected_docs": [
+            "2ac6d6b1fc76"
+          ],
+          "top3": [
+            {
+              "doc_id": "da18076ab1f9",
+              "title": "subtests",
+              "score": 0.7677
+            },
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7646
+            },
+            {
+              "doc_id": "375de58b51ca",
+              "title": "main",
+              "score": 0.7613
+            }
+          ]
+        },
+        {
+          "id": "nl_py_08",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest truncate and safely format arbitrary Python objects without crashing on broken __repr__?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7944
+            },
+            {
+              "doc_id": "571606009f49",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7923
+            },
+            {
+              "doc_id": "0cb63d660695",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7904
+            }
+          ]
+        },
+        {
+          "id": "nl_md_03",
+          "pkg": "markdown_it",
+          "category": "nl_no_symbol",
+          "question": "How does markdown_it handle backslash-escaped punctuation inside inline text?",
+          "expected_docs": [
+            "09252e9c4dd0"
+          ],
+          "top3": [
+            {
+              "doc_id": "60d67faee45e",
+              "title": "commonmark",
+              "score": 0.7759
+            },
+            {
+              "doc_id": "04d1f3625685",
+              "title": "Parse backticks",
+              "score": 0.736
+            },
+            {
+              "doc_id": "4d49601d5161",
+              "title": "utils",
+              "score": 0.7324
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_02",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML tokenize raw character streams into YAML lexical tokens?",
+          "expected_docs": [
+            "831b2e0ae41c"
+          ],
+          "top3": [
+            {
+              "doc_id": "42425626c202",
+              "title": "The following YAML grammar is LL(1) and is parsed by a recursive descent",
+              "score": 0.7439
+            },
+            {
+              "doc_id": "42425626c202",
+              "title": "The following YAML grammar is LL(1) and is parsed by a recursive descent",
+              "score": 0.7433
+            },
+            {
+              "doc_id": "42425626c202",
+              "title": "The following YAML grammar is LL(1) and is parsed by a recursive descent",
+              "score": 0.7429
+            }
+          ]
+        },
+        {
+          "id": "es_01",
+          "pkg": "_pytest",
+          "category": "exact_symbol",
+          "question": "Where is TerminalWriter defined in _pytest?",
+          "expected_docs": [
+            "569f17cc36ef"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7823
+            },
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7744
+            },
+            {
+              "doc_id": "c8285b56267f",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.764
+            }
+          ]
+        },
+        {
+          "id": "es_05",
+          "pkg": "markdown_it",
+          "category": "exact_symbol",
+          "question": "Where is ParserInline implemented?",
+          "expected_docs": [
+            "d76b01f2dede"
+          ],
+          "top3": [
+            {
+              "doc_id": "99e70af9976b",
+              "title": "parser_block",
+              "score": 0.7341
+            },
+            {
+              "doc_id": "a8b4cbfb59c3",
+              "title": "parser_core",
+              "score": 0.7163
+            },
+            {
+              "doc_id": "99e70af9976b",
+              "title": "parser_block",
+              "score": 0.7008
+            }
+          ]
+        },
+        {
+          "id": "ie_08",
+          "pkg": "yaml",
+          "category": "import_edge",
+          "question": "In yaml.emitter, where is YAMLError imported from?",
+          "expected_docs": [
+            "72fd19ed919a"
+          ],
+          "top3": [
+            {
+              "doc_id": "7b4868e2bcb4",
+              "title": "Emitter expects events obeying the following grammar:",
+              "score": 0.7408
+            },
+            {
+              "doc_id": "7b4868e2bcb4",
+              "title": "Emitter expects events obeying the following grammar:",
+              "score": 0.7374
+            },
+            {
+              "doc_id": "7b4868e2bcb4",
+              "title": "Emitter expects events obeying the following grammar:",
+              "score": 0.7104
+            }
+          ]
+        },
+        {
+          "id": "ce_03",
+          "pkg": "_pytest",
+          "category": "call_edge",
+          "question": "When _pytest._py.path calls getrawcode, which module implements getrawcode?",
+          "expected_docs": [
+            "959e08cf38c8"
+          ],
+          "top3": [
+            {
+              "doc_id": "e5dc15bb26db",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7568
+            },
+            {
+              "doc_id": "593176d9af38",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.7568
+            },
+            {
+              "doc_id": "11f2a999c515",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.754
+            }
+          ]
+        },
+        {
+          "id": "ce_04",
+          "pkg": "markdown_it",
+          "category": "call_edge",
+          "question": "When markdown_it.helpers.parse_link_title calls charCodeAt, which module implements charCodeAt?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.8006
+            },
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.7461
+            },
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.7445
+            }
+          ]
+        }
+      ],
+      "index_ms": 33260.09
+    },
+    {
+      "name": "dense_lexical_ast",
+      "recall_at_5": 0.7292,
+      "recall_at_8": 0.8125,
+      "mrr": 0.5627,
+      "ndcg_at_8": 0.6248,
+      "mean_query_ms": 8.492,
+      "by_category": {
+        "call_edge": {
+          "count": 8,
+          "recall_at_5": 0.625,
+          "recall_at_8": 0.625,
+          "mrr": 0.4792
+        },
+        "exact_symbol": {
+          "count": 8,
+          "recall_at_5": 0.875,
+          "recall_at_8": 0.875,
+          "mrr": 0.75
+        },
+        "import_edge": {
+          "count": 8,
+          "recall_at_5": 0.5,
+          "recall_at_8": 0.75,
+          "mrr": 0.3137
+        },
+        "nl_no_symbol": {
+          "count": 24,
+          "recall_at_5": 0.7917,
+          "recall_at_8": 0.875,
+          "mrr": 0.6111
+        }
+      },
+      "by_pkg": {
+        "_pytest": {
+          "count": 17,
+          "recall_at_5": 0.5294,
+          "recall_at_8": 0.7059,
+          "mrr": 0.4594
+        },
+        "markdown_it": {
+          "count": 17,
+          "recall_at_5": 0.8824,
+          "recall_at_8": 0.8824,
+          "mrr": 0.649
+        },
+        "yaml": {
+          "count": 14,
+          "recall_at_5": 0.7857,
+          "recall_at_8": 0.8571,
+          "mrr": 0.5833
+        }
+      },
+      "failures": [
+        {
+          "id": "nl_py_02",
+          "pkg": "_pytest",
+          "category": "nl_no_symbol",
+          "question": "How does pytest intercept standard output and standard error streams while tests execute?",
+          "expected_docs": [
+            "2ac6d6b1fc76"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0325
+            },
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0268
+            },
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0264
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_02",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML tokenize raw character streams into YAML lexical tokens?",
+          "expected_docs": [
+            "831b2e0ae41c"
+          ],
+          "top3": [
+            {
+              "doc_id": "42425626c202",
+              "title": "The following YAML grammar is LL(1) and is parsed by a recursive descent",
+              "score": 0.0303
+            },
+            {
+              "doc_id": "43538d21e340",
+              "title": "This module contains abstractions for the input stream. You don't have to",
+              "score": 0.0283
+            },
+            {
+              "doc_id": "d76b01f2dede",
+              "title": "Default set of characters that terminate a text token and allow inline rules to fire.",
+              "score": 0.0255
+            }
+          ]
+        },
+        {
+          "id": "nl_ym_08",
+          "pkg": "yaml",
+          "category": "nl_no_symbol",
+          "question": "How does PyYAML flatten node trees into serialization events (distinct from text formatting)?",
+          "expected_docs": [
+            "29579ca668b8"
+          ],
+          "top3": [
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 0.0318
+            },
+            {
+              "doc_id": "031b2d20a5bd",
+              "title": "XXX \"Warnings control\" is now deprecated. Leaving in the API function to not",
+              "score": 0.0296
+            },
+            {
+              "doc_id": "a2a4ba9cf9a9",
+              "title": "tree",
+              "score": 0.0279
+            }
+          ]
+        },
+        {
+          "id": "es_01",
+          "pkg": "_pytest",
+          "category": "exact_symbol",
+          "question": "Where is TerminalWriter defined in _pytest?",
+          "expected_docs": [
+            "569f17cc36ef"
+          ],
+          "top3": [
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0328
+            },
+            {
+              "doc_id": "c8285b56267f",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.031
+            },
+            {
+              "doc_id": "278e9a7cc4cc",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0292
+            }
+          ]
+        },
+        {
+          "id": "ie_03",
+          "pkg": "_pytest",
+          "category": "import_edge",
+          "question": "In _pytest.assertion._compare_mapping, where is saferepr imported from?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "60914b17fc44",
+              "title": "_compare_any",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "7832677f0ede",
+              "title": "_compare_mapping",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 0.0315
+            }
+          ]
+        },
+        {
+          "id": "ie_05",
+          "pkg": "markdown_it",
+          "category": "import_edge",
+          "question": "In markdown_it.helpers.parse_link_destination, where is charCodeAt imported from?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "78376021f6a5",
+              "title": "parse_link_destination",
+              "score": 0.0323
+            },
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.0302
+            },
+            {
+              "doc_id": "c5af13b64c34",
+              "title": "__init__",
+              "score": 0.03
+            }
+          ]
+        },
+        {
+          "id": "ce_02",
+          "pkg": "_pytest",
+          "category": "call_edge",
+          "question": "When _pytest.assertion._compare_sequence calls saferepr to format items, which module implements saferepr?",
+          "expected_docs": [
+            "288fdfc48386"
+          ],
+          "top3": [
+            {
+              "doc_id": "e3abca178140",
+              "title": "rewrite",
+              "score": 0.032
+            },
+            {
+              "doc_id": "4c41cef051f0",
+              "title": "_compare_sequence",
+              "score": 0.0313
+            },
+            {
+              "doc_id": "56a7bff8bd02",
+              "title": "compare_text",
+              "score": 0.0306
+            }
+          ]
+        },
+        {
+          "id": "ce_03",
+          "pkg": "_pytest",
+          "category": "call_edge",
+          "question": "When _pytest._py.path calls getrawcode, which module implements getrawcode?",
+          "expected_docs": [
+            "959e08cf38c8"
+          ],
+          "top3": [
+            {
+              "doc_id": "0a4c0585901d",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0271
+            },
+            {
+              "doc_id": "e5dc15bb26db",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0247
+            },
+            {
+              "doc_id": "c8285b56267f",
+              "title": "mypy: allow-untyped-defs",
+              "score": 0.0243
+            }
+          ]
+        },
+        {
+          "id": "ce_04",
+          "pkg": "markdown_it",
+          "category": "call_edge",
+          "question": "When markdown_it.helpers.parse_link_title calls charCodeAt, which module implements charCodeAt?",
+          "expected_docs": [
+            "4d49601d5161"
+          ],
+          "top3": [
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.0315
+            },
+            {
+              "doc_id": "163ed3458d48",
+              "title": "parse_link_title",
+              "score": 0.0311
+            },
+            {
+              "doc_id": "78376021f6a5",
+              "title": "parse_link_destination",
+              "score": 0.0308
+            }
+          ]
+        }
+      ],
+      "index_ms": 43728.26
+    }
+  ],
+  "no_gold_calibration": {
+    "bm25_raw": {
+      "cal_auroc": 0.875,
+      "cal_best_f1": 0.9091,
+      "frozen_threshold": 13.613,
+      "test_auroc": 0.9572,
+      "test_pr_auc": 0.9887,
+      "test_precision": 1.0,
+      "test_recall_tpr": 0.8056,
+      "test_f1": 0.8923,
+      "test_fpr": 0.0,
+      "test_false_accepts": []
+    },
+    "dual_bm25_raw": {
+      "cal_auroc": 0.9688,
+      "cal_best_f1": 0.9231,
+      "frozen_threshold": 19.6457,
+      "test_auroc": 0.9977,
+      "test_pr_auc": 0.9992,
+      "test_precision": 0.9722,
+      "test_recall_tpr": 0.9722,
+      "test_f1": 0.9722,
+      "test_fpr": 0.0833,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_03",
+          "question": "Where is PyYAMLAvroBinaryDeserializer implemented?",
+          "score": 19.68
+        }
+      ]
+    },
+    "dense_bge_cosine": {
+      "cal_auroc": 0.9271,
+      "cal_best_f1": 0.96,
+      "frozen_threshold": 0.7403,
+      "test_auroc": 0.9769,
+      "test_pr_auc": 0.9926,
+      "test_precision": 0.9706,
+      "test_recall_tpr": 0.9167,
+      "test_f1": 0.9429,
+      "test_fpr": 0.0833,
+      "test_false_accepts": [
+        {
+          "id": "ng_tst_02",
+          "question": "Which module implements MarkdownItDocxPandocExporter?",
+          "score": 0.7493
+        }
+      ]
+    }
+  }
+}
