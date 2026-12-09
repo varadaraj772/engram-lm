@@ -16,6 +16,7 @@ _RUN_EVAL_PATH = Path(__file__).resolve().parent.parent / "experiments" / "mre01
 
 
 def _load_run_eval_module() -> Any:
+    pytest.importorskip("mlx.core")
     spec = importlib.util.spec_from_file_location("mre01_run_eval", _RUN_EVAL_PATH)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
