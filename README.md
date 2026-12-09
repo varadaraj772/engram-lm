@@ -1,199 +1,317 @@
 # engram-lm (`engram`)
 
-**Local-first code and technical-document retrieval with static Python AST resolution, optional BGE-small ONNX semantic fusion, and grounded one-shot Q&A.**
+**Local-first retrieval and grounded one-shot Q&A for Python codebases and technical documentation.**
 
-Engram (`v1.0.0`) indexes `.py`, `.md`, `.txt`, and `.pdf` files into a crash-safe local index and gives you three ways to use it—**CLI**, **HTTP API**, and **MCP stdio**—without requiring vector databases, PyTorch, or an LLM just to search.
+Engram (`v1.0.0`) indexes `.py`, `.md`, `.txt`, and `.pdf` files into a crash-safe local index and exposes the same retrieval and Q&A pipeline across **CLI**, **HTTP API**, and **MCP stdio**—without requiring a vector database, Docker service, or local ML model runtime just to index and search.
 
 ---
 
 ## Why Engram Exists
 
-Developers exploring an unfamiliar or private codebase usually hit a gap between existing tools:
+Developers and coding agents navigating an unfamiliar or private repository usually hit a gap between existing tools:
 
-- **`grep` / `ripgrep`** are fast for exact strings and regex, but they do not rank multi-term natural-language queries or resolve `import` / `Class.method` definitions across files.
-- **Heavyweight code-search servers or full RAG frameworks** require running Docker services, vector databases, or writing custom chunking, fusion, and abstention glue code.
-- **Naive LLM RAG wrappers** often stuff noisy chunks into a prompt and hallucinate when the repository does not actually contain the answer.
+- **`grep` / `ripgrep`** find exact strings and regular expressions quickly, but they do not rank multi-term natural-language queries or resolve Python `import` and `Class.method` definitions across files.
+- **Dedicated code-search servers (`Zoekt`, Sourcegraph)** excel at multi-repository regex and symbol search, but require running separate indexing/web services and do not provide built-in grounded Q&A or abstention.
+- **General-purpose RAG frameworks (`LlamaIndex`, `LangChain`)** give you building blocks, but leave you to assemble identifier-preserving tokenization, AST resolution, persistent atomic sync, abstention thresholds, and HTTP/MCP serving yourself.
+- **Naive RAG wrappers** feed weak retrieval hits straight into an LLM prompt, causing confident hallucinations when the corpus lacks the answer.
 
-Engram fills that middle ground: a lightweight, self-contained Python package that pairs **identifier-preserving lexical/vector retrieval** and **static Python AST resolution** with an **explicit pre-synthesis abstention gate** (`NOT_IN_CORPUS` when raw BM25 evidence is weak).
-
----
-
-## What You Can Do With Engram
-
-- **Understand an unfamiliar repository**: search by behavior or symbol name and inspect ranked, `1000`-character chunks with source IDs.
-- **Trace symbols and imports**: resolve `Class.method` calls, `import` aliases, and relative Python imports statically (without executing repository code).
-- **Search technical documentation alongside code**: index `.md`, `.txt`, `.pdf`, and `.py` files in one unified index.
-- **Ask grounded questions about a private codebase**: run a single synthesis pass (local MLX/Torch or any OpenAI-compatible endpoint) with `[1]`, `[2]` citations—and abstain before calling the LLM when evidence is insufficient.
-- **Give MCP-compatible agents repository context**: expose `search_index` and `ask_index` over `stdio` JSON-RPC 2.0.
-
-### When *not* to use Engram
-
-- Use **`ripgrep`** or your IDE search when you already know the exact literal string or regex and want line-level matches in milliseconds.
-- Use **`Zoekt` / Sourcegraph** for multi-million-line, multi-repository regex and Universal Ctags search across an organization.
-- Use **`Aider` / `Continue`** when you want an interactive coding agent that edits files in your terminal or IDE.
+Engram provides a single, ready-to-run local package that combines **identifier-preserving lexical + character-ngram vector retrieval**, **static Python AST resolution**, **optional BGE-small ONNX semantic fusion**, and an **independent pre-synthesis raw-BM25 abstention gate**.
 
 ---
 
-## Example Usage (CLI)
+## Quick Start
 
-Every command below is verified against `engram-lm v1.0.0`:
-
-```bash
-# 1. Build a crash-safe persistent index (no LLM, MLX, or ONNX required)
-.venv/bin/engram index path/to/repo --out artifacts/index
-
-# 2. Incrementally sync file additions, edits, deletions, and renames
-.venv/bin/engram sync path/to/repo --index artifacts/index
-
-# 3. Search code & docs offline without an LLM (human-readable table or --json)
-.venv/bin/engram search "WorkerPool.dispatch_task" --index artifacts/index --top-k 8 --json
-
-# 4. Ask a grounded question (local MLX/Torch or OpenAI-compatible endpoint)
-.venv/bin/engram ask "How are background tasks dispatched?" --index artifacts/index --local --json
-```
-
-Add `--semantic` to `index`, `sync`, `search`, or `ask` to enable optional `BAAI/bge-small-en-v1.5` ONNX three-way fusion and incremental `.npy` embedding caching.
-
----
-
-## How It Works
-
-```text
-  Corpus (.py, .md, .txt, .pdf)
-        │
-        ▼
-  IndexStore (generation dirs + fsync + atomic CURRENT swap + SHA-256 sync)
-        ├── Chunks (1000 chars, 100 overlap)
-        ├── Static Python AST (ast.parse: defs, classes, methods, relative/alias imports)
-        └── Optional .npy BGE-small cache (reused by chunk content hash)
-        │
-        ▼
-  CodeRetriever.search(query, top_k=8)
-        ├── Dual-BM25 (raw + identifier-split tokens) ──┐
-        ├── Dual-Vector (TF-IDF + 4-char n-grams)     ──┼─► RRF Fusion ─► AST Injection (≤2)
-        ├── Optional BGE-small ONNX (w_dense=0.5)     ──┘
-        └── Raw unsplit BM25 top-1 score ──► Abstention Gate (< 10.0)
-                                                    │
-                                    ┌───────────────┴───────────────┐
-                                    ▼ (< 10.0)                      ▼ (≥ 10.0)
-                             NOT_IN_CORPUS                Single-Pass Grounded QA
-                         (LLM is not called)           ([N] citations + JSON/text)
-```
-
-### Architecture & What Makes Engram Different
-
-1. **Dual-emission tokenization (`dual_emit_tokens`)**: Indexes both exact identifiers (`WorkerPool`, `dispatch_task`) and split sub-tokens (`worker`, `pool`, `dispatch`, `task`) so exact symbol queries are never diluted by splitting while natural-language queries still match camelCase/snake_case names.
-2. **Static symbol-targeted AST injection**: Uses Python's built-in `ast.parse` (zero code execution, resilient to syntax errors) to resolve `Class.method` lookups and cross-file `from ... import ...` targets from top candidate files, injecting up to `2` definition chunks into `top_k`.
-3. **Decoupled raw-BM25 abstention**: Hybrid RRF scores and dense cosine similarities are rank/similarity signals that stay high even on out-of-domain queries. Engram keeps abstention separate, checking the unsplit raw `BM25Retriever` top-1 score (`bm25_raw_top1 < 10.0`) before invoking synthesis.
-4. **Zero-ML default footprint**: Default indexing, syncing, and searching never import `onnxruntime`, `tokenizers`, `mlx`, or `torch`. Optional BGE-small ONNX (`--semantic`) is lazy-loaded only when explicitly requested and can be unloaded after use.
-5. **Crash-safe persistence**: `IndexStore` writes each update to a staged generation directory with `fsync`, swaps `CURRENT` atomically via `os.replace`, and detects renames conservatively only on unique 1-to-1 SHA-256 matches.
-
----
-
-## Comparison With Existing Tools
-
-These tools serve overlapping but distinct roles—direct code search engines, full AI coding assistants, and general-purpose RAG frameworks. Labels use: **Yes**, **Partial**, **Optional**, **No**, **Not verified**.
-
-| Tool | Category | Primary Purpose | Code-Aware Retrieval | Symbol / AST Awareness | Lexical + Semantic | Local / Offline | Grounded Q&A | Pre-Synthesis Abstention | CLI / HTTP / MCP | Dependency Footprint |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Engram (`engram-lm`)** | Code/doc retrieval & QA | Persistent retrieval + grounded one-shot QA | **Yes** | **Partial** (Python static `ast.parse` defs/imports/methods) | **Optional** (Dual-BM25 + Dual-Vec default; optional BGE-small ONNX) | **Yes** | **Yes** (single-pass with `[N]` citations) | **Yes** (raw-BM25 `< 10.0` gate) | **Yes** (CLI, FastAPI, MCP stdio) | Low default; ONNX/MLX optional |
-| **[ripgrep](https://github.com/BurntSushi/ripgrep)** | CLI search | Fast regex & literal file search | **Partial** (`.gitignore`-aware text search) | **No** | **No** (regex/literal only) | **Yes** | **No** | **No** | **Partial** (CLI + `--json`) | Single Rust binary |
-| **[Zoekt](https://github.com/sourcegraph/zoekt)** | Code search engine | Sub-50ms multi-repo trigram/regex/symbol search | **Yes** | **Yes** (Universal Ctags symbols) | **No** (trigram + regex + symbol) | **Yes** (self-hosted; [Sourcegraph MCP](https://sourcegraph.com/docs/api/mcp) in enterprise) | **No** (standalone Zoekt) | **No** | **Partial** (CLI/HTTP; community MCP bridges) | Go services + Universal Ctags |
-| **[Aider](https://aider.chat/docs/repomap.html)** | AI coding assistant | Terminal pair-programming & editing | **Yes** | **Yes** (Tree-sitter + PageRank repo map) | **Partial** (repo map + file context) | **Optional** (local LLM providers) | **Partial** (interactive coding chat) | **Not verified** | **Partial** (CLI only) | Python CLI + `tree-sitter` + LLM |
-| **[Continue](https://docs.continue.dev/)** | IDE coding assistant | IDE chat, autocomplete & agent mode | **Yes** | **Partial** (IDE context providers) | **Yes** (local/remote embeddings + context) | **Optional** (Ollama / `transformers.js`) | **Partial** (IDE chat/agent) | **Not verified** | **Partial** (IDE extension + MCP *client*) | VS Code / JetBrains extension |
-| **[LlamaIndex](https://docs.llamaindex.ai/)** | RAG framework | Composable Python RAG library | **Partial** (`CodeSplitter` via `tree-sitter`) | **Partial** (syntax splitting; no built-in import resolver) | **Yes** (user-assembled) | **Optional** (user-configured) | **Optional** (user-assembled) | **Optional** (user-implemented) | **No** (library) | Python framework + integrations |
-| **[LangChain](https://python.langchain.com/docs/concepts/retrievers/)** | RAG framework | Composable LLM & retriever chains | **Partial** (language splitters) | **Partial** (syntax splitting) | **Yes** (user-assembled) | **Optional** (user-configured) | **Optional** (user-assembled) | **Optional** (user-implemented) | **No** (library) | Python/JS framework + integrations |
-
-**How to choose:**
-- Choose **Engram** when you want a self-contained, local-first code/doc index with Python AST symbol resolution, an explicit pre-synthesis abstention gate, and ready-to-use CLI, HTTP, and MCP interfaces without managing Docker or vector databases.
-- Choose **ripgrep** or **Zoekt** for pure regex/literal search at massive scale; choose **Aider** or **Continue** for interactive code editing; choose **LlamaIndex** or **LangChain** when building a custom multi-source RAG application from scratch.
-
----
-
-## Privacy, Local Operation & Deployment
-
-- **Zero outbound calls for indexing and search**: `engram index`, `engram sync --index`, `engram search`, `/v1/search`, and MCP `search_index` run 100% locally.
-- **Offline semantic mode**: Pre-cache `BAAI/bge-small-en-v1.5` (`tokenizer.json` and `onnx/model.onnx`) in your Hugging Face cache and set `export HF_HUB_OFFLINE=1`. Missing dependencies raise `SemanticDependencyError`; missing cached model files raise `SemanticModelError`.
-- **Flexible synthesis backend**: `engram ask --index`, `/v1/ask`, and MCP `ask_index` work with local Apple Silicon MLX/Torch (`--local` / `EM_BASE_URL=local`) or any OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, OpenAI) via `EM_BASE_URL`, `EM_API_KEY`, and `EM_MODEL`.
-
----
-
-## Limitations & Trade-Offs
-
-- **Raw-BM25 abstention threshold (`10.0`)**: Before synthesis, Engram checks `bm25_raw_top1 < 10.0`. This heuristic safeguard is **not universally calibrated**. On small corpora (roughly under 15 files) where BM25 IDF is compressed, or on short 1–2 token symbol queries, `bm25_raw_top1` can fall below `10.0` and trigger conservative abstention in `ask`. Use `engram search` / `/v1/search` / `search_index` directly for short symbol lookups on small corpora.
-- **Python-only AST analysis**: Static AST symbol and import resolution currently parses `.py` files (`ast.parse`); `.md`, `.txt`, and `.pdf` files are indexed lexically/semantically without AST edges.
-- **Optional semantic footprint**: Enabling `--semantic` requires `onnxruntime` and `tokenizers` and increases process memory (measured at ~`956 MB`–`1.05 GB` peak `ru_maxrss` on a `3,003`-chunk corpus with `~40s` cold CPU encoding, vs `3.1 ms` warm cache reload).
-- **BGE-small pooling assumption**: `OnnxBgeEncoder` assumes `BAAI/bge-small-en-v1.5` (`384`-dim CLS pooling + query instruction prefix).
-- **Legacy LoRA path**: `--adapter` commands (`ingest`, `train`, `eval`, `/v1/interrogate`, `query_memory_model`) remain available for backward compatibility, but parametric LoRA SFT is not used in the v1 retrieval-first workflow (controlled MRE-01/MRE-02 experiments showed LoRA QA SFT is unreliable as a standalone factual memory store).
-
----
-
-## Installation & Integrations
-
-### 1. Install
+Requires **Python 3.11+**.
 
 ```bash
 git clone https://github.com/varadaraj772/engram-lm.git
 cd engram-lm
 
-# Base installation (lexical + AST retrieval, CLI, HTTP API, MCP stdio)
+# Option A: with uv (creates .venv; run commands via `uv run engram ...`)
 uv sync --extra dev
-# or: pip install -e .
 
-# Optional: BGE-small ONNX semantic retrieval
+# Option B: with pip inside your own activated virtual environment (run `engram ...`)
+pip install -e .
+```
+
+### 1. Index a repository and search (no LLM or ONNX runtime required)
+
+```bash
+uv run engram index examples/sample_corpus --out /tmp/engram-idx --json
+uv run engram search "Project Helios Aegis" --index /tmp/engram-idx --top-k 2 --json
+```
+
+Actual captured output from `v1.0.0` on `examples/sample_corpus` (4 files; `text` fields omitted from `hits` for brevity):
+
+```json
+{
+  "query": "Project Helios Aegis",
+  "index_dir": "/tmp/engram-idx",
+  "generation_id": "7606b5c5430a41eb",
+  "semantic_enabled": false,
+  "bm25_raw_top1": 0.4529,
+  "abstention_recommended": true,
+  "hits": [
+    {
+      "chunk_index": 2,
+      "doc_id": "5f517d0a6929",
+      "title": "Cryptography Research Dossier — Dr. Lukas Meyer",
+      "score": 0.8352,
+      "ast_injected": false
+    },
+    {
+      "chunk_index": 1,
+      "doc_id": "ce1adbaecb83",
+      "title": "Project Helios Hardware Architecture Memo",
+      "score": 0.6384,
+      "ast_injected": false
+    }
+  ]
+}
+```
+
+*Note why `abstention_recommended` is `true` here: `examples/sample_corpus` has only 4 files, which compresses BM25 IDF and keeps `bm25_raw_top1` (`0.4529`) below the `10.0` synthesis gate. See [Limitations & Trade-Offs](#limitations--trade-offs).*
+
+### 2. Ask a grounded question (requires a local or OpenAI-compatible LLM)
+
+Ground-truth synthesis (`--local`) requires installing `--extra mlx` (Apple Silicon) or `--extra torch` (`torch` + `transformers`) and having a compatible chat model cached locally (default `EM_MODEL=Qwen/Qwen2.5-3B-Instruct`). Alternatively, point `EM_BASE_URL` (plus `EM_API_KEY` and `EM_MODEL`) at an external OpenAI-compatible server such as Ollama or LM Studio and omit `--local`:
+
+```bash
+# Local Apple Silicon MLX / Torch (requires --extra mlx or --extra torch)
+uv run engram ask "How are background tasks dispatched?" --index artifacts/index --local --json
+
+# Or with an OpenAI-compatible endpoint (e.g., Ollama / LM Studio)
+EM_BASE_URL=http://127.0.0.1:11434/v1 EM_API_KEY=ollama EM_MODEL=qwen2.5:3b \
+  uv run engram ask "How are background tasks dispatched?" --index artifacts/index --json
+```
+
+Illustrative output when evidence passes the pre-synthesis gate (`bm25_raw_top1 >= 10.0`):
+
+```json
+{
+  "query": "How are background tasks dispatched?",
+  "answer": "Tasks are routed through WorkerPool.dispatch_task [1].",
+  "abstained": false,
+  "bm25_raw_top1": 14.82,
+  "semantic_enabled": false,
+  "citations": [
+    { "ref": 1, "doc_id": "a1b2c3d4e5f6", "title": "worker", "chunk_index": 0, "score": 0.912 }
+  ]
+}
+```
+
+When `bm25_raw_top1 < 10.0`, `engram ask` returns `"answer": "NOT_IN_CORPUS"` (`"abstained": true`) **without calling the LLM**.
+
+---
+
+## Part of the Developer Context Toolkit
+
+I maintain two independent, complementary local-first tools for codebases and AI coding agents:
+
+- **[engram-lm](https://github.com/varadaraj772/engram-lm)** — Hybrid code and technical-document retrieval (`.py`, `.md`, `.txt`, `.pdf`), static Python AST definition/import resolution, raw-BM25 abstention, and grounded one-shot Q&A with `[N]` citations over CLI, HTTP, and MCP.
+- **[ast-squeeze-mcp](https://github.com/varadaraj772/ast-squeeze-mcp)** — Tree-sitter SQLite/FTS5 symbol and call-graph indexing (Python, TypeScript/TSX, JavaScript), symbol-body slicing (`get_symbol_body`), caller/callee and reverse-BFS blast-radius analysis (`find_callers`, `find_callees`, `analyze_blast_radius`), and deterministic command-output/JSON compression with `tiktoken` token-savings telemetry (`run_compact_cmd`, `get_token_savings`).
+
+Neither tool depends on or wraps the other; they solve different stages of an agent's workflow:
+
+1. **Find relevant files, docs, or architectural context with Engram**: use `search_index` or `ask_index` when an agent needs to locate where a feature is implemented or read Markdown/PDF design docs alongside Python code.
+2. **Inspect exact symbols and dependency impact with AST Squeeze MCP**: once a symbol is identified, use `get_symbol_body`, `find_callers`, `find_callees`, or `analyze_blast_radius` to pull bounded implementation slices and trace call-graph impact without reading whole files.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    FILES["Source Files<br/>.py, .md, .txt, .pdf"] --> IDX["IndexStore<br/>SHA-256 sync + 1000/100 chunks<br/>+ static Python ast.parse"]
+    IDX -->|"fsync + atomic CURRENT"| DISK[("Persisted Generation<br/>+ optional .npy BGE cache")]
+
+    Q["Query"] --> LEX["Dual-BM25 + Dual-Vector<br/>(exact + split tokens + 4-grams)"]
+    Q -.->|"optional --semantic"| BGE["BGE-small ONNX<br/>(w_dense = 0.5)"]
+    Q --> RAW["Raw Unsplit BM25 Top-1"]
+
+    DISK --> LEX
+    DISK -.-> BGE
+    LEX --> FUSE["Default: Normalized Score Fusion<br/>or --semantic: 3-Way RRF<br/>+ Python AST Injection (<= 2)"]
+    BGE -.-> FUSE
+
+    RAW -->|"score < 10.0"| ABS["NOT_IN_CORPUS<br/>(LLM skipped)"]
+    RAW -->|"score >= 10.0"| QA["Single-Pass Grounded QA<br/>([N] citations)"]
+    FUSE --> QA
+```
+
+Key engineering choices:
+
+- **Dual-emission tokenization (`dual_emit_tokens`)**: Emits both exact lowercased identifiers (`workerpool`, `dispatch_task`) and split snake/camel parts + conservative prose stems (`worker`, `pool`, `dispatch`, `task`) so exact symbol lookups are preserved while natural-language queries match compound names.
+- **Normalized score fusion by default; three-way RRF with `--semantic`**: Default retrieval is **not** RRF—`HybridRetriever` combines `DualBM25Retriever` and `DualVectorRetriever` via `0.5 * norm_bm25 + 0.5 * norm_vec` (`vector_threshold=0.12`). Only when `--semantic` is enabled does `CodeRetriever` switch to three-way Reciprocal Rank Fusion (`rrf_k=60`, `w_bm25=1.0`, `w_vec=1.0`, `w_dense=0.5`).
+- **Static Python AST injection**: Parses `.py` files with `ast.parse` (zero code execution) to resolve `Class.method` references and `from ... import ...` targets (including relative imports and aliases) from top candidate files, injecting up to `2` definition chunks into `top_k`.
+- **Decoupled abstention**: Normalized fusion/RRF scores and dense cosine similarities stay relatively high on out-of-domain queries. Engram evaluates abstention solely from the raw unsplit `BM25Retriever` top-1 score (`< 10.0`) before invoking synthesis.
+- **Crash-safe persistence**: `IndexStore` writes each generation to a staging directory with `os.fsync`, atomically swaps `CURRENT` via `os.replace`, and infers renames conservatively only on unique 1-to-1 SHA-256 matches.
+
+For the full 10-stage walkthrough, see [docs/architecture.md](docs/architecture.md).
+
+---
+
+## Comparison With Existing Tools
+
+These tools occupy different categories—search utilities, coding assistants, and composable RAG libraries. Labels indicate **Yes**, **Partial**, **Optional**, **No**, or **Not verified**.
+
+| Tool | Primary Purpose | Retrieval Approach | Symbol / AST Awareness | Document Support | Semantic Retrieval | Grounded Q&A | Pre-Synthesis Abstention | Local / Offline | Agent / Interface Support | Setup & Footprint |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Engram (`engram-lm`)** | Local code/doc retrieval & grounded QA | Dual-BM25 + Dual-Vector score fusion (`0.5/0.5`); optional BGE-small 3-way RRF | **Partial** (Python static `ast.parse` defs/imports/methods) | **Yes** (`.py`, `.md`, `.txt`, `.pdf`) | **Optional** (`--semantic` BGE-small ONNX) | **Yes** (single-pass `[N]` citations) | **Yes** (raw-BM25 `< 10.0` gate) | **Yes** (search offline; QA local or API) | **Yes** (CLI, FastAPI HTTP, MCP stdio) | Python package; no DB/daemon; ONNX/MLX optional |
+| **[ripgrep](https://github.com/BurntSushi/ripgrep)** | Fast line-oriented regex/literal search | Finite automata + SIMD literal/regex scan | **No** | **Yes** (plain text files) | **No** | **No** | **No** | **Yes** | **Partial** (CLI + `--json`) | Single Rust binary |
+| **[Zoekt](https://github.com/sourcegraph/zoekt)** | Multi-repo sub-50ms code search | Positional trigram index + regex verification | **Yes** (Universal Ctags symbol ranking) | **Yes** (indexed repo files) | **No** | **No** (standalone Zoekt) | **No** | **Yes** (self-hosted) | **Partial** (CLI/HTTP UI; community MCP bridges; [Sourcegraph MCP](https://sourcegraph.com/docs/api/mcp) in Enterprise) | Go binaries + Ctags (or Docker) |
+| **[Aider](https://aider.chat/docs/repomap.html)** | Terminal AI pair-programming | Tree-sitter + PageRank repo map + chat context | **Yes** (multi-language `tree-sitter`) | **Partial** (files added to chat) | **No** | **Partial** (interactive code editing/chat) | **Not verified** | **Optional** (local LLM providers) | **Partial** (CLI coding agent) | Python CLI + `tree-sitter` + LLM |
+| **[Continue](https://github.com/continuedev/continue)** | IDE & CLI AI coding agent (`Agent Mode`, `cn`) | Agent file/search tools + `.continue/rules` + MCP (`@Codebase` / `@Docs` deprecated) | **Partial** (IDE/agent tools; MCP-extensible) | **Partial** (workspace files, `.continue/rules`, MCP) | **Optional** (legacy/via MCP or external providers) | **Partial** (interactive agent/chat) | **Not verified** | **Optional** (Ollama / local models) | **Partial** (IDE extension + CLI + MCP *client*) | IDE extension or CLI + LLM |
+| **[LlamaIndex](https://docs.llamaindex.ai/)** | Composable Python RAG framework | User-assembled vector, BM25, hybrid retrievers | **Partial** (`CodeSplitter` via `tree-sitter`) | **Yes** (broad loader ecosystem) | **Yes** (user-configured) | **Optional** (`QueryEngine`) | **Optional** (user-implemented) | **Optional** (user-configured) | **No** (library; user builds CLI/API/MCP) | Python framework + store/LLM integrations |
+| **[LangChain](https://python.langchain.com/docs/concepts/retrievers/)** | Composable LLM & RAG framework | User-assembled `Retriever` & LCEL chains | **Partial** (language text splitters) | **Yes** (broad loader ecosystem) | **Yes** (user-configured) | **Optional** (user-assembled) | **Optional** (user-implemented) | **Optional** (user-configured) | **No** (library; user builds CLI/API/MCP) | Python/JS framework + integrations |
+
+**When to choose Engram vs. alternatives:**
+- Choose **Engram** when you want a self-contained local index across Python code *and* Markdown/PDF docs with ranked hybrid retrieval, Python AST symbol resolution, an explicit abstention gate, and out-of-the-box CLI, HTTP, and MCP interfaces.
+- Choose **ripgrep** for instant literal/regex line matches; **Zoekt / Sourcegraph** for large multi-repo code search; **Aider / Continue** for interactive code editing; **LlamaIndex / LangChain** when building a custom multi-source RAG pipeline.
+
+---
+
+## Practical Use Cases
+
+- **Onboarding onto an unfamiliar repository**: run `engram index` once, then query behaviors or entry points with `engram search`.
+- **Tracing Python symbols and imports**: search `Class.method` or cross-module symbol names and let static AST resolution surface definition chunks.
+- **Unified code + docs lookup**: index `.py` modules alongside `.md`, `.txt`, and `.pdf` specs in one index.
+- **Private codebase Q&A**: run `engram ask --index ... --local` on Apple Silicon (or point `EM_BASE_URL` at Ollama/LM Studio) with pre-synthesis abstention on unsupported questions.
+- **Agent context over MCP**: connect `engram.server.mcp_server` to an MCP client (such as Claude Desktop, Continue Agent Mode, or OpenCode) to give agents `search_index` and `ask_index`.
+
+---
+
+## Installation, CLI, HTTP API & MCP
+
+### Installation Extras
+
+```bash
+# Base package (Dual-BM25, Dual-Vector, static Python AST, CLI, FastAPI, MCP stdio)
+uv sync --extra dev
+
+# Optional: BGE-small ONNX semantic retrieval (--semantic)
 uv sync --extra semantic
 
-# Optional: Apple Silicon local MLX synthesis (--local)
+# Optional: Apple Silicon local MLX synthesis (`--local`)
 uv sync --extra mlx
+
+# Optional: PyTorch / Transformers synthesis (`--local` fallback on CPU/CUDA/MPS)
+uv sync --extra torch
 ```
 
-### 2. HTTP API (`engram serve`)
+Base dependencies include `numpy`, `rank-bm25`, `pydantic`, `typer`, `fastapi`, `uvicorn`, `pypdf`, `openai`, `safetensors`, and `huggingface-hub`. **No local ML model runtime (`onnxruntime`, `tokenizers`, `mlx-lm`, or `torch`) is required or imported for default indexing and search.**
+
+### HTTP API (`engram serve`)
+
+Start the server against a persistent index (no adapter required):
 
 ```bash
-.venv/bin/engram serve --index artifacts/index --host 127.0.0.1 --port 8000
+uv run engram serve --index artifacts/index --host 127.0.0.1 --port 8000
 ```
-
-- `GET /` — Built-in **Grounded Retrieval & Legacy Detective Trace Playground**
-- `GET /health` — `{"status": "ok"}`
-- `POST /v1/search` — `{"query": "...", "top_k": 8, "semantic": false}` -> `SearchOutput`
-- `POST /v1/ask` — `{"query": "...", "top_k": 8, "semantic": false, "local": true}` -> `GroundedAnswer`
-
-### 3. MCP stdio Server
 
 ```bash
-.venv/bin/python -m engram.server.mcp_server --index artifacts/index
+# Search over HTTP
+curl -s -X POST http://127.0.0.1:8000/v1/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": "WorkerPool.dispatch_task", "top_k": 4, "semantic": false}'
+
+# Grounded one-shot Q&A over HTTP
+curl -s -X POST http://127.0.0.1:8000/v1/ask \
+  -H "Content-Type: application/json" \
+  -d '{"query": "How are background tasks dispatched?", "top_k": 8, "semantic": false, "local": true}'
 ```
 
-Diagnostics are written to `stderr`; `stdout` is strictly JSON-RPC 2.0. Exposed tools:
-- `search_index` (`query`, optional `index_dir`, `top_k`, `semantic`) -> `content` + `structuredContent`
-- `ask_index` (`query`, optional `index_dir`, `top_k`, `semantic`, `local`) -> `content` + `structuredContent`
-- `query_memory_model` (legacy `--adapter` tool)
+### CLI Reference
 
-### 4. Configuration (`EngramSettings` / `.env`)
+| Command | Purpose |
+| :--- | :--- |
+| `engram index <corpus_dir> [--out <index_dir>] [--semantic] [--json]` | Build a persistent generation-backed index |
+| `engram sync <corpus_dir> --index <index_dir> [--semantic] [--json]` | Incrementally sync additions, edits, deletions, and unique renames |
+| `engram search "<query>" --index <index_dir> [--top-k 8] [--semantic] [--json]` | Search offline without an LLM or ML runtime |
+| `engram ask "<query>" --index <index_dir> [--top-k 8] [--local] [--semantic] [--json]` | Grounded one-shot Q&A with `[N]` citations and pre-synthesis abstention |
+| `engram serve --index <index_dir> [--host 127.0.0.1] [--port 8000]` | Start FastAPI server (`/` Playground, `/health`, `/v1/search`, `/v1/ask`) |
+
+Legacy `--adapter` commands (`ingest`, `train`, `eval`, `pack`, `unpack`, `merge`, `push`, `pull`, `ask --adapter`, `sync --adapter`) remain available for backward compatibility.
+
+### MCP Client Configuration (`stdio`)
+
+Diagnostics are written to `stderr`; `stdout` emits strictly newline-delimited JSON-RPC 2.0.
+
+```json
+{
+  "mcpServers": {
+    "engram": {
+      "command": "/absolute/path/to/engram-lm/.venv/bin/python",
+      "args": [
+        "-m",
+        "engram.server.mcp_server",
+        "--index",
+        "/absolute/path/to/your/project/artifacts/index"
+      ]
+    }
+  }
+}
+```
+
+Exposed tools:
+- `search_index`: `query` (required), `index_dir`, `top_k` (default `8`), `semantic` (default `false`) -> `content` + `structuredContent`
+- `ask_index`: `query` (required), `index_dir`, `top_k` (default `8`), `semantic` (default `false`), `local` -> `content` + `structuredContent`
+- `query_memory_model`: legacy `--adapter` tool
+
+### Configuration (`EngramSettings` / `.env`)
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `ENGRAM_INDEX_DIR` | `artifacts/index` | Default persistent retrieval index directory |
-| `EM_BASE_URL` | `local` | `"local"` for MLX/Torch, or an OpenAI-compatible base URL |
+| `EM_BASE_URL` | `local` | `"local"` for MLX/Torch, or an OpenAI-compatible base URL (Ollama, LM Studio, OpenAI) |
 | `EM_API_KEY` | `local` | API key for OpenAI-compatible endpoints |
 | `EM_MODEL` | `Qwen/Qwen2.5-3B-Instruct` | Model ID for grounded synthesis / EM |
-| `HF_HUB_OFFLINE` | unset | Set to `1` to enforce offline Hugging Face cache usage |
+| `HF_HUB_OFFLINE` | unset | Set to `1` to enforce local Hugging Face cache usage |
 
 ---
 
-## Internal Benchmarks & Evaluation
+## Privacy, Offline Operation & Network Access
 
-On our internal **CRB-04** frozen 2-repository Python benchmark (`anyio` 4.16.0 + `pypdf` 7.2.0, `102` files, `3,003` chunks, `40` evaluation queries in `experiments/crb04/`):
-
-- **Default (`Dual-BM25 + Dual-Vector + Symbol-Targeted AST`)**: `Recall@5 = 0.925`, `Recall@8 = 0.975`, `MRR = 0.6417`, `nDCG@8 = 0.7259`, mean query latency `3.67 ms`.
-- **Category `Recall@8`**: `exact_symbol = 1.0`, `import_edge = 1.0`, `call_edge = 1.0`, `nl_no_symbol = 0.9375`.
-
-*Note: These are internal benchmark results on two Python repositories; they are not cross-tool benchmarks against external products listed in the comparison table.*
+- **Indexing & default search (`engram index`, `engram sync --index`, `engram search`, `/v1/search`, `search_index`)**: run 100% offline with zero network calls.
+- **Optional `--semantic` mode**: `OnnxBgeEncoder` defaults to `local_files_only=True` and does **not** automatically download weights at runtime from the CLI/API/MCP. Pre-cache the exact two files required by `OnnxBgeEncoder` (`tokenizer.json` and `onnx/model.onnx` from `BAAI/bge-small-en-v1.5`) while online, then set `HF_HUB_OFFLINE=1`:
+  ```bash
+  uv run python -c "from huggingface_hub import hf_hub_download; hf_hub_download('BAAI/bge-small-en-v1.5', 'tokenizer.json'); hf_hub_download('BAAI/bge-small-en-v1.5', 'onnx/model.onnx')"
+  ```
+- **Grounded Q&A (`ask`, `/v1/ask`, `ask_index`)**: runs offline with `--local` once the chat model is cached; otherwise connects to the configured `EM_BASE_URL` endpoint.
 
 ---
 
-## Documentation & References
+## Limitations & Trade-Offs
 
-- [CHANGELOG.md](CHANGELOG.md) — `v1.0.0` release summary
-- External tools referenced in comparison: [ripgrep](https://github.com/BurntSushi/ripgrep), [Zoekt](https://github.com/sourcegraph/zoekt), [Sourcegraph MCP](https://sourcegraph.com/docs/api/mcp), [Aider Repo Map](https://aider.chat/docs/repomap.html), [Continue Docs](https://docs.continue.dev/), [LlamaIndex](https://docs.llamaindex.ai/), [LangChain Retrievers](https://python.langchain.com/docs/concepts/retrievers/)
-- Internal retrieval & evaluation scripts: `experiments/crb01/`–`experiments/crb04/`
+- **Raw-BM25 abstention threshold (`10.0`)**: `bm25_raw_top1 < 10.0` is a heuristic pre-synthesis safeguard, **not a universally calibrated probability**. On small corpora (roughly under 15 files) where BM25 IDF is compressed, or on short 1–2 token symbol queries, `bm25_raw_top1` can fall below `10.0` and cause `ask` to abstain even when `search` ranks the right chunk #1. Use `search` directly for short symbol lookups on small corpora.
+- **Python-only static AST resolution**: `ast.parse` extracts definitions, class methods, and `from ... import ...` targets for `.py` files only. `.md`, `.txt`, and `.pdf` files are indexed lexically and optionally semantically without AST edges.
+- **Optional semantic resource cost**: `--semantic` requires `onnxruntime` and `tokenizers`. On our 3,003-chunk CRB-04 corpus on Apple M5 Pro, cold ONNX encoding took `~39.4s–40.2s` and raised process `ru_maxrss` to `~956 MB–1.05 GB` (vs `3.1 ms` warm cache reload).
+- **BGE-small model assumption**: `OnnxBgeEncoder` assumes `BAAI/bge-small-en-v1.5` (`384`-dim CLS pooling + query instruction prefix).
+- **Troubleshooting**:
+  - `SemanticDependencyError`: install `engram-lm[semantic]`.
+  - `SemanticModelError`: pre-cache `BAAI/bge-small-en-v1.5` (`tokenizer.json`, `onnx/model.onnx`) when running offline.
+  - HTTP `404` / MCP `FileNotFoundError`: run `engram index <corpus_dir> --out <index_dir>` first.
+
+---
+
+## Internal Benchmarks
+
+Evaluated internally on **CRB-04** (frozen 2-repository Python benchmark: `anyio 4.16.0` + `pypdf 7.2.0`, `102` files, `3,003` chunks, `40` evaluation queries; [experiments/crb04/results_stage_b.json](experiments/crb04/results_stage_b.json)):
+
+| Variant | Recall@5 | Recall@8 | MRR | nDCG@8 | Mean Query Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `dual_ast` (default) | `0.925` | `0.975` | `0.6417` | `0.7259` | `3.67 ms` |
+| `three_way_rrf_ast` (`--semantic`) | `0.950` | `0.975` | `0.7008` | `0.7702` | `7.12 ms` |
+
+Category `Recall@8` for default `dual_ast`: `exact_symbol = 1.0` (8/8), `import_edge = 1.0` (8/8), `call_edge = 1.0` (8/8), `nl_no_symbol = 0.9375` (15/16).
+
+*Scope & limitations: These are internal benchmark results on two Python libraries designed during development. They are not independent cross-tool benchmarks against ripgrep, Zoekt, Aider, Continue, LlamaIndex, or LangChain.*
+
+---
+
+## References
+
+- [docs/architecture.md](docs/architecture.md) — detailed 10-stage retrieval & QA pipeline
+- [CHANGELOG.md](CHANGELOG.md) — `v1.0.0` release notes
+- [ast-squeeze-mcp](https://github.com/varadaraj772/ast-squeeze-mcp) — companion MCP server for Tree-sitter symbol slicing, call-graph traversal, and log compression
+- External references: [ripgrep](https://github.com/BurntSushi/ripgrep), [Zoekt](https://github.com/sourcegraph/zoekt), [Sourcegraph MCP](https://sourcegraph.com/docs/api/mcp), [Aider Repo Map](https://aider.chat/docs/repomap.html), [Continue](https://github.com/continuedev/continue), [LlamaIndex](https://docs.llamaindex.ai/), [LangChain Retrievers](https://python.langchain.com/docs/concepts/retrievers/)
